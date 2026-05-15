@@ -55,8 +55,8 @@
                             <div class="absolute inset-0 bg-cyan-500 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-700"></div>
                             <div class="absolute inset-0 bg-purple-500 rounded-full blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-700 mix-blend-screen animate-pulse"></div>
                             
-                            <!-- Original Logo -->
-                            <img src="images/dotsat_logo.png" alt="dotsat7 Logo" class="h-16 w-auto mr-3 rounded-full relative z-10 border border-transparent group-hover:border-purple-500/30 transition-all duration-300 group-hover:scale-105">
+                            <!-- 3D Animated Logo -->
+                            <div class="logo-mount-point"></div>
                         </a>
                     </div>
                     <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
@@ -1124,7 +1124,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="md:flex md:justify-between md:items-center">
                 <div class="mb-8 md:mb-0">
-                    <img src="images/dotsat_logo.png" alt="dotsat Logo" class="h-12 w-auto mb-4">
+                    <div class="logo-mount-point footer-logo group"></div>
                     <p class="mt-2 text-gray-400 max-w-md" data-i18n="footer_desc">Pioneering AI automation solutions
                         for the modern enterprise.</p>
                 </div>
@@ -1989,6 +1989,10 @@
     </script>
     <!-- Calendly Widget JS -->
     <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    
+    <!-- 3D Logo Logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/logo3d.js"></script>
 </body>
 
 </html>
