@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 flex items-center justify-center h-screen">
+
+    <div class="bg-slate-900/80 backdrop-blur-md p-10 rounded-xl border border-slate-800 shadow-[0_0_50px_rgba(6,182,212,0.1)] flex items-center">
+        
+        <!-- AI Core SVG Mark -->
+        <div class="relative w-14 h-14 mr-4">
+            <svg viewBox="0 0 100 100" class="w-full h-full" style="filter: drop-shadow(0 0 10px rgba(6,182,212,0.5));">
+                <!-- Orbital Ring 1 (Alexandre) -->
+                <ellipse cx="50" cy="50" rx="42" ry="12" fill="none" stroke="url(#cyan-gradient)" stroke-width="2.5" transform="rotate(30 50 50)" />
+                <ellipse cx="50" cy="50" rx="42" ry="12" fill="none" stroke="url(#cyan-gradient)" stroke-width="1" transform="rotate(30 50 50)" style="filter: blur(2px);" />
+                
+                <!-- Orbital Ring 2 (Thiago) -->
+                <ellipse cx="50" cy="50" rx="42" ry="12" fill="none" stroke="url(#purple-gradient)" stroke-width="2.5" transform="rotate(-30 50 50)" />
+                <ellipse cx="50" cy="50" rx="42" ry="12" fill="none" stroke="url(#purple-gradient)" stroke-width="1" transform="rotate(-30 50 50)" style="filter: blur(2px);" />
+                
+                <!-- Central AI Core (The Dot) -->
+                <circle cx="50" cy="50" r="14" fill="url(#orange-core)" />
+                <circle cx="50" cy="50" r="14" fill="url(#orange-core)" style="filter: blur(6px);" />
+                <circle cx="50" cy="50" r="6" fill="#ffffff" style="filter: blur(1px);" />
+                
+                <defs>
+                    <linearGradient id="cyan-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#06b6d4" stop-opacity="1" />
+                        <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.2" />
+                        <stop offset="100%" stop-color="#06b6d4" stop-opacity="1" />
+                    </linearGradient>
+                    <linearGradient id="purple-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#a855f7" stop-opacity="1" />
+                        <stop offset="50%" stop-color="#a855f7" stop-opacity="0.2" />
+                        <stop offset="100%" stop-color="#a855f7" stop-opacity="1" />
+                    </linearGradient>
+                    <radialGradient id="orange-core">
+                        <stop offset="0%" stop-color="#f97316" />
+                        <stop offset="100%" stop-color="#ea580c" />
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Typography -->
+        <div class="relative flex items-baseline font-display tracking-tight leading-none mt-2">
+            <!-- dot: continuous word, differentiated by color/weight -->
+            <span class="text-[2.5rem] font-medium text-slate-300">dot</span>
+            <span class="text-[2.5rem] font-light text-slate-500">s</span>
+            <span class="text-[2.5rem] font-bold text-white" style="text-shadow: 0 0 25px rgba(6,182,212,0.8), 0 0 10px rgba(255,255,255,0.5);">at</span>
+            
+            <!-- 7 as an exponent -->
+            <span class="absolute -top-3 -right-6 text-[2rem] font-extrabold text-transparent bg-clip-text bg-gradient-to-tr from-cyan-400 via-purple-500 to-orange-500" style="filter: drop-shadow(0 0 12px rgba(168,85,247,0.7));">7</span>
+        </div>
+        <!-- Give a little right padding so the absolute 7 doesn't clip the div -->
+        <div class="w-6"></div>
+    </div>
+
+</body>
+</html>

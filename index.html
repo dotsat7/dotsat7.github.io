@@ -11,210 +11,34 @@
     <meta property="og:title" content="dotsat7 | Intelligent AI Automation">
     <meta property="og:description"
         content="Transform your business operations with custom chatbots, n8n workflows, and AI agents.">
-    <meta property="og:image" content="https://dotsat7.github.io/images/hero_ai_network.png">
+    <meta property="og:image" content="https://dotsat7.github.io/images/abstract_glass_hero.png">
     <meta property="og:url" content="https://dotsat7.github.io/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://dotsat7.github.io/images/hero_ai_network.png">
+    <meta name="twitter:image" content="https://dotsat7.github.io/images/abstract_glass_hero.png">
     <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script src="https://unpkg.com/feather-icons"></script>
-    <style>
-        .language-selector {
-            transition: all 0.3s ease;
-        }
-
-        .language-selector:hover {
-            transform: scale(1.05);
-        }
-
-        .hero-gradient {
-            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card {
-            backdrop-filter: blur(12px);
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(168, 85, 247, 0.15), 0 10px 10px -5px rgba(168, 85, 247, 0.1);
-            border-color: rgba(168, 85, 247, 0.5);
-        }
-
-        .glow-text {
-            text-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
-        }
-
-        .neon-border {
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
-        }
-
-        /* 1. CSS Grid Background */
-        .bg-grid-pattern {
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-
-        /* 2. Holographic Card Border */
-        .holo-card {
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-        }
-
-        .holo-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 0.75rem;
-            padding: 2px;
-            background: linear-gradient(45deg, transparent 40%, #a855f7, #06b6d4, transparent 60%);
-            -webkit-mask:
-                linear-gradient(#fff 0 0) content-box,
-                linear-gradient(#fff 0 0);
-            mask:
-                linear-gradient(#fff 0 0) content-box,
-                linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.5s;
-            pointer-events: none;
-        }
-
-        .holo-card:hover::before {
-            opacity: 1;
-            animation: holo-spin 2s linear infinite;
-        }
-
-        @keyframes holo-spin {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        /* 3. Typewriter Cursor */
-        .typewriter-cursor::after {
-            content: '|';
-            animation: blink 1s step-start infinite;
-        }
-
-        @keyframes blink {
-            50% {
-                opacity: 0;
-            }
-        }
-
-        /* 4. Ambient Orbs */
-        @keyframes blob {
-            0% {
-                transform: translate(0px, 0px) scale(1);
-            }
-
-            33% {
-                transform: translate(30px, -50px) scale(1.1);
-            }
-
-            66% {
-                transform: translate(-20px, 20px) scale(0.9);
-            }
-
-            100% {
-                transform: translate(0px, 0px) scale(1);
-            }
-        }
-
-        .animate-blob {
-            animation: blob 7s infinite;
-        }
-
-        .animation-delay-2000 {
-            animation-delay: 2s;
-        }
-
-        .animation-delay-4000 {
-            animation-delay: 4s;
-        }
-
-        /* Power of 7 Section */
-        .power-dot {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.25rem;
-            background: linear-gradient(135deg, #f97316, #ea580c);
-            color: white;
-            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.25);
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 2;
-        }
-
-        .principle-card {
-            position: relative;
-            transition: all 0.3s ease;
-            background: transparent;
-            border: none;
-        }
-
-        .principle-card:hover .power-dot {
-            box-shadow: 0 0 30px rgba(249, 115, 22, 0.6), 0 4px 14px rgba(249, 115, 22, 0.25);
-            transform: scale(1.05);
-        }
-
-        .principle-card:hover {
-            transform: translateY(-4px);
-        }
-
-        /* Connecting line to center on hover (Desktop only) */
-        @media (min-width: 768px) {
-            .principle-card::before {
-                content: '';
-                position: absolute;
-                top: 28px;
-                left: 28px;
-                width: 1px;
-                height: 0;
-                background: linear-gradient(to bottom, rgba(249, 115, 22, 0.4), transparent);
-                opacity: 0;
-                transition: all 0.5s ease;
-                z-index: 1;
-            }
-
-            .principle-card:hover::before {
-                opacity: 1;
-                height: 100px;
-            }
-        }
-
-        /* Background dots SVG pattern */
-        .bg-dots-pattern {
-            background-image: radial-gradient(circle, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-    </style>
+    
     <!-- Calendly Widget CSS -->
     <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 </head>
@@ -226,8 +50,13 @@
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <div class="flex-shrink-0 flex items-center">
-                        <a href="/" class="flex items-center">
-                            <img src="images/dotsat_logo.png" alt="dotsat7 Logo" class="h-16 w-auto mr-3 rounded-full">
+                        <a href="/" class="flex items-center group relative">
+                            <!-- AI Energy Glow Effect -->
+                            <div class="absolute inset-0 bg-cyan-500 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-700"></div>
+                            <div class="absolute inset-0 bg-purple-500 rounded-full blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-700 mix-blend-screen animate-pulse"></div>
+                            
+                            <!-- Original Logo -->
+                            <img src="images/dotsat_logo.png" alt="dotsat7 Logo" class="h-16 w-auto mr-3 rounded-full relative z-10 border border-transparent group-hover:border-purple-500/30 transition-all duration-300 group-hover:scale-105">
                         </a>
                     </div>
                     <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
@@ -248,11 +77,11 @@
                             data-i18n="nav_contact">Contact</a>
                         <div class="flex space-x-2">
                             <button onclick="changeLanguage('en')"
-                                class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-700">
+                                class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-800/50">
                                 <span class="mr-1">🇺🇸</span>
                             </button>
                             <button onclick="changeLanguage('pt')"
-                                class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-700">
+                                class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-800/50">
                                 <span class="mr-1">🇧🇷</span>
                             </button>
                         </div>
@@ -287,11 +116,11 @@
                 data-i18n="nav_contact">Contact</a>
             <div class="flex space-x-2 px-3 py-2">
                 <button onclick="changeLanguage('en')"
-                    class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-700 text-slate-300">
+                    class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-800/50 text-slate-300">
                     <span class="mr-1">🇺🇸</span> EN
                 </button>
                 <button onclick="changeLanguage('pt')"
-                    class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-700 text-slate-300">
+                    class="language-selector px-3 py-1 rounded-full bg-slate-800 text-sm font-medium flex items-center border border-slate-800/50 text-slate-300">
                     <span class="mr-1">🇧🇷</span> PT
                 </button>
             </div>
@@ -323,8 +152,8 @@
                     </div>
                 </div>
                 <div class="md:w-1/2" data-aos="fade-left">
-                    <img src="images/hero_ai_network.png" alt="AI Automation Network"
-                        class="rounded-xl shadow-2xl border border-slate-700/50 hover:shadow-purple-500/20 transition duration-500">
+                    <img src="images/abstract_glass_hero.png" alt="AI Automation Network"
+                        class="rounded-xl shadow-2xl border border-slate-800/50/50 hover:shadow-purple-500/20 transition duration-300">
                 </div>
             </div>
         </div>
@@ -375,7 +204,7 @@
                 <!-- Step 1: Analyze -->
                 <div class="flex flex-col items-center group relative">
                     <div
-                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-purple-500 shadow-lg shadow-purple-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
+                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-purple-500 shadow-lg shadow-purple-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
                         <i data-feather="search"
                             class="text-purple-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
@@ -391,7 +220,7 @@
                 <!-- Step 2: Prototype -->
                 <div class="flex flex-col items-center group relative">
                     <div
-                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-pink-500 shadow-lg shadow-pink-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
+                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-pink-500 shadow-lg shadow-pink-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
                         <i data-feather="zap"
                             class="text-pink-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
@@ -407,7 +236,7 @@
                 <!-- Step 3: Deploy -->
                 <div class="flex flex-col items-center group relative">
                     <div
-                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-cyan-500 shadow-lg shadow-cyan-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
+                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-cyan-500 shadow-lg shadow-cyan-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
                         <i data-feather="monitor"
                             class="text-cyan-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
@@ -423,7 +252,7 @@
                 <!-- Step 4: Decide -->
                 <div class="flex flex-col items-center group relative">
                     <div
-                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-green-500 shadow-lg shadow-green-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
+                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-green-500 shadow-lg shadow-green-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
                         <i data-feather="check-circle"
                             class="text-green-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
@@ -439,7 +268,7 @@
                 <!-- Step 5: Implement -->
                 <div class="flex flex-col items-center group relative">
                     <div
-                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-700 group-hover:border-blue-500 shadow-lg shadow-blue-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
+                        class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-blue-500 shadow-lg shadow-blue-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
                         <i data-feather="layers"
                             class="text-blue-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
@@ -558,7 +387,7 @@
                 <div
                     class="bg-gradient-to-r from-purple-900/30 to-cyan-900/30 border border-purple-500/30 rounded-xl p-8 backdrop-blur-sm shadow-xl">
                     <div class="flex items-center justify-center mb-3">
-                        <i data-feather="shield-check" class="text-purple-400 w-8 h-8 mr-3"></i>
+                        <i data-feather="shield" class="text-purple-400 w-8 h-8 mr-3"></i>
                         <h3 class="text-lg font-bold text-white" data-i18n="innovation_callout_title">Risk Reduction
                             First</h3>
                     </div>
@@ -588,7 +417,7 @@
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service 1 -->
-                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-700/50 transition duration-300 group hover:border-purple-500/0"
+                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-800/50/50 transition duration-300 group hover:border-purple-500/0"
                     data-aos="fade-up" data-aos-delay="100">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-purple-900/30 transition-colors">
@@ -601,7 +430,7 @@
                 </div>
 
                 <!-- Service 2 -->
-                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-700/50 transition duration-300 group hover:border-cyan-500/0"
+                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-800/50/50 transition duration-300 group hover:border-cyan-500/0"
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-cyan-900/30 transition-colors">
@@ -614,7 +443,7 @@
                 </div>
 
                 <!-- Service 3 -->
-                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-700/50 transition duration-300 group hover:border-pink-500/0"
+                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-800/50/50 transition duration-300 group hover:border-pink-500/0"
                     data-aos="fade-up" data-aos-delay="300">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-pink-900/30 transition-colors">
@@ -627,7 +456,7 @@
                 </div>
 
                 <!-- Service 4 -->
-                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-700/50 transition duration-300 group hover:border-blue-500/0"
+                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-800/50/50 transition duration-300 group hover:border-blue-500/0"
                     data-aos="fade-up" data-aos-delay="400">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-900/30 transition-colors">
@@ -640,7 +469,7 @@
                 </div>
 
                 <!-- Service 5 -->
-                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-700/50 transition duration-300 group hover:border-emerald-500/0"
+                <div class="service-card holo-card bg-slate-800/40 p-8 rounded-xl border border-slate-800/50/50 transition duration-300 group hover:border-emerald-500/0"
                     data-aos="fade-up" data-aos-delay="500">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-900/30 transition-colors">
@@ -662,9 +491,9 @@
         <div class="max-w-7xl mx-auto">
             <div class="md:flex md:items-center md:space-x-12">
                 <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
-                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                    <img src="images/abstract_glass_feature.png"
                         alt="Why choose dotsat7"
-                        class="rounded-xl shadow-2xl shadow-purple-900/20 border border-slate-700">
+                        class="rounded-xl shadow-2xl shadow-purple-900/20 border border-slate-800/50">
                 </div>
                 <div class="md:w-1/2" data-aos="fade-left">
                     <h2 class="text-3xl font-bold text-white mb-6" data-i18n="diff_title">Why choose dotsat7?</h2>
@@ -830,7 +659,7 @@
                 <!-- n8n -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-red-400 group-hover:shadow-lg group-hover:shadow-red-500/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-red-400 group-hover:shadow-lg group-hover:shadow-red-500/20 transition-all duration-300">
                         <span class="text-2xl font-bold text-red-500">n8n</span>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">n8n</span>
@@ -839,7 +668,7 @@
                 <!-- Python -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-yellow-400 group-hover:shadow-lg group-hover:shadow-yellow-500/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-yellow-400 group-hover:shadow-lg group-hover:shadow-yellow-500/20 transition-all duration-300">
                         <i data-feather="code" class="text-yellow-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">Python</span>
@@ -848,7 +677,7 @@
                 <!-- Docker -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-blue-400 group-hover:shadow-lg group-hover:shadow-blue-500/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-blue-400 group-hover:shadow-lg group-hover:shadow-blue-500/20 transition-all duration-300">
                         <i data-feather="box" class="text-blue-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">Docker</span>
@@ -857,7 +686,7 @@
                 <!-- AWS -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-orange-400 group-hover:shadow-lg group-hover:shadow-orange-500/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-orange-400 group-hover:shadow-lg group-hover:shadow-orange-500/20 transition-all duration-300">
                         <i data-feather="cloud" class="text-orange-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">AWS</span>
@@ -866,7 +695,7 @@
                 <!-- REST APIs -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-green-400 group-hover:shadow-lg group-hover:shadow-green-500/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-green-400 group-hover:shadow-lg group-hover:shadow-green-500/20 transition-all duration-300">
                         <i data-feather="globe" class="text-green-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">REST APIs</span>
@@ -875,7 +704,7 @@
                 <!-- OpenAI / LLMs -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-purple-400 group-hover:shadow-lg group-hover:shadow-purple-500/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-purple-400 group-hover:shadow-lg group-hover:shadow-purple-500/20 transition-all duration-300">
                         <i data-feather="cpu" class="text-purple-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">LLMs</span>
@@ -884,7 +713,7 @@
                 <!-- Typebot -->
                 <div class="flex flex-col items-center group">
                     <div
-                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-700 group-hover:border-blue-500 group-hover:shadow-lg group-hover:shadow-blue-600/20 transition-all duration-300">
+                        class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-blue-500 group-hover:shadow-lg group-hover:shadow-blue-600/20 transition-all duration-300">
                         <i data-feather="message-circle" class="text-blue-500 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">Typebot</span>
@@ -917,7 +746,7 @@
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Demo 1: AI Ticket Classifier -->
-                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-700 backdrop-blur-md shadow-lg transition duration-300 hover:border-purple-500 group flex flex-col"
+                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-800/50 backdrop-blur-md shadow-lg transition duration-300 hover:border-purple-500 group flex flex-col"
                     data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center mb-6">
                         <div
@@ -952,7 +781,7 @@
                             class="px-2 py-1 bg-purple-900/40 text-purple-300 text-xs rounded-full border border-purple-500/30">NLP</span>
                     </div>
 
-                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                    <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="ai-ticket-classifier.html"
                             class="text-purple-400 font-bold flex items-center text-sm hover:text-purple-300 transition-colors">
                             <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
@@ -962,7 +791,7 @@
                 </div>
 
                 <!-- Demo 2: Sales Forecast Dashboard -->
-                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-700 backdrop-blur-md shadow-lg transition duration-300 hover:border-cyan-500 group flex flex-col"
+                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-800/50 backdrop-blur-md shadow-lg transition duration-300 hover:border-cyan-500 group flex flex-col"
                     data-aos="fade-up" data-aos-delay="200">
                     <div class="flex items-center mb-6">
                         <div
@@ -997,7 +826,7 @@
                             class="px-2 py-1 bg-cyan-900/40 text-cyan-300 text-xs rounded-full border border-cyan-500/30">Analytics</span>
                     </div>
 
-                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                    <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="sales-forecast-dashboard.html"
                             class="text-cyan-400 font-bold flex items-center text-sm hover:text-cyan-300 transition-colors">
                             <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
@@ -1007,7 +836,7 @@
                 </div>
 
                 <!-- Demo 3: Knowledge Chatbot Prototype -->
-                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-700 backdrop-blur-md shadow-lg transition duration-300 hover:border-pink-500 group flex flex-col"
+                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-800/50 backdrop-blur-md shadow-lg transition duration-300 hover:border-pink-500 group flex flex-col"
                     data-aos="fade-up" data-aos-delay="300">
                     <div class="flex items-center mb-6">
                         <div
@@ -1043,7 +872,7 @@
                             class="px-2 py-1 bg-pink-900/40 text-pink-300 text-xs rounded-full border border-pink-500/30">OpenAI</span>
                     </div>
 
-                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                    <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="chatbot.html"
                             class="text-pink-400 font-bold flex items-center text-sm hover:text-pink-300 transition-colors">
                             <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
@@ -1053,7 +882,7 @@
                 </div>
 
                 <!-- Demo 4: AI ERP Hub -->
-                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-700 backdrop-blur-md shadow-lg transition duration-300 hover:border-indigo-500 group flex flex-col"
+                <div class="bg-slate-800/60 p-8 rounded-xl border border-slate-800/50 backdrop-blur-md shadow-lg transition duration-300 hover:border-indigo-500 group flex flex-col"
                     data-aos="fade-up" data-aos-delay="400">
                     <div class="flex items-center mb-6">
                         <div
@@ -1089,7 +918,7 @@
                             class="px-2 py-1 bg-indigo-900/40 text-indigo-300 text-xs rounded-full border border-indigo-500/30">Multi-Tenant</span>
                     </div>
 
-                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                    <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="ai-erp-hub.html"
                             class="text-indigo-400 font-bold flex items-center text-sm hover:text-indigo-300 transition-colors">
                             <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
@@ -1119,7 +948,7 @@
                 <p class="text-xl text-slate-400" data-i18n="roi_subtitle">See how much manual work is costing you.</p>
             </div>
 
-            <div class="bg-slate-800/60 p-8 rounded-2xl border border-slate-700 backdrop-blur-md shadow-xl">
+            <div class="bg-slate-800/60 p-8 rounded-2xl border border-slate-800/50 backdrop-blur-md shadow-xl">
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <!-- Inputs -->
                     <div class="space-y-8">
@@ -1150,7 +979,7 @@
                     </div>
 
                     <!-- Result -->
-                    <div class="text-center md:text-left bg-slate-900/50 p-6 rounded-xl border border-slate-700/50">
+                    <div class="text-center md:text-left bg-slate-900/50 p-6 rounded-xl border border-slate-800/50/50">
                         <p class="text-slate-400 text-sm uppercase tracking-wider mb-2" data-i18n="roi_result_title">
                             Annual Cost of Manual Work</p>
                         <div class="text-4xl md:text-5xl font-bold text-white mb-2 glow-text">
@@ -1252,7 +1081,7 @@
             <div class="flex justify-center" data-aos="fade-up">
                 <div class="w-full max-w-lg">
                     <div
-                        class="bg-slate-800/60 p-10 rounded-2xl border border-slate-700 backdrop-blur-sm text-center shadow-xl ring-1 ring-white/5">
+                        class="bg-slate-800/60 p-10 rounded-2xl border border-slate-800/50 backdrop-blur-sm text-center shadow-xl ring-1 ring-white/5">
 
                         <!-- Primary CTA -->
                         <div class="mb-8">
@@ -1268,13 +1097,13 @@
                         <div class="mb-8">
                             <button
                                 onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
-                                class="flex items-center justify-center w-full bg-slate-700/50 hover:bg-slate-700 text-slate-200 px-6 py-3 rounded-lg font-medium transition-colors border border-slate-600 hover:border-slate-500">
+                                class="flex items-center justify-center w-full bg-slate-700/50 hover:bg-slate-700 text-slate-200 px-6 py-3 rounded-xl font-medium min-h-[44px] hover:scale-105 transition-all duration-300 transition-colors border border-slate-600 hover:border-slate-500">
                                 <i data-feather="calendar" class="mr-2 w-5 h-5 text-purple-400"></i>
                                 <span data-i18n="contact_book">Book a Discovery Call</span>
                             </button>
                         </div>
 
-                        <div class="flex flex-col items-center space-y-2 pt-6 border-t border-slate-700/50">
+                        <div class="flex flex-col items-center space-y-2 pt-6 border-t border-slate-800/50/50">
                             <div class="flex items-center text-slate-400 hover:text-white transition-colors">
                                 <i data-feather="mail" class="w-5 h-5 mr-3"></i>
                                 <a href="mailto:faleconosco@dotsat7.com" class="text-lg">faleconosco@dotsat7.com</a>
@@ -1431,7 +1260,7 @@
                 "nav_contact": "Contact",
 
                 //Hero
-                "hero_title": "Turning complex ideas into production-ready systems.",
+                "hero_title": "We build AI systems that actually work in production.",
                 "hero_subtitle": "At dotsat7, we help businesses use AI and modern technology to scale sustainably — from early concepts to real-world implementation.",
                 "hero_supporting": "We design, prototype, and deliver solutions end to end, so technology accelerates your business instead of slowing it down.",
                 "hero_cta_primary": "See how we work",
@@ -1439,9 +1268,9 @@
                 // Intro Section
                 "intro_small_title": "AI is powerful — but it shouldn't be a distraction",
                 "intro_p1": "AI is changing every industry.",
-                "intro_p2": "It allows businesses to scale in ways that were hard to imagine just a few years ago — but learning, integrating, and maintaining AI systems can quickly become overwhelming.",
+                "intro_p2": "We take on the complexity of APIs, backends, and agent orchestration so you can focus on running your business.",
                 "intro_p3": "At dotsat7, we take on that complexity for you.",
-                "intro_p4": "We use AI as a practical engineering tool to design, prototype, and implement solutions in a sustainable way, so you can focus on running and growing your business — not on wiring chatbots, connecting APIs, or chasing the latest tools.",
+                "intro_p4": "",
 
                 // How We Work
                 "hww_title": "Our End-to-End Demo-First Approach",
@@ -1631,7 +1460,7 @@
                 "nav_contact": "Contato",
 
                 // Hero
-                "hero_title": "Transformando ideias complexas em sistemas prontos para produção.",
+                "hero_title": "Construímos sistemas de IA que realmente funcionam em produção.",
                 "hero_subtitle": "Na dotsat7, ajudamos empresas a usar IA e tecnologia moderna para escalar de forma sustentável — desde conceitos iniciais até implementação real.",
                 "hero_supporting": "Projetamos, prototipamos e entregamos soluções de ponta a ponta, para que a tecnologia acelere seu negócio ao invés de desacelerá-lo.",
                 "hero_cta_primary": "Veja como trabalhamos",
@@ -1949,7 +1778,7 @@
 
         <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-0">
             <!-- Modal Panel -->
-            <div class="relative transform overflow-hidden rounded-2xl bg-slate-800 border border-slate-700 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            <div class="relative transform overflow-hidden rounded-2xl bg-slate-800 border border-slate-800/50 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 id="modal-panel">
 
                 <!-- Close Button -->

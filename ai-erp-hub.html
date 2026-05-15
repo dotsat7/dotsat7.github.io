@@ -5,70 +5,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Hub for ERP Intelligence - Interactive Proof | dotsat7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <style>
-        .hero-gradient {
-            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
-        }
-
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Flow Animation Styles */
-        .flow-step {
-            transition: all 0.5s ease;
-            opacity: 0.4;
-            transform: scale(0.95);
-        }
-
-        .flow-step.active {
-            opacity: 1;
-            transform: scale(1.05);
-            border-color: #a855f7;
-            /* purple-500 */
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
-        }
-
-        .flow-line {
-            transition: all 0.5s ease;
-            width: 0%;
-            background: linear-gradient(90deg, #a855f7, #06b6d4);
-        }
-
-        @keyframes pulse-glow {
-
-            0%,
-            100% {
-                box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
-            }
-
-            50% {
-                box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
-            }
-        }
-
-        .animate-pulse-glow {
-            animation: pulse-glow 2s infinite;
-        }
-    </style>
+    <script src="https://unpkg.com/feather-icons"></script>
 </head>
 
 <body class="bg-slate-900 text-slate-50 font-sans hero-gradient min-h-screen flex flex-col">
 
     <!-- Navigation -->
-    <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg border-b border-slate-700 fixed w-full z-50">
+    <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg border-b border-slate-800/50 fixed w-full z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <div class="flex-shrink-0 flex items-center">
-                        <a href="index.html" class="flex items-center">
-                            <img src="images/dotsat_logo.png" alt="dotsat7 Logo" class="h-16 w-auto mr-3 rounded-full">
+                        <a href="index.html" class="flex items-center group relative">
+                            <!-- AI Energy Glow Effect -->
+                            <div class="absolute inset-0 bg-cyan-500 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-700"></div>
+                            <div class="absolute inset-0 bg-purple-500 rounded-full blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-700 mix-blend-screen animate-pulse"></div>
+                            
+                            <!-- Original Logo -->
+                            <img src="images/dotsat_logo.png" alt="dotsat7 Logo" class="h-16 w-auto mr-3 rounded-full relative z-10 border border-transparent group-hover:border-purple-500/30 transition-all duration-300 group-hover:scale-105">
                         </a>
                     </div>
                     <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
@@ -252,7 +225,7 @@
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step1-status"></div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-700 w-full">
+                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
                                     <h4 class="font-bold text-white text-lg" data-i18n="step1_title">1. Ingest Request
                                     </h4>
                                     <p class="text-slate-400 text-sm" data-i18n="step1_desc">ERP Module triggers webhook
@@ -269,7 +242,7 @@
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step2-status"></div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-700 w-full">
+                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
                                     <h4 class="font-bold text-white text-lg" data-i18n="step2_title">2. Inject Client
                                         DNA</h4>
                                     <p class="text-slate-400 text-sm" data-i18n="step2_desc">Retrieve specific business
@@ -287,7 +260,7 @@
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step3-status"></div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-700 w-full">
+                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
                                     <h4 class="font-bold text-white text-lg" data-i18n="step3_title">3. Select Expert
                                     </h4>
                                     <p class="text-slate-400 text-sm" data-i18n="step3_desc">Dynamic routing to <span
@@ -305,7 +278,7 @@
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step4-status"></div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-700 w-full">
+                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
                                     <h4 class="font-bold text-white text-lg" data-i18n="step4_title">4. Orchestrate &
                                         Govern</h4>
                                     <p class="text-slate-400 text-sm" data-i18n="step4_desc">LLM Adapter processing.
@@ -317,7 +290,7 @@
 
                         <!-- Final Output -->
                         <div id="finalOutput"
-                            class="mt-8 bg-slate-900 border border-slate-700 rounded-xl p-6 opacity-50 transition-all duration-500 transform translate-y-4">
+                            class="mt-8 bg-slate-900 border border-slate-800/50 rounded-xl p-6 opacity-50 transition-all duration-300 transform translate-y-4">
                             <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-2">
                                 <span class="text-xs font-bold text-purple-400 uppercase tracking-wider"
                                     data-i18n="sim_output_title">AI
@@ -350,7 +323,7 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-700 hover:border-purple-500/50 transition-colors"
+                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
                     data-aos="fade-up">
                     <div
                         class="w-12 h-12 bg-purple-900/30 rounded-lg flex items-center justify-center mb-6 text-purple-400">
@@ -363,7 +336,7 @@
                         hardcoded prompts.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-700 hover:border-purple-500/50 transition-colors"
+                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
                     data-aos="fade-up" data-aos-delay="100">
                     <div
                         class="w-12 h-12 bg-cyan-900/30 rounded-lg flex items-center justify-center mb-6 text-cyan-400">
@@ -376,11 +349,11 @@
                         versioning strategy.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-700 hover:border-purple-500/50 transition-colors"
+                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="w-12 h-12 bg-pink-900/30 rounded-lg flex items-center justify-center mb-6 text-pink-400">
-                        <i data-feather="fingerprint"></i>
+                        <i data-feather="key"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail3_title">3. Client DNA Injection</h3>
                     <p class="text-slate-400" data-i18n="detail3_desc">The response adapts to industry, profile, and
@@ -388,7 +361,7 @@
                         just the question.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-700 hover:border-purple-500/50 transition-colors"
+                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
                     data-aos="fade-up" data-aos-delay="300">
                     <div
                         class="w-12 h-12 bg-blue-900/30 rounded-lg flex items-center justify-center mb-6 text-blue-400">
@@ -400,7 +373,7 @@
                         limits, and provider abstraction.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-700 hover:border-purple-500/50 transition-colors"
+                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
                     data-aos="fade-up" data-aos-delay="400">
                     <div
                         class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 text-green-400">
@@ -445,7 +418,7 @@
             </div>
             <div class="md:w-1/2" data-aos="fade-left">
                 <div
-                    class="bg-gradient-to-br from-purple-900/20 to-slate-900 border border-slate-700 rounded-2xl p-8 shadow-2xl relative">
+                    class="bg-gradient-to-br from-purple-900/20 to-slate-900 border border-slate-800/50 rounded-2xl p-8 shadow-2xl relative">
                     <div class="absolute -top-4 -right-4 w-20 h-20 bg-cyan-500/10 rounded-full blur-xl"></div>
                     <h3 class="text-2xl font-bold text-white mb-4" data-i18n="why_callout_title">Built for Scale, Not
                         for Demos</h3>
@@ -673,7 +646,7 @@
             if (type === 'warn') color = 'text-yellow-400';
             if (type === 'error') color = 'text-red-400';
 
-            div.className = `${color} font-mono text-xs border-l-2 border-slate-700 pl-2 py-1 mb-1 animate-fade-in`;
+            div.className = `${color} font-mono text-xs border-l-2 border-slate-800/50 pl-2 py-1 mb-1 animate-fade-in`;
             div.innerHTML = `<span class="opacity-50">[${time}]</span> ${message}`;
 
             logs.appendChild(div);
