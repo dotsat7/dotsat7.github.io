@@ -23,7 +23,7 @@
     </script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     
 </head>
 
@@ -65,7 +65,7 @@
                     <div class="-mr-2 flex items-center md:hidden">
                         <button type="button" id="mobile-menu-button"
                             class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
-                            <i data-feather="menu"></i>
+                            <i data-lucide="menu"></i>
                         </button>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
 
                 <button onclick="openArchModal()"
                     class="flex items-center px-4 py-2 bg-purple-900/20 rounded-lg text-sm text-purple-400 border border-purple-500/50 hover:bg-purple-900/40 transition-colors mb-4">
-                    <i data-feather="layers" class="w-4 h-4 mr-2"></i>
+                    <i data-lucide="layers" class="w-4 h-4 mr-2"></i>
                     View Architecture
                 </button>
                 <p class="text-slate-300 text-lg leading-relaxed">
@@ -207,11 +207,11 @@
             <div class="w-full max-w-4xl glass-panel rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-600 relative">
                 <button onclick="closeArchModal()"
                     class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
-                    <i data-feather="x" class="w-6 h-6"></i>
+                    <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
 
                 <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <i data-feather="cpu" class="text-purple-400 mr-3"></i> <span data-i18n="modal_title">System
+                    <i data-lucide="cpu" class="text-purple-400 mr-3"></i> <span data-i18n="modal_title">System
                         Architecture</span>
                 </h2>
 
@@ -223,7 +223,7 @@
                         <div class="flex flex-col items-center text-center group">
                             <div
                                 class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center mb-3 shadow-lg group-hover:border-blue-400 transition-colors">
-                                <i data-feather="mail" class="text-blue-400"></i>
+                                <i data-lucide="mail" class="text-blue-400"></i>
                             </div>
                             <div class="text-sm font-semibold text-slate-200" data-i18n="step_ticket">Incoming Ticket
                             </div>
@@ -242,7 +242,7 @@
                         <div class="flex flex-col items-center text-center group">
                             <div
                                 class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center mb-3 shadow-lg group-hover:border-purple-400 transition-colors">
-                                <i data-feather="server" class="text-purple-400"></i>
+                                <i data-lucide="server" class="text-purple-400"></i>
                             </div>
                             <div class="text-sm font-semibold text-slate-200" data-i18n="step_gateway">API Gateway</div>
                             <div class="text-xs text-slate-500" data-i18n="step_gateway_sub">REST / GraphQL</div>
@@ -261,7 +261,7 @@
                             <div
                                 class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-900/50 to-blue-900/50 border border-purple-500/50 flex items-center justify-center mb-3 shadow-lg group-hover:border-purple-400 transition-colors relative overflow-hidden">
                                 <div class="absolute inset-0 bg-purple-500/10 animate-pulse"></div>
-                                <i data-feather="zap" class="text-white relative z-10"></i>
+                                <i data-lucide="zap" class="text-white relative z-10"></i>
                             </div>
                             <div class="text-sm font-semibold text-white" data-i18n="step_nlp">NLP Engine</div>
                             <div class="text-xs text-purple-300" data-i18n="step_nlp_sub">Classification Model</div>
@@ -279,7 +279,7 @@
                         <div class="flex flex-col items-center text-center group">
                             <div
                                 class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center mb-3 shadow-lg group-hover:border-green-400 transition-colors">
-                                <i data-feather="check-circle" class="text-green-400"></i>
+                                <i data-lucide="check-circle" class="text-green-400"></i>
                             </div>
                             <div class="text-sm font-semibold text-slate-200" data-i18n="step_action">Action</div>
                             <div class="text-xs text-slate-500" data-i18n="step_action_sub">Route / Auto-Reply</div>
@@ -298,7 +298,7 @@
     </div>
 
     <script>
-        feather.replace();
+        lucide.createIcons();
 
         // Translations & Language Logic
         const translations = {
@@ -483,7 +483,7 @@
         document.getElementById('mobile-menu-button').addEventListener('click', function () {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
-            feather.replace();
+            lucide.createIcons();
         });
 
         // Close mobile menu when clicking a link
@@ -495,7 +495,7 @@
 
         function openArchModal() {
             document.getElementById('archModal').classList.remove('hidden');
-            feather.replace();
+            lucide.createIcons();
         }
 
         function closeArchModal() {

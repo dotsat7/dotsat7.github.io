@@ -24,7 +24,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body class="bg-slate-900 text-slate-50 font-sans hero-gradient min-h-screen flex flex-col">
@@ -65,7 +65,7 @@
                 <div class="-mr-2 flex items-center md:hidden">
                     <button type="button" id="mobile-menu-button"
                         class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
-                        <i data-feather="menu"></i>
+                        <i data-lucide="menu"></i>
                     </button>
                 </div>
             </div>
@@ -117,7 +117,7 @@
             <div data-aos="fade-up" data-aos-delay="300">
                 <a href="#simulation"
                     class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition duration-300 shadow-lg shadow-purple-500/30 ring-1 ring-purple-500 inline-flex items-center">
-                    <i data-feather="play-circle" class="mr-2"></i> <span data-i18n="hero_cta">Run the Interactive
+                    <i data-lucide="play-circle" class="mr-2"></i> <span data-i18n="hero_cta">Run the Interactive
                         Proof</span>
                 </a>
             </div>
@@ -189,7 +189,7 @@
 
                             <button onclick="runSimulation()"
                                 class="w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-bold py-3 rounded-lg shadow-lg shadow-purple-900/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center">
-                                <i data-feather="zap" class="mr-2 w-5 h-5"></i> <span data-i18n="sim_btn_run">Run
+                                <i data-lucide="zap" class="mr-2 w-5 h-5"></i> <span data-i18n="sim_btn_run">Run
                                     Simulation</span>
                             </button>
                         </div>
@@ -221,7 +221,7 @@
                             <div class="relative z-10 flex items-center group flow-step" id="step1">
                                 <div
                                     class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-feather="arrow-right-circle" class="text-slate-400 w-8 h-8"></i>
+                                    <i data-lucide="arrow-right-circle" class="text-slate-400 w-8 h-8"></i>
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step1-status"></div>
                                 </div>
@@ -238,7 +238,7 @@
                             <div class="relative z-10 flex items-center group flow-step" id="step2">
                                 <div
                                     class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-feather="database" class="text-slate-400 w-8 h-8"></i>
+                                    <i data-lucide="database" class="text-slate-400 w-8 h-8"></i>
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step2-status"></div>
                                 </div>
@@ -256,7 +256,7 @@
                             <div class="relative z-10 flex items-center group flow-step" id="step3">
                                 <div
                                     class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-feather="users" class="text-slate-400 w-8 h-8"></i>
+                                    <i data-lucide="users" class="text-slate-400 w-8 h-8"></i>
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step3-status"></div>
                                 </div>
@@ -274,7 +274,7 @@
                             <div class="relative z-10 flex items-center group flow-step" id="step4">
                                 <div
                                     class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-feather="cpu" class="text-slate-400 w-8 h-8"></i>
+                                    <i data-lucide="cpu" class="text-slate-400 w-8 h-8"></i>
                                     <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
                                         id="step4-status"></div>
                                 </div>
@@ -323,11 +323,11 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
+                <div class="service-card p-8 rounded-xl"
                     data-aos="fade-up">
                     <div
                         class="w-12 h-12 bg-purple-900/30 rounded-lg flex items-center justify-center mb-6 text-purple-400">
-                        <i data-feather="layers"></i>
+                        <i data-lucide="layers"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail1_title">1. ERP Context Selection
                     </h3>
@@ -336,11 +336,11 @@
                         hardcoded prompts.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
+                <div class="service-card p-8 rounded-xl"
                     data-aos="fade-up" data-aos-delay="100">
                     <div
                         class="w-12 h-12 bg-cyan-900/30 rounded-lg flex items-center justify-center mb-6 text-cyan-400">
-                        <i data-feather="git-branch"></i>
+                        <i data-lucide="git-branch"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail2_title">2. Dynamic Specialist
                         Selection</h3>
@@ -349,11 +349,11 @@
                         versioning strategy.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
+                <div class="service-card p-8 rounded-xl"
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="w-12 h-12 bg-pink-900/30 rounded-lg flex items-center justify-center mb-6 text-pink-400">
-                        <i data-feather="key"></i>
+                        <i data-lucide="key"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail3_title">3. Client DNA Injection</h3>
                     <p class="text-slate-400" data-i18n="detail3_desc">The response adapts to industry, profile, and
@@ -361,11 +361,11 @@
                         just the question.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
+                <div class="service-card p-8 rounded-xl"
                     data-aos="fade-up" data-aos-delay="300">
                     <div
                         class="w-12 h-12 bg-blue-900/30 rounded-lg flex items-center justify-center mb-6 text-blue-400">
-                        <i data-feather="sliders"></i>
+                        <i data-lucide="sliders"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail4_title">4. LLM Orchestration</h3>
                     <p class="text-slate-400" data-i18n="detail4_desc">Routed through a resilient adapter layer designed
@@ -373,11 +373,11 @@
                         limits, and provider abstraction.</p>
                 </div>
 
-                <div class="bg-slate-800/30 p-8 rounded-xl border border-slate-800/50 hover:border-purple-500/50 transition-colors"
+                <div class="service-card p-8 rounded-xl"
                     data-aos="fade-up" data-aos-delay="400">
                     <div
                         class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 text-green-400">
-                        <i data-feather="shield"></i>
+                        <i data-lucide="shield"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail5_title">5. Governance by Design</h3>
                     <p class="text-slate-400" data-i18n="detail5_desc">Every request tracked with token usage, estimated
@@ -399,19 +399,19 @@
                 </p>
                 <ul class="space-y-4">
                     <li class="flex items-start text-slate-300">
-                        <i data-feather="check" class="text-green-400 mr-3 mt-1"></i>
+                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
                         <span data-i18n="why_li1">Predictable costs</span>
                     </li>
                     <li class="flex items-start text-slate-300">
-                        <i data-feather="check" class="text-green-400 mr-3 mt-1"></i>
+                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
                         <span data-i18n="why_li2">Consistent outputs</span>
                     </li>
                     <li class="flex items-start text-slate-300">
-                        <i data-feather="check" class="text-green-400 mr-3 mt-1"></i>
+                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
                         <span data-i18n="why_li3">Clear ownership & auditability</span>
                     </li>
                     <li class="flex items-start text-slate-300">
-                        <i data-feather="check" class="text-green-400 mr-3 mt-1"></i>
+                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
                         <span data-i18n="why_li4">Safe enterprise adoption</span>
                     </li>
                 </ul>
@@ -459,7 +459,7 @@
 
     <script>
         // Init Icons
-        feather.replace();
+        lucide.createIcons();
         AOS.init({ once: true, duration: 800 });
 
         // Translations
@@ -767,7 +767,7 @@
         document.getElementById('mobile-menu-button').addEventListener('click', function () {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
-            feather.replace();
+            lucide.createIcons();
         });
 
         // Close mobile menu when clicking a link

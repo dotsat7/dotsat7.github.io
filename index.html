@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Calendly Widget CSS -->
     <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -89,7 +89,7 @@
                     <div class="-mr-2 flex items-center md:hidden">
                         <button type="button" id="mobile-menu-button"
                             class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
-                            <i data-feather="menu"></i>
+                            <i data-lucide="menu"></i>
                         </button>
                     </div>
                 </div>
@@ -132,12 +132,12 @@
         <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40"></canvas>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="md:flex md:items-center md:justify-between">
-                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 glow-text bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-cyan-400 to-purple-400 leading-tight"
+                <div class="md:w-1/2 mb-10 md:mb-0 pr-8" data-aos="fade-right">
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 glow-text bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-100 to-slate-400 leading-tight tracking-tight"
                         data-i18n="hero_title">
                         Turning complex ideas into production-ready systems.
                     </h1>
-                    <p class="text-xl mb-4 text-slate-300 leading-relaxed" data-i18n="hero_subtitle">
+                    <p class="text-2xl mb-6 text-slate-300 leading-relaxed font-light" data-i18n="hero_subtitle">
                         At dotSat7, we help businesses use AI and modern technology to scale sustainably — from early
                         concepts to real-world implementation.
                     </p>
@@ -160,23 +160,27 @@
     </section>
 
     <!-- Intro Section -->
-    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <p class="text-sm font-semibold tracking-wide text-purple-400 mb-6 uppercase"
-                    data-i18n="intro_small_title">
-                    AI is powerful — but it shouldn't be a distraction
-                </p>
-                <div class="space-y-6 text-lg text-slate-300 leading-relaxed">
+    <section class="py-32 px-4 sm:px-6 lg:px-8 bg-slate-900 border-b border-slate-800/50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mt-32 -mr-32 w-96 h-96 bg-purple-900/10 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5" data-aos="fade-right">
+                    <p class="text-sm font-bold tracking-widest text-cyan-400 mb-4 uppercase"
+                        data-i18n="intro_small_title">
+                        AI is powerful — but it shouldn't be a distraction
+                    </p>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-white leading-tight">Complexity,<br><span class="text-slate-500">managed.</span></h2>
+                </div>
+                <div class="lg:col-span-7 space-y-6 text-xl text-slate-300 leading-relaxed font-light lg:border-l lg:border-slate-800/80 lg:pl-10" data-aos="fade-left" data-aos-delay="100">
                     <p data-i18n="intro_p1">
-                        <strong class="text-white">AI is changing every industry.</strong>
+                        <strong class="text-white font-semibold">AI is changing every industry.</strong>
                     </p>
                     <p data-i18n="intro_p2">
                         It allows businesses to scale in ways that were hard to imagine just a few years ago — but
                         learning, integrating, and maintaining AI systems can quickly become overwhelming.
                     </p>
                     <p data-i18n="intro_p3">
-                        <strong class="text-white">At dotSat7, we take on that complexity for you.</strong>
+                        <strong class="text-white font-semibold">At dotSat7, we take on that complexity for you.</strong>
                     </p>
                     <p data-i18n="intro_p4">
                         We use AI as a practical engineering tool to design, prototype, and implement solutions in a
@@ -205,7 +209,7 @@
                 <div class="flex flex-col items-center group relative">
                     <div
                         class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-purple-500 shadow-lg shadow-purple-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
-                        <i data-feather="search"
+                        <i data-lucide="search"
                             class="text-purple-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
                             class="absolute -top-2 -right-2 w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
@@ -221,7 +225,7 @@
                 <div class="flex flex-col items-center group relative">
                     <div
                         class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-pink-500 shadow-lg shadow-pink-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
-                        <i data-feather="zap"
+                        <i data-lucide="zap"
                             class="text-pink-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
                             class="absolute -top-2 -right-2 w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
@@ -237,7 +241,7 @@
                 <div class="flex flex-col items-center group relative">
                     <div
                         class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-cyan-500 shadow-lg shadow-cyan-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
-                        <i data-feather="monitor"
+                        <i data-lucide="monitor"
                             class="text-cyan-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
                             class="absolute -top-2 -right-2 w-8 h-8 bg-cyan-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
@@ -253,7 +257,7 @@
                 <div class="flex flex-col items-center group relative">
                     <div
                         class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-green-500 shadow-lg shadow-green-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
-                        <i data-feather="check-circle"
+                        <i data-lucide="check-circle"
                             class="text-green-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
                             class="absolute -top-2 -right-2 w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
@@ -269,7 +273,7 @@
                 <div class="flex flex-col items-center group relative">
                     <div
                         class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center border-2 border-slate-800/50 group-hover:border-blue-500 shadow-lg shadow-blue-500/10 transition-all duration-300 mb-6 bg-slate-900/80 backdrop-blur-sm">
-                        <i data-feather="layers"
+                        <i data-lucide="layers"
                             class="text-blue-400 w-10 h-10 group-hover:scale-110 transition-transform"></i>
                         <div
                             class="absolute -top-2 -right-2 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
@@ -286,7 +290,7 @@
                 <a href="#contact"
                     class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-white px-8 py-3 rounded-lg font-medium transition duration-300 border border-slate-600 hover:border-purple-500"
                     data-i18n="hww_cta">
-                    Explore Our Process <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                    Explore Our Process <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
                 </a>
             </div>
         </div>
@@ -307,7 +311,7 @@
                             <!-- Problem -->
                             <div class="flex items-start">
                                 <div class="bg-red-500/20 p-2 rounded-lg mr-4 mt-1">
-                                    <i data-feather="alert-triangle" class="text-red-400 w-5 h-5"></i>
+                                    <i data-lucide="alert-triangle" class="text-red-400 w-5 h-5"></i>
                                 </div>
                                 <div>
                                     <h4 class="text-white font-bold mb-1" data-i18n="proof_problem_title">Problem</h4>
@@ -318,7 +322,7 @@
                             <!-- Solution -->
                             <div class="flex items-start">
                                 <div class="bg-blue-500/20 p-2 rounded-lg mr-4 mt-1">
-                                    <i data-feather="cpu" class="text-blue-400 w-5 h-5"></i>
+                                    <i data-lucide="cpu" class="text-blue-400 w-5 h-5"></i>
                                 </div>
                                 <div>
                                     <h4 class="text-white font-bold mb-1" data-i18n="proof_solution_title">Solution</h4>
@@ -329,7 +333,7 @@
                             <!-- Outcome -->
                             <div class="flex items-start">
                                 <div class="bg-green-500/20 p-2 rounded-lg mr-4 mt-1">
-                                    <i data-feather="trending-up" class="text-green-400 w-5 h-5"></i>
+                                    <i data-lucide="trending-up" class="text-green-400 w-5 h-5"></i>
                                 </div>
                                 <div>
                                     <h4 class="text-white font-bold mb-1" data-i18n="proof_outcome_title">Outcome</h4>
@@ -350,7 +354,7 @@
                     <a href="#portfolio"
                         class="inline-flex items-center text-purple-400 font-bold hover:text-purple-300 transition-colors group">
                         <span data-i18n="proof_cta">See a Working Demo</span>
-                        <i data-feather="arrow-right"
+                        <i data-lucide="arrow-right"
                             class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
                     </a>
                 </div>
@@ -387,7 +391,7 @@
                 <div
                     class="bg-gradient-to-r from-purple-900/30 to-cyan-900/30 border border-purple-500/30 rounded-xl p-8 backdrop-blur-sm shadow-xl">
                     <div class="flex items-center justify-center mb-3">
-                        <i data-feather="shield" class="text-purple-400 w-8 h-8 mr-3"></i>
+                        <i data-lucide="shield" class="text-purple-400 w-8 h-8 mr-3"></i>
                         <h3 class="text-lg font-bold text-white" data-i18n="innovation_callout_title">Risk Reduction
                             First</h3>
                     </div>
@@ -421,7 +425,7 @@
                     data-aos="fade-up" data-aos-delay="100">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-purple-900/30 transition-colors">
-                        <i data-feather="message-square" class="text-purple-400 w-8 h-8"></i>
+                        <i data-lucide="message-square" class="text-purple-400 w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white group-hover:text-purple-300 transition-colors"
                         data-i18n="service1_title">Intelligent Chatbots</h3>
@@ -434,7 +438,7 @@
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-cyan-900/30 transition-colors">
-                        <i data-feather="share-2" class="text-cyan-400 w-8 h-8"></i>
+                        <i data-lucide="share-2" class="text-cyan-400 w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white group-hover:text-cyan-300 transition-colors"
                         data-i18n="service2_title">API Integrations</h3>
@@ -447,7 +451,7 @@
                     data-aos="fade-up" data-aos-delay="300">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-pink-900/30 transition-colors">
-                        <i data-feather="git-merge" class="text-pink-400 w-8 h-8"></i>
+                        <i data-lucide="git-merge" class="text-pink-400 w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white group-hover:text-pink-300 transition-colors"
                         data-i18n="service3_title">n8n Workflows</h3>
@@ -460,7 +464,7 @@
                     data-aos="fade-up" data-aos-delay="400">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-900/30 transition-colors">
-                        <i data-feather="cpu" class="text-blue-400 w-8 h-8"></i>
+                        <i data-lucide="cpu" class="text-blue-400 w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white group-hover:text-blue-300 transition-colors"
                         data-i18n="service4_title">AI Applications</h3>
@@ -473,7 +477,7 @@
                     data-aos="fade-up" data-aos-delay="500">
                     <div
                         class="w-16 h-16 bg-slate-700/50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-emerald-900/30 transition-colors">
-                        <i data-feather="server" class="text-emerald-400 w-8 h-8"></i>
+                        <i data-lucide="server" class="text-emerald-400 w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-3 text-white group-hover:text-emerald-300 transition-colors"
                         data-i18n="service5_title">Intelligent Backends</h3>
@@ -499,35 +503,35 @@
                     <h2 class="text-3xl font-bold text-white mb-6" data-i18n="diff_title">Why choose dotsat7?</h2>
                     <div class="space-y-4">
                         <div class="flex items-start">
-                            <i data-feather="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <i data-lucide="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
                             <div>
                                 <h4 class="text-lg font-medium text-white" data-i18n="diff1_title">Low Risk & High
                                     Predictability</h4>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <i data-feather="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <i data-lucide="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
                             <div>
                                 <h4 class="text-lg font-medium text-white" data-i18n="diff2_title">Simple, Modular &
                                     Scalable Architecture</h4>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <i data-feather="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <i data-lucide="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
                             <div>
                                 <h4 class="text-lg font-medium text-white" data-i18n="diff3_title">Technical Projects
                                     with Clearly Defined Scope</h4>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <i data-feather="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <i data-lucide="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
                             <div>
                                 <h4 class="text-lg font-medium text-white" data-i18n="diff4_title">Fast & Secure
                                     Delivery</h4>
                             </div>
                         </div>
                         <div class="flex items-start">
-                            <i data-feather="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
+                            <i data-lucide="check-circle" class="text-green-500 mr-3 mt-1 flex-shrink-0"></i>
                             <div>
                                 <h4 class="text-lg font-medium text-white" data-i18n="diff5_title">Clear & Objective
                                     Communication</h4>
@@ -669,7 +673,7 @@
                 <div class="flex flex-col items-center group">
                     <div
                         class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-yellow-400 group-hover:shadow-lg group-hover:shadow-yellow-500/20 transition-all duration-300">
-                        <i data-feather="code" class="text-yellow-400 w-8 h-8"></i>
+                        <i data-lucide="code" class="text-yellow-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">Python</span>
                 </div>
@@ -678,7 +682,7 @@
                 <div class="flex flex-col items-center group">
                     <div
                         class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-blue-400 group-hover:shadow-lg group-hover:shadow-blue-500/20 transition-all duration-300">
-                        <i data-feather="box" class="text-blue-400 w-8 h-8"></i>
+                        <i data-lucide="box" class="text-blue-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">Docker</span>
                 </div>
@@ -687,7 +691,7 @@
                 <div class="flex flex-col items-center group">
                     <div
                         class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-orange-400 group-hover:shadow-lg group-hover:shadow-orange-500/20 transition-all duration-300">
-                        <i data-feather="cloud" class="text-orange-400 w-8 h-8"></i>
+                        <i data-lucide="cloud" class="text-orange-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">AWS</span>
                 </div>
@@ -696,7 +700,7 @@
                 <div class="flex flex-col items-center group">
                     <div
                         class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-green-400 group-hover:shadow-lg group-hover:shadow-green-500/20 transition-all duration-300">
-                        <i data-feather="globe" class="text-green-400 w-8 h-8"></i>
+                        <i data-lucide="globe" class="text-green-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">REST APIs</span>
                 </div>
@@ -705,7 +709,7 @@
                 <div class="flex flex-col items-center group">
                     <div
                         class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-purple-400 group-hover:shadow-lg group-hover:shadow-purple-500/20 transition-all duration-300">
-                        <i data-feather="cpu" class="text-purple-400 w-8 h-8"></i>
+                        <i data-lucide="cpu" class="text-purple-400 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">LLMs</span>
                 </div>
@@ -714,7 +718,7 @@
                 <div class="flex flex-col items-center group">
                     <div
                         class="w-16 h-16 flex items-center justify-center bg-slate-800 rounded-lg border border-slate-800/50 group-hover:border-blue-500 group-hover:shadow-lg group-hover:shadow-blue-600/20 transition-all duration-300">
-                        <i data-feather="message-circle" class="text-blue-500 w-8 h-8"></i>
+                        <i data-lucide="message-circle" class="text-blue-500 w-8 h-8"></i>
                     </div>
                     <span class="mt-2 text-sm text-slate-400 font-medium">Typebot</span>
                 </div>
@@ -751,7 +755,7 @@
                     <div class="flex items-center mb-6">
                         <div
                             class="p-3 bg-purple-900/40 rounded-lg text-purple-400 group-hover:scale-110 transition-transform">
-                            <i data-feather="tag" class="w-6 h-6"></i>
+                            <i data-lucide="tag" class="w-6 h-6"></i>
                         </div>
                     </div>
                     <h5 class="text-lg font-bold text-white mb-4" data-i18n="demo1_title">AI Ticket Classifier</h5>
@@ -784,7 +788,7 @@
                     <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="ai-ticket-classifier.html"
                             class="text-purple-400 font-bold flex items-center text-sm hover:text-purple-300 transition-colors">
-                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
+                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-lucide="arrow-right"
                                 class="w-4 h-4 ml-2"></i>
                         </a>
                     </div>
@@ -796,7 +800,7 @@
                     <div class="flex items-center mb-6">
                         <div
                             class="p-3 bg-cyan-900/40 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform">
-                            <i data-feather="bar-chart-2" class="w-6 h-6"></i>
+                            <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
                         </div>
                     </div>
                     <h5 class="text-lg font-bold text-white mb-4" data-i18n="demo2_title">Sales Forecast Dashboard</h5>
@@ -829,7 +833,7 @@
                     <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="sales-forecast-dashboard.html"
                             class="text-cyan-400 font-bold flex items-center text-sm hover:text-cyan-300 transition-colors">
-                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
+                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-lucide="arrow-right"
                                 class="w-4 h-4 ml-2"></i>
                         </a>
                     </div>
@@ -841,7 +845,7 @@
                     <div class="flex items-center mb-6">
                         <div
                             class="p-3 bg-pink-900/40 rounded-lg text-pink-400 group-hover:scale-110 transition-transform">
-                            <i data-feather="message-square" class="w-6 h-6"></i>
+                            <i data-lucide="message-square" class="w-6 h-6"></i>
                         </div>
                     </div>
                     <h5 class="text-lg font-bold text-white mb-4" data-i18n="demo3_title">Knowledge Chatbot</h5>
@@ -875,7 +879,7 @@
                     <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="chatbot.html"
                             class="text-pink-400 font-bold flex items-center text-sm hover:text-pink-300 transition-colors">
-                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
+                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-lucide="arrow-right"
                                 class="w-4 h-4 ml-2"></i>
                         </a>
                     </div>
@@ -887,7 +891,7 @@
                     <div class="flex items-center mb-6">
                         <div
                             class="p-3 bg-indigo-900/40 rounded-lg text-indigo-400 group-hover:scale-110 transition-transform">
-                            <i data-feather="layers" class="w-6 h-6"></i>
+                            <i data-lucide="layers" class="w-6 h-6"></i>
                         </div>
                     </div>
                     <h5 class="text-lg font-bold text-white mb-4" data-i18n="demo4_title">AI Hub for ERP Intelligence
@@ -921,7 +925,7 @@
                     <div class="border-t border-slate-800/50 pt-4 mt-auto">
                         <a href="ai-erp-hub.html"
                             class="text-indigo-400 font-bold flex items-center text-sm hover:text-indigo-300 transition-colors">
-                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-feather="arrow-right"
+                            <span data-i18n="demo_cta">Interactive Proofs</span> <i data-lucide="arrow-right"
                                 class="w-4 h-4 ml-2"></i>
                         </a>
                     </div>
@@ -932,7 +936,7 @@
                 <a href="#contact"
                     class="inline-flex items-center justify-center bg-transparent hover:bg-slate-800 text-white px-8 py-3 rounded-lg font-medium transition duration-300 border border-slate-600 hover:border-white"
                     data-i18n="portfolio_cta">
-                    View Full Portfolio <i data-feather="grid" class="ml-2 w-4 h-4"></i>
+                    View Full Portfolio <i data-lucide="grid" class="ml-2 w-4 h-4"></i>
                 </a>
             </div>
         </div>
@@ -986,7 +990,7 @@
                             <span id="total-cost">26,000</span>
                         </div>
                         <p class="text-green-400 text-sm font-medium flex items-center justify-center md:justify-start">
-                            <i data-feather="trending-up" class="w-4 h-4 mr-1"></i> <span
+                            <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i> <span
                                 data-i18n="roi_savings_label">You could save up to</span> <span id="savings-val"
                                 class="ml-1">20,800</span>
                         </p>
@@ -1088,7 +1092,7 @@
                             <a href="mailto:faleconosco@dotsat7.com"
                                 class="group relative flex items-center justify-center w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white px-8 py-4 rounded-xl font-bold text-xl transition-all duration-300 shadow-lg shadow-purple-900/20 transform hover:-translate-y-1">
                                 <span data-i18n="contact_cta">Request Technical Evaluation</span>
-                                <i data-feather="arrow-right"
+                                <i data-lucide="arrow-right"
                                     class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
                             </a>
                         </div>
@@ -1098,14 +1102,14 @@
                             <button
                                 onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
                                 class="flex items-center justify-center w-full bg-slate-700/50 hover:bg-slate-700 text-slate-200 px-6 py-3 rounded-xl font-medium min-h-[44px] hover:scale-105 transition-all duration-300 transition-colors border border-slate-600 hover:border-slate-500">
-                                <i data-feather="calendar" class="mr-2 w-5 h-5 text-purple-400"></i>
+                                <i data-lucide="calendar" class="mr-2 w-5 h-5 text-purple-400"></i>
                                 <span data-i18n="contact_book">Book a Discovery Call</span>
                             </button>
                         </div>
 
                         <div class="flex flex-col items-center space-y-2 pt-6 border-t border-slate-800/50/50">
                             <div class="flex items-center text-slate-400 hover:text-white transition-colors">
-                                <i data-feather="mail" class="w-5 h-5 mr-3"></i>
+                                <i data-lucide="mail" class="w-5 h-5 mr-3"></i>
                                 <a href="mailto:faleconosco@dotsat7.com" class="text-lg">faleconosco@dotsat7.com</a>
                             </div>
                         </div>
@@ -1157,19 +1161,19 @@
                         <div class="flex space-x-4">
                             <a href="https://x.com/dotsat7"
                                 class="text-gray-400 hover:text-purple-400 transition duration-300">
-                                <i data-feather="twitter"></i>
+                                <i data-lucide="twitter"></i>
                             </a>
                             <a href="https://www.linkedin.com/company/dotsat7/"
                                 class="text-gray-400 hover:text-purple-400 transition duration-300">
-                                <i data-feather="linkedin"></i>
+                                <i data-lucide="linkedin"></i>
                             </a>
                             <a href="https://www.facebook.com/profile.php?id=61580791628999"
                                 class="text-gray-400 hover:text-purple-400 transition duration-300">
-                                <i data-feather="facebook"></i>
+                                <i data-lucide="facebook"></i>
                             </a>
                             <a href="https://www.instagram.com/dotsat7/"
                                 class="text-gray-400 hover:text-purple-400 transition duration-300">
-                                <i data-feather="instagram"></i>
+                                <i data-lucide="instagram"></i>
                             </a>
                         </div>
                     </div>
@@ -1196,7 +1200,7 @@
         document.getElementById('mobile-menu-button').addEventListener('click', function () {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
-            feather.replace();
+            lucide.createIcons();
         });
 
         // Close mobile menu when clicking a link
@@ -1705,7 +1709,7 @@
         changeLanguage(preferredLanguage);
 
         // Initialize feather icons
-        feather.replace();
+        lucide.createIcons();
 
         // Neural Network Animation
         const canvas = document.getElementById('neural-canvas');
@@ -1784,7 +1788,7 @@
                 <!-- Close Button -->
                 <button type="button" onclick="closeModal()"
                     class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors z-10 bg-slate-900/50 p-2 rounded-full backdrop-blur-sm">
-                    <i data-feather="x" class="w-6 h-6"></i>
+                    <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
 
                 <!-- Image -->
@@ -1874,7 +1878,7 @@
             document.body.style.overflow = 'hidden';
 
             // Refresh icons (for close button)
-            feather.replace();
+            lucide.createIcons();
         }
 
         function closeModal() {
@@ -1904,7 +1908,7 @@
     </script>
     <button id="back-to-top"
         class="fixed bottom-8 left-8 bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 opacity-0 invisible translate-y-10 z-50">
-        <i data-feather="arrow-up" class="w-6 h-6"></i>
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
     </button>
 
     <script>

@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Calendly Widget CSS -->
     <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -89,7 +89,7 @@
                     <div class="-mr-2 flex items-center md:hidden">
                         <button type="button" id="mobile-menu-button"
                             class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
-                            <i data-feather="menu"></i>
+                            <i data-lucide="menu"></i>
                         </button>
                     </div>
                 </div>
@@ -180,7 +180,7 @@
                     data-aos="fade-up">
                     <div class="flex items-center mb-6">
                         <div class="p-3 bg-purple-900/40 rounded-lg text-purple-400 mr-4">
-                            <i data-feather="compass" class="w-8 h-8"></i>
+                            <i data-lucide="compass" class="w-8 h-8"></i>
                         </div>
                         <div>
                             <span class="text-purple-400 text-sm font-bold uppercase tracking-wide">Phase 1</span>
@@ -200,7 +200,7 @@
                     data-aos="fade-up" data-aos-delay="100">
                     <div class="flex items-center mb-6">
                         <div class="p-3 bg-cyan-900/40 rounded-lg text-cyan-400 mr-4">
-                            <i data-feather="zap" class="w-8 h-8"></i>
+                            <i data-lucide="zap" class="w-8 h-8"></i>
                         </div>
                         <div>
                             <span class="text-cyan-400 text-sm font-bold uppercase tracking-wide">Phase 2</span>
@@ -220,7 +220,7 @@
                     data-aos="fade-up" data-aos-delay="200">
                     <div class="flex items-center mb-6">
                         <div class="p-3 bg-green-900/40 rounded-lg text-green-400 mr-4">
-                            <i data-feather="code" class="w-8 h-8"></i>
+                            <i data-lucide="code" class="w-8 h-8"></i>
                         </div>
                         <div>
                             <span class="text-green-400 text-sm font-bold uppercase tracking-wide">Phase 3</span>
@@ -239,7 +239,7 @@
                     data-aos="fade-up" data-aos-delay="300">
                     <div class="flex items-center mb-6">
                         <div class="p-3 bg-pink-900/40 rounded-lg text-pink-400 mr-4">
-                            <i data-feather="trending-up" class="w-8 h-8"></i>
+                            <i data-lucide="trending-up" class="w-8 h-8"></i>
                         </div>
                         <div>
                             <span class="text-pink-400 text-sm font-bold uppercase tracking-wide">Phase 4</span>
@@ -265,20 +265,20 @@
             </h3>
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="flex items-start">
-                    <i data-feather="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
+                    <i data-lucide="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
                     <p class="text-slate-300 text-lg" data-i18n="engage_principle1">No fixed packages</p>
                 </div>
                 <div class="flex items-start">
-                    <i data-feather="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
+                    <i data-lucide="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
                     <p class="text-slate-300 text-lg" data-i18n="engage_principle2">No one-size-fits-all pricing</p>
                 </div>
                 <div class="flex items-start">
-                    <i data-feather="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
+                    <i data-lucide="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
                     <p class="text-slate-300 text-lg" data-i18n="engage_principle3">Focus on clarity before complexity
                     </p>
                 </div>
                 <div class="flex items-start">
-                    <i data-feather="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
+                    <i data-lucide="check-circle" class="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0"></i>
                     <p class="text-slate-300 text-lg" data-i18n="engage_principle4">Engineering decisions backed by
                         validation</p>
                 </div>
@@ -310,7 +310,7 @@
     </footer>
 
     <script>
-        feather.replace();
+        lucide.createIcons();
         AOS.init({ duration: 800, once: true });
 
         // Mobile Menu Toggle
