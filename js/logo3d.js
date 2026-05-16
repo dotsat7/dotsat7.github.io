@@ -8,34 +8,34 @@ document.addEventListener('DOMContentLoaded', () => {
     style.textContent = `
         /* The container sets the physical size in the document flow */
         .logo-mount-point {
-            width: 64px;
-            height: 64px;
+            width: 220px; /* Expanded to fit text */
+            height: 80px;
             position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
-            margin-right: 0.75rem; /* Replaces mr-3 from the old img */
+            justify-content: flex-start;
+            margin-right: 0.75rem; 
             flex-shrink: 0;
         }
 
         .logo-mount-point.footer-logo {
-            width: 120px;
+            width: 320px;
             height: 120px;
             margin-bottom: 1rem;
         }
 
         .dotsat-3d-logo-container {
             position: absolute;
-            width: 500px;
+            width: 1400px; /* Expanded to fit both globe and text side-by-side */
             height: 500px;
             left: 50%;
             top: 50%;
-            transform: translate(-50%, -50%) scale(0.16); /* 80/500 */
+            transform: translate(-50%, -50%) scale(0.16); 
             pointer-events: none;
             display: flex;
+            flex-direction: row;
             align-items: center;
-            justify-content: center;
-            /* group-hover:scale-105 equivalent logic */
+            justify-content: flex-start;
             transition: transform 0.3s ease;
         }
 
@@ -45,11 +45,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         .logo-mount-point.footer-logo .dotsat-3d-logo-container {
-            transform: translate(-50%, -50%) scale(0.24); /* 120/500 */
+            transform: translate(-50%, -50%) scale(0.24); 
         }
         
         .group:hover .logo-mount-point.footer-logo .dotsat-3d-logo-container {
             transform: translate(-50%, -50%) scale(0.25);
+        }
+
+        .logo-3d-wrapper {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            flex-shrink: 0;
         }
 
         .logo-text-overlay {
@@ -58,9 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
             display: flex;
             align-items: baseline;
             pointer-events: none;
-            font-size: 5.5rem;
+            font-size: 6.5rem; /* Slightly larger text now that it has room */
             user-select: none;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-left: 20px; /* Spacing between globe and text */
         }
 
         .logo-text-overlay .text-dot {
@@ -118,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .logo-satellite-label {
             position: absolute;
             color: rgba(249, 115, 22, 0.9);
-            font-size: 0.65rem;
+            font-size: 0.75rem; /* Larger labels */
             font-weight: 800;
             text-shadow: 0 0 8px rgba(249, 115, 22, 0.8);
             pointer-events: none;
@@ -146,6 +154,9 @@ document.addEventListener('DOMContentLoaded', () => {
             container.classList.add('footer-container');
         }
         
+        const wrapper3D = document.createElement('div');
+        wrapper3D.className = 'logo-3d-wrapper';
+
         const canvasLayer = document.createElement('div');
         canvasLayer.className = 'logo-canvas-layer';
         
@@ -158,8 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="text-dot">dot</span><span class="text-s">s</span><span class="text-at">at</span><span class="text-7">7</span>
         `;
 
-        container.appendChild(canvasLayer);
-        container.appendChild(labelsLayer);
+        wrapper3D.appendChild(canvasLayer);
+        wrapper3D.appendChild(labelsLayer);
+        container.appendChild(wrapper3D);
         container.appendChild(textOverlay);
         mountPoint.appendChild(container);
 
@@ -174,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
         canvasLayer.appendChild(renderer.domElement);
 
         // Neural Core
-        const particlesCount = 1200;
+        const particlesCount = 1000; /* slightly reduced for clarity */
         const geometry = new THREE.BufferGeometry();
         const positions = new Float32Array(particlesCount * 3);
         const colors = new Float32Array(particlesCount * 3);
@@ -204,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
             size: 0.035,
             vertexColors: true,
             transparent: true,
-            opacity: 0.9,
+            opacity: 0.7, /* Reduced outer shell opacity to see inside better */
             blending: THREE.AdditiveBlending,
             depthWrite: false
         });
@@ -212,13 +224,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const particleMesh = new THREE.Points(geometry, material);
         scene.add(particleMesh);
 
-        // Inner Icosahedron
-        const innerGeo = new THREE.IcosahedronGeometry(1.3, 2);
+        // Inner Icosahedron (The Globe Inside)
+        const innerGeo = new THREE.IcosahedronGeometry(1.1, 2); /* slightly smaller */
         const innerMat = new THREE.MeshBasicMaterial({
             color: 0x22d3ee,
             wireframe: true,
             transparent: true,
-            opacity: 0.1,
+            opacity: 0.4, /* Much brighter wireframe */
             blending: THREE.AdditiveBlending
         });
         const innerMesh = new THREE.Mesh(innerGeo, innerMat);
@@ -382,3 +394,4 @@ document.addEventListener('DOMContentLoaded', () => {
         animate();
     }
 });
+
