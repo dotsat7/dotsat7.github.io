@@ -4,785 +4,563 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Hub for ERP Intelligence - Interactive Proof | dotsat7</title>
+    <meta name="theme-color" content="#0b1120">
+    <title>AI Hub for ERP Intelligence — Interactive Proof | dotSAT7</title>
+    <meta name="description"
+        content="Interactive architecture proof showing how dotSAT7 orchestrates multi-tenant ERP AI requests with client context injection, dynamic expert routing, and cost governance.">
+    <link rel="canonical" href="https://dotsat7.com/ai-erp-hub.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['Outfit', 'sans-serif'],
+                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     },
                 }
             }
         }
     </script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 </head>
 
-<body class="bg-slate-900 text-slate-50 font-sans hero-gradient min-h-screen flex flex-col">
+<body class="bg-[#0b1120] text-slate-50 font-sans min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+    <a href="#main-content" class="skip-link" data-i18n="skip_content">Skip to main content</a>
 
     <!-- Navigation -->
-    <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg border-b border-slate-800/50 fixed w-full z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 flex items-center">
-                        <a href="index.html" class="flex items-center group relative">
-                            <!-- AI Energy Glow Effect -->
-                            <div class="absolute inset-0 bg-cyan-500 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-700"></div>
-                            <div class="absolute inset-0 bg-purple-500 rounded-full blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-700 mix-blend-screen animate-pulse"></div>
-                            
-                            <!-- Original Logo -->
-                            <!-- 3D Animated Logo -->
-                            <div class="logo-mount-point"></div>
-                        </a>
-                    </div>
-                    <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
-                        <a href="index.html#services"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_services">Services</a>
-                        <a href="protovision.html"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_protovision">ProtoVision</a>
-                        <a href="pricing.html"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_pricing">Pricing</a>
-                        <a href="index.html#about"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_about">About</a>
-                        <a href="index.html#contact"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_contact">Contact</a>
+    <header class="bg-[#0b1120]/88 backdrop-blur-md border-b border-slate-800/80 fixed w-full z-50">
+        <nav aria-label="Primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" aria-label="dotSAT7 Home" class="flex items-center group relative">
+                    <div class="logo-mount-point"></div>
+                </a>
+
+                <div class="hidden md:flex md:items-center md:space-x-7">
+                    <a href="index.html#services" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_services">Services</a>
+                    <a href="protovision.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_protovision">ProtoVision</a>
+                    <a href="pricing.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_pricing">How We Engage</a>
+                    <a href="index.html#portfolio" class="text-white px-2 py-2 text-sm font-semibold border-b-2 border-purple-500 transition-colors" data-i18n="nav_demos">Interactive Proofs</a>
+                    <a href="index.html#contact" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_contact">Contact</a>
+                    <div class="flex items-center rounded-full bg-slate-900 border border-slate-700/80 p-0.5" role="group" aria-label="Language switcher">
+                        <button type="button" onclick="changeLanguage('en')" data-lang="en" aria-label="Switch to English" aria-pressed="true" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">EN</button>
+                        <button type="button" onclick="changeLanguage('pt')" data-lang="pt" aria-label="Mudar para Português" aria-pressed="false" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">PT</button>
                     </div>
                 </div>
-                <div class="-mr-2 flex items-center md:hidden">
-                    <button type="button" id="mobile-menu-button"
-                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
-                        <i data-lucide="menu"></i>
+
+                <div class="flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                        class="inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <i data-lucide="menu" aria-hidden="true" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-20 bg-slate-900/95 backdrop-blur-xl pt-16">
-        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <a href="index.html#services"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_services">Services</a>
-            <a href="protovision.html"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_protovision">ProtoVision</a>
-            <a href="pricing.html"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_pricing">Pricing</a>
-            <a href="index.html#about"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_about">About</a>
-            <a href="index.html#contact"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_contact">Contact</a>
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-[#0b1120]/96 backdrop-blur-xl pt-20 px-6">
+        <div class="flex flex-col space-y-2">
+            <a href="index.html#services" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_services">Services</a>
+            <a href="protovision.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_protovision">ProtoVision</a>
+            <a href="pricing.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_pricing">How We Engage</a>
+            <a href="index.html#portfolio" class="block px-4 py-3 rounded-lg text-base font-semibold text-white bg-slate-800" data-i18n="nav_demos">Interactive Proofs</a>
+            <a href="index.html#contact" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_contact">Contact</a>
+            <div class="pt-4 border-t border-slate-800 flex items-center gap-3">
+                <button type="button" onclick="changeLanguage('en')" data-lang="en" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">EN</button>
+                <button type="button" onclick="changeLanguage('pt')" data-lang="pt" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">PT</button>
+            </div>
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative">
-        <div class="max-w-7xl mx-auto text-center relative z-10">
-            <div
-                class="inline-flex items-center px-4 py-2 rounded-full bg-purple-900/30 border border-purple-500/30 text-purple-300 text-sm font-medium mb-8 animate-fade-in-up">
-                <span class="w-2 h-2 bg-purple-500 rounded-full mr-2 animate-pulse"></span>
-                <span data-i18n="hero_tag">Interactive Proof: AI Hub for ERP Intelligence</span>
-            </div>
-            <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-cyan-400 to-purple-400 leading-tight"
-                data-aos="fade-up" data-i18n="hero_title">
-                See how enterprise-grade AI orchestration works — before you build it.
-            </h1>
-            <p class="text-xl text-slate-300 max-w-3xl mx-auto mb-8 leading-relaxed" data-aos="fade-up"
-                data-aos-delay="100" data-i18n="hero_subtitle">
-                Connect multiple ERP modules to a centralized AI Hub that dynamically selects specialists, injects
-                client context, controls cost, and scales across tenants — all in real time.
-            </p>
-            <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200"
-                data-i18n="hero_p2">
-                No chatbot. No black box. Just architecture you can trust.
-            </p>
-            <div data-aos="fade-up" data-aos-delay="300">
+    <main id="main-content" class="flex-grow">
+        <!-- Hero -->
+        <section class="hero-gradient pt-32 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[1.1] mb-5" data-i18n="hero_title">
+                    See how governed ERP AI orchestration works before you build it.
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-4 leading-relaxed" data-i18n="hero_subtitle">
+                    Connect multiple ERP modules to one centralized AI Hub that injects tenant context, routes to domain specialists, and logs token cost per request.
+                </p>
+                <p class="text-sm text-slate-400 mb-8" data-i18n="hero_note">
+                    Simulated execution using the exact architecture pattern we deploy in production.
+                </p>
                 <a href="#simulation"
-                    class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition duration-300 shadow-lg shadow-purple-500/30 ring-1 ring-purple-500 inline-flex items-center">
-                    <i data-lucide="play-circle" class="mr-2"></i> <span data-i18n="hero_cta">Run the Interactive
-                        Proof</span>
+                    class="inline-flex items-center bg-purple-600 hover:bg-purple-500 text-white px-7 py-3.5 rounded-lg font-semibold text-base transition-colors">
+                    <i data-lucide="play-circle" aria-hidden="true" class="w-5 h-5 mr-2"></i>
+                    <span data-i18n="hero_cta">Run the Interactive Proof</span>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Intro Section -->
-    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/50 border-y border-slate-800">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-2xl font-bold text-white mb-6" data-i18n="intro_title">Most AI demos show outputs. <br>This
-                Interactive Proof shows
-                the system behind the intelligence.</h2>
-            <p class="text-slate-300 leading-relaxed mb-6" data-i18n="intro_desc">
-                Here, you’ll explore how an AI Hub orchestrates requests coming from ERP systems, applies business
-                context, selects the right expert logic, and delivers governed AI responses at scale.
-            </p>
-            <p class="text-slate-400 italic" data-i18n="intro_italic">
-                Everything you see is simulated — but every design choice is production-grade.
-            </p>
-        </div>
-    </section>
+        <!-- Interactive Simulation -->
+        <section id="simulation" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#0b1120] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Controls & Telemetry Logs -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="sim_title">Orchestration Simulator</h2>
+                            <p class="text-slate-400 text-sm sm:text-base" data-i18n="sim_desc">
+                                Configure an ERP request and trace each orchestration and governance step.
+                            </p>
+                        </div>
 
-    <!-- Simulation Section -->
-    <section id="simulation" class="py-20 px-4 sm:px-6 lg:px-8 relative">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-3 gap-12">
-                <!-- Controls & Context -->
-                <div class="lg:col-span-1 space-y-8">
-                    <div>
-                        <h2 class="text-3xl font-bold text-white mb-4" data-i18n="sim_title">Orchestration Workflow</h2>
-                        <p class="text-slate-400 mb-6" data-i18n="sim_desc">
-                            Construct a realistic ERP request and watch the AI Hub process it step-by-step.
-                        </p>
-                    </div>
-
-                    <div class="glass-panel p-6 rounded-xl space-y-6">
-                        <h3 class="text-lg font-bold text-white b-2" data-i18n="sim_step1">1. ERP Context Selection</h3>
-
-                        <!-- Input Selection -->
-                        <div class="space-y-4">
+                        <div class="glass-panel p-6 rounded-xl space-y-5">
                             <div>
-                                <label class="block text-sm font-medium text-slate-400 mb-1"
-                                    data-i18n="sim_label_module">ERP Module</label>
+                                <label for="moduleSelect" class="block text-sm font-medium text-slate-300 mb-1.5" data-i18n="sim_label_module">ERP Module</label>
                                 <select id="moduleSelect"
-                                    class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none">
+                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white text-sm">
                                     <option value="finance">Finance (AP/AR)</option>
-                                    <option value="hr">HR & Payroll</option>
+                                    <option value="hr">HR &amp; Payroll</option>
                                     <option value="supply">Supply Chain</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-slate-400 mb-1"
-                                    data-i18n="sim_label_tenant">Tenant ID</label>
+                                <label for="tenantSelect" class="block text-sm font-medium text-slate-300 mb-1.5" data-i18n="sim_label_tenant">Tenant ID</label>
                                 <select id="tenantSelect"
-                                    class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none">
+                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white text-sm">
                                     <option value="acme_corp">Acme Corp (Enterprise)</option>
                                     <option value="start_inc">Start Inc (SME)</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-slate-400 mb-1"
-                                    data-i18n="sim_label_intent">User Intent</label>
-                                <textarea id="intentInput" rows="3"
-                                    class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none placeholder-slate-500"
-                                    placeholder="e.g., Analyze the variance in Q3 travel expenses vs budget."></textarea>
+                                <label for="intentInput" class="block text-sm font-medium text-slate-300 mb-1.5" data-i18n="sim_label_intent">User Intent</label>
+                                <textarea id="intentInput" rows="3" autocomplete="off"
+                                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white text-sm placeholder-slate-500"
+                                    placeholder="e.g., Analyze Q3 travel expense variance against budget…"
+                                    data-i18n-placeholder="sim_placeholder"></textarea>
                             </div>
 
-                            <button onclick="runSimulation()"
-                                class="w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-bold py-3 rounded-lg shadow-lg shadow-purple-900/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center">
-                                <i data-lucide="zap" class="mr-2 w-5 h-5"></i> <span data-i18n="sim_btn_run">Run
-                                    Simulation</span>
+                            <button type="button" id="runSimBtn" onclick="runSimulation()"
+                                class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center">
+                                <i data-lucide="zap" aria-hidden="true" class="mr-2 w-4 h-4"></i>
+                                <span data-i18n="sim_btn_run">Run Simulation</span>
                             </button>
                         </div>
+
+                        <div class="glass-panel p-4 rounded-xl font-mono text-xs h-56 overflow-y-auto" id="consoleLog" aria-live="polite">
+                            <div class="text-slate-400 mb-2" data-i18n="sim_logs_title">// Execution Telemetry</div>
+                            <div id="logsContent" class="space-y-1.5"></div>
+                        </div>
                     </div>
 
-                    <!-- Console Log -->
-                    <div class="glass-panel p-4 rounded-xl font-mono text-xs h-64 overflow-y-auto" id="consoleLog">
-                        <div class="text-slate-500 mb-2">// System Logs</div>
-                        <div id="logsContent" class="space-y-1"></div>
-                    </div>
-                </div>
+                    <!-- Pipeline Visualizer -->
+                    <div class="lg:col-span-7">
+                        <div class="glass-panel p-6 sm:p-8 rounded-2xl">
+                            <div class="relative space-y-6">
+                                <div class="hidden sm:block absolute left-6 top-8 bottom-8 w-0.5 bg-slate-800" aria-hidden="true"></div>
+                                <div id="progressLine" class="hidden sm:block absolute left-6 top-8 w-0.5 bg-purple-500 transition-all duration-700 h-0" aria-hidden="true"></div>
 
-                <!-- Visualizer -->
-                <div class="lg:col-span-2">
-                    <div
-                        class="glass-panel p-8 rounded-2xl h-full relative overflow-hidden flex flex-col justify-between">
-
-                        <!-- Diagram -->
-                        <div class="relative space-y-12 py-8">
-                            <!-- Connecting Line Background -->
-                            <div
-                                class="absolute left-8 top-12 bottom-12 w-1 bg-slate-700 rounded-full z-0 hidden md:block">
-                            </div>
-                            <div id="progressLine"
-                                class="absolute left-8 top-12 w-1 bg-purple-500 rounded-full z-0 hidden md:block transition-all duration-[3000ms] h-0">
-                            </div>
-
-                            <!-- Step 1: Request -->
-                            <div class="relative z-10 flex items-center group flow-step" id="step1">
-                                <div
-                                    class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-lucide="arrow-right-circle" class="text-slate-400 w-8 h-8"></i>
-                                    <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
-                                        id="step1-status"></div>
+                                <div class="relative z-10 flex items-start gap-4 flow-step" id="step1">
+                                    <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center flex-shrink-0 relative">
+                                        <i data-lucide="arrow-right-circle" aria-hidden="true" class="text-slate-300 w-5 h-5"></i>
+                                        <span class="hidden absolute -right-0.5 -top-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-slate-900" id="step1-status"></span>
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="font-bold text-white text-base" data-i18n="step1_title">1. Ingest Request</h3>
+                                        <p class="text-slate-400 text-sm" data-i18n="step1_desc">ERP module triggers authenticated webhook with Tenant ID and payload.</p>
+                                    </div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
-                                    <h4 class="font-bold text-white text-lg" data-i18n="step1_title">1. Ingest Request
-                                    </h4>
-                                    <p class="text-slate-400 text-sm" data-i18n="step1_desc">ERP Module triggers webhook
-                                        with Tenant ID &
-                                        Payload.</p>
-                                </div>
-                            </div>
 
-                            <!-- Step 2: Context -->
-                            <div class="relative z-10 flex items-center group flow-step" id="step2">
-                                <div
-                                    class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-lucide="database" class="text-slate-400 w-8 h-8"></i>
-                                    <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
-                                        id="step2-status"></div>
+                                <div class="relative z-10 flex items-start gap-4 flow-step" id="step2">
+                                    <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center flex-shrink-0 relative">
+                                        <i data-lucide="database" aria-hidden="true" class="text-slate-300 w-5 h-5"></i>
+                                        <span class="hidden absolute -right-0.5 -top-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-slate-900" id="step2-status"></span>
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="font-bold text-white text-base" data-i18n="step2_title">2. Inject Client DNA</h3>
+                                        <p class="text-slate-400 text-sm" data-i18n="step2_desc">Load tenant-scoped policies and accounting rules for <span id="visualTenant" class="text-cyan-300 font-mono">Tenant</span>.</p>
+                                    </div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
-                                    <h4 class="font-bold text-white text-lg" data-i18n="step2_title">2. Inject Client
-                                        DNA</h4>
-                                    <p class="text-slate-400 text-sm" data-i18n="step2_desc">Retrieve specific business
-                                        context (Policies, GL
-                                        Codes) for <span id="visualTenant"
-                                            class="text-cyan-400 font-mono">Tenant</span>.</p>
+
+                                <div class="relative z-10 flex items-start gap-4 flow-step" id="step3">
+                                    <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center flex-shrink-0 relative">
+                                        <i data-lucide="users" aria-hidden="true" class="text-slate-300 w-5 h-5"></i>
+                                        <span class="hidden absolute -right-0.5 -top-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-slate-900" id="step3-status"></span>
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="font-bold text-white text-base" data-i18n="step3_title">3. Route to Domain Expert</h3>
+                                        <p class="text-slate-400 text-sm" data-i18n="step3_desc">Select versioned prompt logic for <span id="visualExpert" class="text-purple-300 font-mono">Generalist</span>.</p>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10 flex items-start gap-4 flow-step" id="step4">
+                                    <div class="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center flex-shrink-0 relative">
+                                        <i data-lucide="shield-check" aria-hidden="true" class="text-slate-300 w-5 h-5"></i>
+                                        <span class="hidden absolute -right-0.5 -top-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-slate-900" id="step4-status"></span>
+                                    </div>
+                                    <div class="pt-1">
+                                        <h3 class="font-bold text-white text-base" data-i18n="step4_title">4. Orchestrate &amp; Govern</h3>
+                                        <p class="text-slate-400 text-sm" data-i18n="step4_desc">Execute via resilient LLM adapter and log tokens, latency, and quota usage.</p>
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Step 3: Specialist -->
-                            <div class="relative z-10 flex items-center group flow-step" id="step3">
-                                <div
-                                    class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-lucide="users" class="text-slate-400 w-8 h-8"></i>
-                                    <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
-                                        id="step3-status"></div>
+                            <!-- Simulated Response -->
+                            <div id="finalOutput" aria-live="polite"
+                                class="mt-8 pt-6 border-t border-slate-800 opacity-60 transition-opacity duration-300">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-bold text-cyan-300 uppercase tracking-wider" data-i18n="sim_output_title">Governed Response</span>
+                                    <div class="flex space-x-4 text-xs text-slate-400 font-mono tabular-nums">
+                                        <span id="statLatency">Latency: --ms</span>
+                                        <span id="statCost">Est. Cost: $--</span>
+                                    </div>
                                 </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
-                                    <h4 class="font-bold text-white text-lg" data-i18n="step3_title">3. Select Expert
-                                    </h4>
-                                    <p class="text-slate-400 text-sm" data-i18n="step3_desc">Dynamic routing to <span
-                                            id="visualExpert" class="text-purple-400 font-mono">Generalist</span> Agent
-                                        with optimized
-                                        prompt chain.</p>
-                                </div>
-                            </div>
-
-                            <!-- Step 4: Execution -->
-                            <div class="relative z-10 flex items-center group flow-step" id="step4">
-                                <div
-                                    class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center flex-shrink-0 shadow-xl relative">
-                                    <i data-lucide="cpu" class="text-slate-400 w-8 h-8"></i>
-                                    <div class="absolute -right-1 -top-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-800 hidden"
-                                        id="step4-status"></div>
-                                </div>
-                                <div class="ml-6 bg-slate-800/50 p-4 rounded-xl border border-slate-800/50 w-full">
-                                    <h4 class="font-bold text-white text-lg" data-i18n="step4_title">4. Orchestrate &
-                                        Govern</h4>
-                                    <p class="text-slate-400 text-sm" data-i18n="step4_desc">LLM Adapter processing.
-                                        Logging tokens, cost, and
-                                        latency.</p>
-                                </div>
+                                <p class="text-slate-200 leading-relaxed font-mono text-sm whitespace-pre-line" id="outputText" data-i18n="sim_waiting">Run the simulation to inspect a governed response…</p>
                             </div>
                         </div>
-
-                        <!-- Final Output -->
-                        <div id="finalOutput"
-                            class="mt-8 bg-slate-900 border border-slate-800/50 rounded-xl p-6 opacity-50 transition-all duration-300 transform translate-y-4">
-                            <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-2">
-                                <span class="text-xs font-bold text-purple-400 uppercase tracking-wider"
-                                    data-i18n="sim_output_title">AI
-                                    Response</span>
-                                <div class="flex space-x-4 text-xs text-slate-500 font-mono">
-                                    <span id="statLatency">Latency: --ms</span>
-                                    <span id="statCost">Cost: $--</span>
-                                </div>
-                            </div>
-                            <p class="text-slate-300 leading-relaxed font-mono text-sm" id="outputText"
-                                data-i18n="sim_waiting">Waiting for
-                                simulation...</p>
-                        </div>
-
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Detailed Steps & Principles -->
-    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl font-bold text-white mb-4" data-i18n="details_title">Step-by-Step Intelligence
-                    Orchestration</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto" data-i18n="details_subtitle">A breakdown of the architecture
-                    that ensures reliability and
-                    scale.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="service-card p-8 rounded-xl"
-                    data-aos="fade-up">
-                    <div
-                        class="w-12 h-12 bg-purple-900/30 rounded-lg flex items-center justify-center mb-6 text-purple-400">
-                        <i data-lucide="layers"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail1_title">1. ERP Context Selection
-                    </h3>
-                    <p class="text-slate-400" data-i18n="detail1_desc">The system adapts automatically to the user's
-                        role, module, and intent. No
-                        hardcoded prompts.</p>
+        <!-- Architecture Breakdown -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-[#0e1528] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-3xl mb-12">
+                    <h2 class="font-display text-3xl font-bold text-white mb-3" data-i18n="details_title">Architecture Pillars</h2>
+                    <p class="text-slate-400" data-i18n="details_subtitle">Built to support multiple ERP modules, tenants, and prompt versions cleanly.</p>
                 </div>
 
-                <div class="service-card p-8 rounded-xl"
-                    data-aos="fade-up" data-aos-delay="100">
-                    <div
-                        class="w-12 h-12 bg-cyan-900/30 rounded-lg flex items-center justify-center mb-6 text-cyan-400">
-                        <i data-lucide="git-branch"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail2_title">2. Dynamic Specialist
-                        Selection</h3>
-                    <p class="text-slate-400" data-i18n="detail2_desc">Each module maps to a specialized AI expert with
-                        its own prompt logic and
-                        versioning strategy.</p>
-                </div>
-
-                <div class="service-card p-8 rounded-xl"
-                    data-aos="fade-up" data-aos-delay="200">
-                    <div
-                        class="w-12 h-12 bg-pink-900/30 rounded-lg flex items-center justify-center mb-6 text-pink-400">
-                        <i data-lucide="key"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail3_title">3. Client DNA Injection</h3>
-                    <p class="text-slate-400" data-i18n="detail3_desc">The response adapts to industry, profile, and
-                        operational reality — not
-                        just the question.</p>
-                </div>
-
-                <div class="service-card p-8 rounded-xl"
-                    data-aos="fade-up" data-aos-delay="300">
-                    <div
-                        class="w-12 h-12 bg-blue-900/30 rounded-lg flex items-center justify-center mb-6 text-blue-400">
-                        <i data-lucide="sliders"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail4_title">4. LLM Orchestration</h3>
-                    <p class="text-slate-400" data-i18n="detail4_desc">Routed through a resilient adapter layer designed
-                        for retries, rate
-                        limits, and provider abstraction.</p>
-                </div>
-
-                <div class="service-card p-8 rounded-xl"
-                    data-aos="fade-up" data-aos-delay="400">
-                    <div
-                        class="w-12 h-12 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 text-green-400">
-                        <i data-lucide="shield"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="detail5_title">5. Governance by Design</h3>
-                    <p class="text-slate-400" data-i18n="detail5_desc">Every request tracked with token usage, estimated
-                        cost, and tenant quota
-                        enforcement.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article class="surface-card p-6">
+                        <i data-lucide="layers" aria-hidden="true" class="w-5 h-5 text-purple-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="detail1_title">Context-Aware Routing</h3>
+                        <p class="text-sm text-slate-400" data-i18n="detail1_desc">Requests carry user role, module, and intent automatically instead of relying on hardcoded prompts.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="git-branch" aria-hidden="true" class="w-5 h-5 text-cyan-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="detail2_title">Versioned Specialists</h3>
+                        <p class="text-sm text-slate-400" data-i18n="detail2_desc">Each ERP domain maps to a dedicated expert prompt chain with independent versioning and tests.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="key" aria-hidden="true" class="w-5 h-5 text-orange-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="detail3_title">Tenant Isolation (Client DNA)</h3>
+                        <p class="text-sm text-slate-400" data-i18n="detail3_desc">Policies, chart of accounts, and operational thresholds stay scoped strictly to each tenant.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="sliders" aria-hidden="true" class="w-5 h-5 text-blue-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="detail4_title">Provider Abstraction</h3>
+                        <p class="text-sm text-slate-400" data-i18n="detail4_desc">Resilient adapter layer handling retries, rate limits, and model switching without rewriting ERP hooks.</p>
+                    </article>
+                    <article class="surface-card p-6 lg:col-span-2">
+                        <i data-lucide="shield" aria-hidden="true" class="w-5 h-5 text-emerald-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="detail5_title">Governance by Design</h3>
+                        <p class="text-sm text-slate-400" data-i18n="detail5_desc">Every call logs token consumption, estimated spend, latency, and tenant quota status for clear auditability.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Why This Matters -->
-    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/30 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto md:flex md:items-center md:justify-between gap-12">
-            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
-                <h2 class="text-3xl font-bold text-white mb-6" data-i18n="why_title">Why This Matters</h2>
-                <p class="text-xl text-slate-300 mb-8 leading-relaxed" data-i18n="why_desc">
-                    Most AI initiatives fail not because of models — but because of architecture, governance, and
-                    scalability.
-                </p>
-                <ul class="space-y-4">
-                    <li class="flex items-start text-slate-300">
-                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
-                        <span data-i18n="why_li1">Predictable costs</span>
-                    </li>
-                    <li class="flex items-start text-slate-300">
-                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
-                        <span data-i18n="why_li2">Consistent outputs</span>
-                    </li>
-                    <li class="flex items-start text-slate-300">
-                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
-                        <span data-i18n="why_li3">Clear ownership & auditability</span>
-                    </li>
-                    <li class="flex items-start text-slate-300">
-                        <i data-lucide="check" class="text-green-400 mr-3 mt-1"></i>
-                        <span data-i18n="why_li4">Safe enterprise adoption</span>
-                    </li>
-                </ul>
-            </div>
-            <div class="md:w-1/2" data-aos="fade-left">
-                <div
-                    class="bg-gradient-to-br from-purple-900/20 to-slate-900 border border-slate-800/50 rounded-2xl p-8 shadow-2xl relative">
-                    <div class="absolute -top-4 -right-4 w-20 h-20 bg-cyan-500/10 rounded-full blur-xl"></div>
-                    <h3 class="text-2xl font-bold text-white mb-4" data-i18n="why_callout_title">Built for Scale, Not
-                        for Demos</h3>
-                    <p class="text-slate-400 mb-6" data-i18n="why_callout_desc">
-                        This architecture supports hundreds of ERP instances, multiple business domains, and prompt
-                        evolution over time.
-                    </p>
-                    <p class="text-slate-400 italic border-l-4 border-purple-500 pl-4" data-i18n="why_quote">
-                        "This is not experimentation. This is AI as infrastructure."
-                    </p>
+        <!-- CTA -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-[#0b1120]">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-display text-3xl font-bold text-white mb-4" data-i18n="cta_title">Planning AI inside your ERP?</h2>
+                <p class="text-lg text-slate-300 mb-8" data-i18n="cta_desc">Let’s review your architecture, governance requirements, and the fastest way to validate your first module.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-3.5">
+                    <button type="button"
+                        onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
+                        class="inline-flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white px-7 py-3.5 rounded-lg font-semibold transition-colors">
+                        <i data-lucide="calendar" aria-hidden="true" class="w-4 h-4 mr-2"></i>
+                        <span data-i18n="cta_btn">Discuss Your AI Architecture</span>
+                    </button>
+                    <a href="index.html#portfolio"
+                        class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-slate-100 px-7 py-3.5 rounded-lg font-semibold border border-slate-700 transition-colors"
+                        data-i18n="cta_back">All Interactive Proofs</a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section
-        class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 to-slate-900/80 border-t border-slate-800">
-        <div class="max-w-4xl mx-auto text-center" data-aos="zoom-in">
-            <h2 class="text-4xl font-bold text-white mb-6" data-i18n="cta_title">Want to build this for real?</h2>
-            <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto" data-i18n="cta_desc">
-                This Interactive Proof represents how dotSat7 designs and delivers production-ready AI platforms. If you
-                created a plan to add AI to your ERP, let's talk.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <a href="index.html#contact"
-                    class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition duration-300 shadow-lg shadow-purple-500/30">
-                    <span data-i18n="cta_btn">Discuss Your AI Architecture</span>
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 py-12 border-t border-slate-800 text-center">
-        <p class="text-slate-500 text-sm">© 2026 dotsat7. All rights reserved.</p>
+    <footer class="bg-[#070b14] text-white py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-slate-400 text-sm" data-i18n="footer_copyright">© 2026 dotSAT7. All rights reserved.</p>
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="privacy.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_privacy">Privacy</a>
+                <a href="terms.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_terms">Terms</a>
+                <button type="button" onclick="changeLanguage('en')" class="text-slate-400 hover:text-white transition-colors">EN</button>
+                <button type="button" onclick="changeLanguage('pt')" class="text-slate-400 hover:text-white transition-colors">PT</button>
+            </div>
+        </div>
     </footer>
 
     <script>
-        // Init Icons
         lucide.createIcons();
-        AOS.init({ once: true, duration: 800 });
 
-        // Translations
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
         const translations = {
             en: {
-                // Nav
-                "nav_services": "Services",
-                "nav_protovision": "ProtoVision",
-                "nav_pricing": "How We Engage",
-                "nav_about": "About",
-                "nav_contact": "Contact",
+                skip_content: "Skip to main content",
+                nav_services: "Services",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "How We Engage",
+                nav_demos: "Interactive Proofs",
+                nav_contact: "Contact",
 
-                // Hero
-                "hero_tag": "Interactive Proof: AI Hub for ERP Intelligence",
-                "hero_title": "See how enterprise-grade AI orchestration works — before you build it.",
-                "hero_subtitle": "Connect multiple ERP modules to a centralized AI Hub that dynamically selects specialists, injects client context, controls cost, and scales across tenants — all in real time.",
-                "hero_p2": "No chatbot. No black box. Just architecture you can trust.",
-                "hero_cta": "Run the Interactive Proof",
+                hero_title: "See how governed ERP AI orchestration works before you build it.",
+                hero_subtitle: "Connect multiple ERP modules to one centralized AI Hub that injects tenant context, routes to domain specialists, and logs token cost per request.",
+                hero_note: "Simulated execution using the exact architecture pattern we deploy in production.",
+                hero_cta: "Run the Interactive Proof",
 
-                // Intro
-                "intro_title": "Most AI demos show outputs. <br>This Interactive Proof shows the system behind the intelligence.",
-                "intro_desc": "Here, you'll explore how an AI Hub orchestrates requests coming from ERP systems, applies business context, selects the right expert logic, and delivers governed AI responses at scale.",
-                "intro_italic": "Everything you see is simulated — but every design choice is production-grade.",
+                sim_title: "Orchestration Simulator",
+                sim_desc: "Configure an ERP request and trace each orchestration and governance step.",
+                sim_label_module: "ERP Module",
+                sim_label_tenant: "Tenant ID",
+                sim_label_intent: "User Intent",
+                sim_placeholder: "e.g., Analyze Q3 travel expense variance against budget…",
+                sim_btn_run: "Run Simulation",
+                sim_logs_title: "// Execution Telemetry",
+                sim_output_title: "Governed Response",
+                sim_waiting: "Run the simulation to inspect a governed response…",
 
-                // Simulation
-                "sim_title": "Orchestration Workflow",
-                "sim_desc": "Construct a realistic ERP request and watch the AI Hub process it step-by-step.",
-                "sim_step1": "1. ERP Context Selection",
-                "sim_label_module": "ERP Module",
-                "sim_label_tenant": "Tenant ID",
-                "sim_label_intent": "User Intent",
-                "sim_btn_run": "Run Simulation",
-                "sim_logs_title": "// System Logs",
-                "sim_output_title": "AI Response",
-                "sim_waiting": "Waiting for simulation...",
+                step1_title: "1. Ingest Request",
+                step1_desc: "ERP module triggers authenticated webhook with Tenant ID and payload.",
+                step2_title: "2. Inject Client DNA",
+                step2_desc: "Load tenant-scoped policies and accounting rules for <span id='visualTenant' class='text-cyan-300 font-mono'>Tenant</span>.",
+                step3_title: "3. Route to Domain Expert",
+                step3_desc: "Select versioned prompt logic for <span id='visualExpert' class='text-purple-300 font-mono'>Generalist</span>.",
+                step4_title: "4. Orchestrate & Govern",
+                step4_desc: "Execute via resilient LLM adapter and log tokens, latency, and quota usage.",
 
-                // Steps
-                "step1_title": "1. Ingest Request",
-                "step1_desc": "ERP Module triggers webhook with Tenant ID & Payload.",
-                "step2_title": "2. Inject Client DNA",
-                "step2_desc": "Retrieve specific business context (Policies, GL Codes) for <span id='visualTenant' class='text-cyan-400 font-mono'>Tenant</span>.",
-                "step3_title": "3. Select Expert",
-                "step3_desc": "Dynamic routing to <span id='visualExpert' class='text-purple-400 font-mono'>Generalist</span> Agent with optimized prompt chain.",
-                "step4_title": "4. Orchestrate & Govern",
-                "step4_desc": "LLM Adapter processing. Logging tokens, cost, and latency.",
+                details_title: "Architecture Pillars",
+                details_subtitle: "Built to support multiple ERP modules, tenants, and prompt versions cleanly.",
+                detail1_title: "Context-Aware Routing",
+                detail1_desc: "Requests carry user role, module, and intent automatically instead of relying on hardcoded prompts.",
+                detail2_title: "Versioned Specialists",
+                detail2_desc: "Each ERP domain maps to a dedicated expert prompt chain with independent versioning and tests.",
+                detail3_title: "Tenant Isolation (Client DNA)",
+                detail3_desc: "Policies, chart of accounts, and operational thresholds stay scoped strictly to each tenant.",
+                detail4_title: "Provider Abstraction",
+                detail4_desc: "Resilient adapter layer handling retries, rate limits, and model switching without rewriting ERP hooks.",
+                detail5_title: "Governance by Design",
+                detail5_desc: "Every call logs token consumption, estimated spend, latency, and tenant quota status for clear auditability.",
 
-                // Details
-                "details_title": "Step-by-Step Intelligence Orchestration",
-                "details_subtitle": "A breakdown of the architecture that ensures reliability and scale.",
-                "detail1_title": "1. ERP Context Selection",
-                "detail1_desc": "The system adapts automatically to the user's role, module, and intent. No hardcoded prompts.",
-                "detail2_title": "2. Dynamic Specialist Selection",
-                "detail2_desc": "Each module maps to a specialized AI expert with its own prompt logic and versioning strategy.",
-                "detail3_title": "3. Client DNA Injection",
-                "detail3_desc": "The response adapts to industry, profile, and operational reality — not just the question.",
-                "detail4_title": "4. LLM Orchestration",
-                "detail4_desc": "Routed through a resilient adapter layer designed for retries, rate limits, and provider abstraction.",
-                "detail5_title": "5. Governance by Design",
-                "detail5_desc": "Every request tracked with token usage, estimated cost, and tenant quota enforcement.",
-
-                // Why
-                "why_title": "Why This Matters",
-                "why_desc": "Most AI initiatives fail not because of models — but because of architecture, governance, and scalability.",
-                "why_li1": "Predictable costs",
-                "why_li2": "Consistent outputs",
-                "why_li3": "Clear ownership & auditability",
-                "why_li4": "Safe enterprise adoption",
-                "why_callout_title": "Built for Scale, Not for Demos",
-                "why_callout_desc": "This architecture supports hundreds of ERP instances, multiple business domains, and prompt evolution over time.",
-                "why_quote": "\"This is not experimentation. This is AI as infrastructure.\"",
-
-                // CTA
-                "cta_title": "Want to build this for real?",
-                "cta_desc": "This Interactive Proof represents how dotSat7 designs and delivers production-ready AI platforms. If you created a plan to add AI to your ERP, let's talk.",
-                "cta_btn": "Discuss Your AI Architecture"
+                cta_title: "Planning AI inside your ERP?",
+                cta_desc: "Let’s review your architecture, governance requirements, and the fastest way to validate your first module.",
+                cta_btn: "Discuss Your AI Architecture",
+                cta_back: "All Interactive Proofs",
+                footer_privacy: "Privacy",
+                footer_terms: "Terms",
+                footer_copyright: "© 2026 dotSAT7. All rights reserved."
             },
             pt: {
-                // Nav
-                "nav_services": "Serviços",
-                "nav_protovision": "ProtoVision",
-                "nav_pricing": "Como atuamos",
-                "nav_about": "Sobre",
-                "nav_contact": "Contato",
+                skip_content: "Pular para o conteúdo principal",
+                nav_services: "Serviços",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "Como Atuamos",
+                nav_demos: "Provas Interativas",
+                nav_contact: "Contato",
 
-                // Hero
-                "hero_tag": "Prova Interativa: Hub de IA para Inteligência de ERP",
-                "hero_title": "Veja como funciona a orquestração de IA empresarial — antes de construir.",
-                "hero_subtitle": "Conecte vários módulos de ERP a um Hub de IA centralizado que seleciona especialistas dinamicamente, injeta contexto do cliente, controla custos e escala entre locatários — tudo em tempo real.",
-                "hero_p2": "Sem chatbot genérico. Sem caixa preta. Apenas arquitetura em que você pode confiar.",
-                "hero_cta": "Rodar a Prova Interativa",
+                hero_title: "Veja como funciona a orquestração governada de IA em ERPs antes de construir.",
+                hero_subtitle: "Conecte vários módulos de ERP a um Hub central que injeta contexto do locatário, roteia para especialistas e registra custo por chamada.",
+                hero_note: "Execução simulada seguindo o mesmo padrão arquitetural que implantamos em produção.",
+                hero_cta: "Executar Prova Interativa",
 
-                // Intro
-                "intro_title": "A maioria das demos de IA mostra apenas saídas. <br>Esta Prova Interativa mostra o sistema por trás da inteligência.",
-                "intro_desc": "Aqui, você explorará como um Hub de IA orquestra solicitações vindas de sistemas ERP, aplica contexto de negócios, seleciona a lógica especializada correta e entrega respostas de IA governadas em escala.",
-                "intro_italic": "Tudo o que você vê é simulado — mas cada escolha de design é de nível de produção.",
+                sim_title: "Simulador de Orquestração",
+                sim_desc: "Configure uma requisição de ERP e acompanhe cada etapa de roteamento e governança.",
+                sim_label_module: "Módulo ERP",
+                sim_label_tenant: "ID do Locatário (Tenant)",
+                sim_label_intent: "Intenção do Usuário",
+                sim_placeholder: "ex.: Analisar variação das despesas de viagem no 3º trimestre…",
+                sim_btn_run: "Executar Simulação",
+                sim_logs_title: "// Telemetria de Execução",
+                sim_output_title: "Resposta Governada",
+                sim_waiting: "Execute a simulação para inspecionar uma resposta governada…",
 
-                // Simulation
-                "sim_title": "Fluxo de Orquestração",
-                "sim_desc": "Construa uma solicitação de ERP realista e veja o Hub de IA processá-la passo a passo.",
-                "sim_step1": "1. Seleção de Contexto ERP",
-                "sim_label_module": "Módulo ERP",
-                "sim_label_tenant": "ID do Locatário (Tenant)",
-                "sim_label_intent": "Intenção do Usuário",
-                "sim_btn_run": "Executar Simulação",
-                "sim_logs_title": "// Logs do Sistema",
-                "sim_output_title": "Resposta da IA",
-                "sim_waiting": "Aguardando simulação...",
+                step1_title: "1. Ingerir Requisição",
+                step1_desc: "Módulo ERP dispara webhook autenticado com Tenant ID e payload.",
+                step2_title: "2. Injetar DNA do Cliente",
+                step2_desc: "Carrega políticas e regras contábeis isoladas para <span id='visualTenant' class='text-cyan-300 font-mono'>Locatário</span>.",
+                step3_title: "3. Rotear para Especialista",
+                step3_desc: "Seleciona cadeia de prompt versionada para <span id='visualExpert' class='text-purple-300 font-mono'>Generalista</span>.",
+                step4_title: "4. Orquestrar e Governar",
+                step4_desc: "Executa via adaptador LLM resiliente registrando tokens, latência e cota.",
 
-                // Steps
-                "step1_title": "1. Ingerir Solicitação",
-                "step1_desc": "Módulo ERP aciona webhook com ID do Locatário e Payload.",
-                "step2_title": "2. Injetar DNA do Cliente",
-                "step2_desc": "Recuperar contexto de negócios específico (Políticas, Códigos Contábeis) para <span id='visualTenant' class='text-cyan-400 font-mono'>Locatário</span>.",
-                "step3_title": "3. Selecionar Especialista",
-                "step3_desc": "Roteamento dinâmico para Agente <span id='visualExpert' class='text-purple-400 font-mono'>Generalista</span> com cadeia de prompts otimizada.",
-                "step4_title": "4. Orquestrar e Governar",
-                "step4_desc": "Processamento do Adaptador LLM. Registrando tokens, custo e latência.",
+                details_title: "Pilares da Arquitetura",
+                details_subtitle: "Projetada para sustentar múltiplos módulos ERP, locatários e versões de prompts.",
+                detail1_title: "Roteamento Sensível ao Contexto",
+                detail1_desc: "Requisições carregam perfil, módulo e intenção automaticamente, sem prompts fixos.",
+                detail2_title: "Especialistas Versionados",
+                detail2_desc: "Cada domínio de ERP mapeia para um especialista próprio com versionamento e testes.",
+                detail3_title: "Isolamento por Locatário (Client DNA)",
+                detail3_desc: "Políticas, plano de contas e limites operacionais ficam isolados por cliente.",
+                detail4_title: "Abstração de Provedor",
+                detail4_desc: "Camada adaptadora resiliente com retentativas, limites de taxa e troca de modelo sem mexer no ERP.",
+                detail5_title: "Governança por Design",
+                detail5_desc: "Cada chamada registra consumo de tokens, custo estimado, latência e status de cota para auditoria.",
 
-                // Details
-                "details_title": "Orquestração de Inteligência Passo a Passo",
-                "details_subtitle": "Um detalhamento da arquitetura que garante confiabilidade e escala.",
-                "detail1_title": "1. Seleção de Contexto ERP",
-                "detail1_desc": "O sistema se adapta automaticamente à função, módulo e intenção do usuário. Sem prompts hardcoded.",
-                "detail2_title": "2. Seleção Dinâmica de Especialistas",
-                "detail2_desc": "Cada módulo mapeia para um especialista em IA com sua própria lógica de prompt e estratégia de versionamento.",
-                "detail3_title": "3. Injeção de DNA do Cliente",
-                "detail3_desc": "A resposta se adapta à indústria, perfil e realidade operacional — não apenas à pergunta.",
-                "detail4_title": "4. Orquestração de LLM",
-                "detail4_desc": "Roteado através de uma camada de adaptador resiliente projetada para novas tentativas, limites de taxa e abstração de provedor.",
-                "detail5_title": "5. Governança por Design",
-                "detail5_desc": "Cada solicitação rastreada com uso de tokens, custo estimado e aplicação de cota de locatário.",
-
-                // Why
-                "why_title": "Por Que Isso Importa",
-                "why_desc": "A maioria das iniciativas de IA falha não por causa dos modelos — mas por causa de arquitetura, governança e escalabilidade.",
-                "why_li1": "Custos previsíveis",
-                "why_li2": "Saídas consistentes",
-                "why_li3": "Propriedade clara e auditabilidade",
-                "why_li4": "Adoção empresarial segura",
-                "why_callout_title": "Construído para Escala, Não para Demos",
-                "why_callout_desc": "Esta arquitetura suporta centenas de instâncias de ERP, múltiplos domínios de negócios e evolução de prompts ao longo do tempo.",
-                "why_quote": "\"Isso não é experimentação. Isso é IA como infraestrutura.\"",
-
-                // CTA
-                "cta_title": "Quer construir isso de verdade?",
-                "cta_desc": "Esta Prova Interativa representa como a dotSat7 projeta e entrega plataformas de IA prontas para produção. Se você criou um plano para adicionar IA ao seu ERP, vamos conversar.",
-                "cta_btn": "Discutir Sua Arquitetura de IA"
+                cta_title: "Planejando levar IA para o seu ERP?",
+                cta_desc: "Vamos revisar sua arquitetura, requisitos de governança e a forma mais rápida de validar o primeiro módulo.",
+                cta_btn: "Discutir Sua Arquitetura de IA",
+                cta_back: "Todas as Provas Interativas",
+                footer_privacy: "Privacidade",
+                footer_terms: "Termos",
+                footer_copyright: "© 2026 dotSAT7. Todos os direitos reservados."
             }
         };
 
-        // Language Logic
-        function loadLanguage() {
-            const lang = localStorage.getItem('preferredLanguage') || 'en';
-            applyTranslations(lang);
-        }
+        let currentLang = localStorage.getItem('preferredLanguage')
+            || (navigator.language && navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en');
 
-        function applyTranslations(lang) {
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    // Check if the original content had HTML specific IDs we need to preserve or re-render
-                    // For this page, some keys have HTML like <br> or <span>. innerHTML is safe for these regulated strings.
-                    element.innerHTML = translations[lang][key];
+        function changeLanguage(lang) {
+            currentLang = translations[lang] ? lang : 'en';
+            document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (key === 'step2_desc' || key === 'step3_desc') {
+                        el.innerHTML = translations[currentLang][key];
+                    } else {
+                        el.textContent = translations[currentLang][key];
+                    }
                 }
             });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+            });
+            document.querySelectorAll('.language-selector').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang') === currentLang;
+                btn.setAttribute('aria-pressed', String(isSelected));
+                if (isSelected) {
+                    btn.classList.add('bg-purple-600', 'text-white');
+                    btn.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-purple-600', 'text-white');
+                    btn.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            localStorage.setItem('preferredLanguage', currentLang);
         }
 
-        // Load on start
-        loadLanguage();
+        changeLanguage(currentLang);
 
-        // Simulation Logic
         const logs = document.getElementById('logsContent');
         const progressLine = document.getElementById('progressLine');
         const outputBox = document.getElementById('finalOutput');
         const outputText = document.getElementById('outputText');
         const statLatency = document.getElementById('statLatency');
         const statCost = document.getElementById('statCost');
+        const runSimBtn = document.getElementById('runSimBtn');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, prefersReducedMotion ? 120 : ms));
+        }
 
         function log(message, type = 'info') {
-            const time = new Date().toLocaleTimeString().split(' ')[0];
+            const time = new Date().toLocaleTimeString([], { hour12: false });
             const div = document.createElement('div');
-            let color = 'text-slate-400';
-            if (type === 'success') color = 'text-green-400';
-            if (type === 'warn') color = 'text-yellow-400';
-            if (type === 'error') color = 'text-red-400';
-
-            div.className = `${color} font-mono text-xs border-l-2 border-slate-800/50 pl-2 py-1 mb-1 animate-fade-in`;
-            div.innerHTML = `<span class="opacity-50">[${time}]</span> ${message}`;
-
+            const color = type === 'success' ? 'text-emerald-400' : type === 'warn' ? 'text-amber-300' : 'text-slate-300';
+            div.className = `${color} border-l-2 border-slate-700 pl-2 py-0.5`;
+            div.textContent = `[${time}] ${message}`;
             logs.appendChild(div);
-            // Auto scroll
             document.getElementById('consoleLog').scrollTop = document.getElementById('consoleLog').scrollHeight;
         }
 
         async function runSimulation() {
-            // Reset state
+            runSimBtn.disabled = true;
             logs.innerHTML = '';
             document.querySelectorAll('.flow-step').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('[id$="-status"]').forEach(el => el.classList.add('hidden'));
             progressLine.style.height = '0%';
-            outputBox.classList.add('opacity-50', 'translate-y-4');
-            outputBox.classList.remove('opacity-100', 'translate-y-0');
-            outputText.innerText = "Processing...";
+            outputBox.classList.add('opacity-60');
+            outputText.textContent = currentLang === 'pt' ? 'Processando orquestração…' : 'Running orchestration…';
 
-            // Get Inputs
             const module = document.getElementById('moduleSelect').value;
             const tenant = document.getElementById('tenantSelect').value;
-            const intent = document.getElementById('intentInput').value || "No intent provided"; // Default
+            const intent = document.getElementById('intentInput').value.trim() || (currentLang === 'pt' ? 'Análise de variação operacional' : 'Operational variance analysis');
 
-            // UI Updates
             const tenantName = tenant === 'acme_corp' ? 'Acme Corp' : 'Start Inc';
             const visualTenant = document.getElementById('visualTenant');
-            if (visualTenant) visualTenant.innerText = tenantName;
+            if (visualTenant) visualTenant.textContent = tenantName;
 
-            let expertName = "Generalist";
-            if (module === 'finance') expertName = "CPA Financial Analyst";
-            if (module === 'hr') expertName = "HR Policy Specialist";
-            if (module === 'supply') expertName = "Logistics Optimizer";
-
+            const experts = {
+                finance: currentLang === 'pt' ? 'Analista Financeiro' : 'Financial Analyst',
+                hr: currentLang === 'pt' ? 'Especialista de Políticas RH' : 'HR Policy Specialist',
+                supply: currentLang === 'pt' ? 'Otimizador Logístico' : 'Logistics Optimizer'
+            };
+            const expertName = experts[module] || 'Generalist';
             const visualExpert = document.getElementById('visualExpert');
-            if (visualExpert) visualExpert.innerText = expertName;
+            if (visualExpert) visualExpert.textContent = expertName;
 
-            log(`Starting orchestration for Tenant: ${tenant}`, 'info');
+            log(`Starting orchestration for tenant=${tenant}`, 'info');
 
-            // Step 1: Ingest
-            activateStep(1);
-            log(`[ERP_HOOK] Received event from Module: ${module}`, 'info');
-            await delay(800);
-            completeStep(1);
-            progressLine.style.height = '25%';
+            document.getElementById('step1').classList.add('active');
+            log(`[ERP_WEBHOOK] Event received from module=${module}`, 'info');
+            await delay(550);
+            document.getElementById('step1-status').classList.remove('hidden');
+            progressLine.style.height = '28%';
 
-            // Step 2: Context
-            activateStep(2);
-            log(`[CONTEXT_LOADER] Fetching cached policies for ${tenant}...`, 'warn');
-            await delay(1000);
-            log(`[CONTEXT_LOADER] Loaded 14KB of context (GL Codes, Budget Rules)`, 'success');
-            completeStep(2);
-            progressLine.style.height = '50%';
+            document.getElementById('step2').classList.add('active');
+            log(`[CONTEXT_LOADER] Loading tenant rules for ${tenantName}…`, 'warn');
+            await delay(650);
+            log(`[CONTEXT_LOADER] Loaded 14 KB tenant policy snapshot`, 'success');
+            document.getElementById('step2-status').classList.remove('hidden');
+            progressLine.style.height = '58%';
 
-            // Step 3: Specialist
-            activateStep(3);
-            log(`[ROUTER] Intent: "${intent.substring(0, 20)}..." maps to ${expertName}`, 'info');
-            await delay(800);
-            log(`[PROMPT_BUILDER] Assembling System Prompt v2.4`, 'success');
-            completeStep(3);
-            progressLine.style.height = '75%';
+            document.getElementById('step3').classList.add('active');
+            log(`[ROUTER] Intent "${intent.slice(0, 28)}…" -> ${expertName}`, 'info');
+            await delay(550);
+            log(`[PROMPT_REGISTRY] Bound versioned prompt v2.4`, 'success');
+            document.getElementById('step3-status').classList.remove('hidden');
+            progressLine.style.height = '84%';
 
-            // Step 4: Execute
-            activateStep(4);
-            log(`[LLM_ADAPTER] Sending payload to Model: GPT-4o...`, 'warn');
-            await delay(1500);
-            log(`[GOVERNANACE] Quota check passed. Token usage logged.`, 'success');
-            completeStep(4);
+            document.getElementById('step4').classList.add('active');
+            log(`[LLM_ADAPTER] Dispatching request with retry guard…`, 'warn');
+            await delay(850);
+            log(`[GOVERNANCE] Quota verified. Tokens and cost logged.`, 'success');
+            document.getElementById('step4-status').classList.remove('hidden');
             progressLine.style.height = '100%';
 
-            // Finish
-            showOutput(module, intent);
+            showOutput(module, tenantName);
+            runSimBtn.disabled = false;
         }
 
-        function activateStep(num) {
-            const step = document.getElementById(`step${num}`);
-            if (step) {
-                step.classList.add('active');
-                step.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
+        function showOutput(module, tenantName) {
+            outputBox.classList.remove('opacity-60');
+            const responses = {
+                en: {
+                    finance: `Based on Q3 ledger data for ${tenantName}, travel expenses ran 12% over allocation ($45,200 vs $40,000).\n\nMain drivers:\n- Last-minute flights booked in August\n- Conference travel in September\n\nRecommended next step: tighten Q4 pre-approval threshold for bookings under 7 days.`,
+                    hr: `Payroll telemetry for ${tenantName} shows stable headcount with an 8% month-over-month rise in overtime.\n\nPolicy check: within the 10% variance cap in ${tenantName}'s handbook, flagged for early review.\n\nRecommended next step: review shift distribution with operations leads.`,
+                    supply: `Supply telemetry for ${tenantName} flags a 4-day transit risk on raw materials from Region A. Current buffer covers 14 days of production.\n\nRecommended next step: trigger early reorder batch to avoid Q4 stockout.`
+                },
+                pt: {
+                    finance: `Com base no razão do 3º trimestre da ${tenantName}, despesas de viagem ficaram 12% acima do previsto ($45.200 vs $40.000).\n\nPrincipais fatores:\n- Passagens emitidas em cima da hora em agosto\n- Viagens para conferências em setembro\n\nPróximo passo sugerido: ajustar a alçada de aprovação para reservas com menos de 7 dias.`,
+                    hr: `A folha da ${tenantName} mantém quadro estável, mas horas extras subiram 8% no mês.\n\nChecagem de política: dentro do limite de 10% do manual da ${tenantName}, marcado para monitoramento.\n\nPróximo passo sugerido: revisar escala de turnos com os líderes operacionais.`,
+                    supply: `A telemetria da ${tenantName} aponta risco de atraso de 4 dias em matéria-prima da Região A. Estoque atual cobre 14 dias de operação.\n\nPróximo passo sugerido: acionar reposição antecipada para evitar ruptura.`
+                }
+            };
+
+            const costs = { finance: '$0.04', hr: '$0.03', supply: '$0.05' };
+            outputText.textContent = responses[currentLang][module];
+            statLatency.textContent = `Latency: ${1180 + Math.floor(Math.random() * 240)}ms`;
+            statCost.textContent = `Est. Cost: ${costs[module]}`;
         }
-
-        function completeStep(num) {
-            const status = document.getElementById(`step${num}-status`);
-            if (status) status.classList.remove('hidden');
-        }
-
-        function showOutput(module, intent) {
-            outputBox.classList.remove('opacity-50', 'translate-y-4');
-            outputBox.classList.add('opacity-100', 'translate-y-0');
-
-            // Mock Response Generation
-            let response = "";
-            let cost = 0;
-            const tenantName = document.getElementById('tenantSelect').value === 'acme_corp' ? 'Acme Corp' : 'Start Inc';
-
-            if (module === 'finance') {
-                response = `Based on the Q3 General Ledger data for ${tenantName}, travel expenses are 12% above budget ($45,200 vs $40,000 allocated). \n\nPrimary drivers included:\n- Last-minute flight bookings in August\n- Conference attendance in September.\n\nRecommendation: Review travel policy limits for Q4 to realign with annual targets.`;
-                cost = 0.04;
-            } else if (module === 'hr') {
-                response = `Analysis of payroll data indicates stable headcount, but overtime costs have increased by 8% month-over-month. \n\nPolicy Check: This is within the 10% variance threshold allowed by the '${tenantName}' handbook, but warrants monitoring.\n\nRecommended Action: Schedule review with department leads.`;
-                cost = 0.03;
-            } else {
-                response = `Supply chain metrics show a potential delay in raw material shipments from Region A. Inventory levels are currently sufficient for 14 days of production.\n\nSuggested Action: Initiate early re-order protocol to prevent stockout risks in Q4.`;
-                cost = 0.05;
-            }
-
-            outputText.innerText = response;
-            statLatency.innerText = `Latency: ${Math.floor(Math.random() * (1200 - 800) + 800)}ms`;
-            statCost.innerText = `Cost: $${cost}`;
-
-            log(`[COMPLETE] Response delivered to ERP Client.`, 'success');
-        }
-
-        function delay(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
-
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-button').addEventListener('click', function () {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-            lucide.createIcons();
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', function () {
-                document.getElementById('mobile-menu').classList.add('hidden');
-            });
-        });
-
     </script>
-<!-- 3D Logo Logic -->
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="js/logo3d.js"></script>
 </body>
 
 </html>
-

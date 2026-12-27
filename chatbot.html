@@ -4,386 +4,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatbot - Interactive Proof | dotsat7</title>
+    <meta name="theme-color" content="#0b1120">
+    <title>Knowledge Base Chatbot (RAG) — Interactive Proof | dotSAT7</title>
+    <meta name="description"
+        content="Interactive RAG chatbot proof by dotSAT7 demonstrating instant retrieval over internal company policies and documentation.">
+    <link rel="canonical" href="https://dotsat7.com/chatbot.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['Outfit', 'sans-serif'],
+                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'system-ui', 'sans-serif'],
                     },
                 }
             }
         }
     </script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/lucide@latest"></script>
-    
 </head>
 
-<body class="bg-slate-900 text-slate-50 font-sans hero-gradient min-h-screen flex flex-col">
+<body class="bg-[#0b1120] text-slate-50 font-sans hero-gradient min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+    <a href="#main-content" class="skip-link" data-i18n="skip_content">Skip to main content</a>
 
     <!-- Navigation -->
-    <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg border-b border-slate-800/50 fixed w-full z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 flex items-center">
-                        <a href="index.html" class="flex items-center group relative">
-                            <!-- AI Energy Glow Effect -->
-                            <div class="absolute inset-0 bg-cyan-500 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-700"></div>
-                            <div class="absolute inset-0 bg-purple-500 rounded-full blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-700 mix-blend-screen animate-pulse"></div>
-                            
-                            <!-- Original Logo -->
-                            <!-- 3D Animated Logo -->
-                            <div class="logo-mount-point"></div>
-                        </a>
-                    </div>
-                    <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
-                        <a href="index.html#services"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_services">Services</a>
-                        <a href="protovision.html"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_protovision">ProtoVision</a>
-                        <a href="pricing.html"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_pricing">Pricing</a>
-                        <a href="index.html#about"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_about">About</a>
-                        <a href="index.html#contact"
-                            class="text-slate-300 hover:text-purple-400 px-3 py-2 text-sm font-medium transition-colors"
-                            data-i18n="nav_contact">Contact</a>
-                    </div>
-                    <div class="-mr-2 flex items-center md:hidden">
-                        <button type="button" id="mobile-menu-button"
-                            class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
-                            <i data-lucide="menu"></i>
-                        </button>
+    <header class="bg-[#0b1120]/88 backdrop-blur-md border-b border-slate-800/80 fixed w-full z-50">
+        <nav aria-label="Primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" aria-label="dotSAT7 Home" class="flex items-center group relative">
+                    <div class="logo-mount-point"></div>
+                </a>
+
+                <div class="hidden md:flex md:items-center md:space-x-7">
+                    <a href="index.html#services" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_services">Services</a>
+                    <a href="protovision.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_protovision">ProtoVision</a>
+                    <a href="pricing.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_pricing">How We Engage</a>
+                    <a href="index.html#portfolio" class="text-white px-2 py-2 text-sm font-semibold border-b-2 border-purple-500 transition-colors" data-i18n="nav_demos">Interactive Proofs</a>
+                    <a href="index.html#contact" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_contact">Contact</a>
+                    <div class="flex items-center rounded-full bg-slate-900 border border-slate-700/80 p-0.5" role="group" aria-label="Language switcher">
+                        <button type="button" onclick="changeLanguage('en')" data-lang="en" aria-label="Switch to English" aria-pressed="true" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">EN</button>
+                        <button type="button" onclick="changeLanguage('pt')" data-lang="pt" aria-label="Mudar para Português" aria-pressed="false" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">PT</button>
                     </div>
                 </div>
+
+                <div class="flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                        class="inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <i data-lucide="menu" aria-hidden="true" class="w-6 h-6"></i>
+                    </button>
+                </div>
             </div>
-    </nav>
+        </nav>
+    </header>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-20 bg-slate-900/95 backdrop-blur-xl pt-16">
-        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <a href="index.html#services"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_services">Services</a>
-            <a href="protovision.html"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_protovision">ProtoVision</a>
-            <a href="pricing.html"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_pricing">Pricing</a>
-            <a href="index.html#about"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_about">About</a>
-            <a href="index.html#contact"
-                class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-purple-400 hover:bg-slate-800 transition-colors"
-                data-i18n="nav_contact">Contact</a>
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-[#0b1120]/96 backdrop-blur-xl pt-20 px-6">
+        <div class="flex flex-col space-y-2">
+            <a href="index.html#services" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_services">Services</a>
+            <a href="protovision.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_protovision">ProtoVision</a>
+            <a href="pricing.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_pricing">How We Engage</a>
+            <a href="index.html#portfolio" class="block px-4 py-3 rounded-lg text-base font-semibold text-white bg-slate-800" data-i18n="nav_demos">Interactive Proofs</a>
+            <a href="index.html#contact" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_contact">Contact</a>
+            <div class="pt-4 border-t border-slate-800 flex items-center gap-3">
+                <button type="button" onclick="changeLanguage('en')" data-lang="en" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">EN</button>
+                <button type="button" onclick="changeLanguage('pt')" data-lang="pt" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">PT</button>
+            </div>
         </div>
     </div>
 
     <!-- Main Content -->
-    <main class="flex-grow p-4 md:p-8 flex flex-col items-center pt-24 md:pt-32">
-        <div class="max-w-4xl w-full flex flex-col md:grid md:grid-cols-3 gap-8 md:h-[600px]">
-
-            <!-- Sidebar / Info -->
-            <div class="md:col-span-1 space-y-6">
-                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400 mb-4"
-                    data-i18n="sidebar_title">
-                    Chatbot
+    <main id="main-content" class="flex-grow px-4 sm:px-6 pt-28 pb-16 flex flex-col items-center">
+        <div class="max-w-5xl w-full grid md:grid-cols-12 gap-8 md:min-h-[580px]">
+            <!-- Sidebar -->
+            <div class="md:col-span-4 space-y-6">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white" data-i18n="sidebar_title">
+                    Knowledge Chatbot
                 </h1>
 
-                <button onclick="openArchModal()"
-                    class="flex items-center px-4 py-2 bg-pink-900/20 rounded-lg text-sm text-pink-400 border border-pink-500/50 hover:bg-pink-900/40 transition-colors mb-4">
-                    <i data-lucide="layers" class="w-4 h-4 mr-2"></i>
+                <button type="button" onclick="openArchModal()"
+                    class="inline-flex items-center px-4 py-2 bg-pink-950/60 rounded-lg text-sm font-medium text-pink-300 border border-pink-500/40 hover:bg-pink-900/50 transition-colors">
+                    <i data-lucide="layers" aria-hidden="true" class="w-4 h-4 mr-2"></i>
                     <span data-i18n="btn_arch">View Architecture</span>
                 </button>
 
-                <p class="text-slate-300 text-sm leading-relaxed" data-i18n="sidebar_desc">
-                    Ask questions about internal documents, policies, or technical specs. This demo simulates a RAG
-                    system retrieving info from a company knowledge base.
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="sidebar_desc">
+                    Ask questions about internal policies, IT setup, or HR contacts. This proof simulates a RAG workflow retrieving grounded answers from company docs.
                 </p>
 
-                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-800/50">
-                    <p class="text-xs text-slate-500 uppercase font-bold mb-3" data-i18n="lbl_try_asking">Try asking:
-                    </p>
+                <div class="pt-4 border-t border-slate-800">
+                    <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider mb-3" data-i18n="lbl_try_asking">Try asking</p>
                     <div class="space-y-2">
-                        <button onclick="askQuestion('q_remote')"
-                            class="w-full text-left text-xs text-pink-300 hover:text-white bg-pink-900/20 hover:bg-pink-900/40 p-2 rounded transition-colors border border-pink-500/20"
-                            data-i18n="q_remote">
-                            "What is the remote work policy?"
-                        </button>
-                        <button onclick="askQuestion('q_vpn')"
-                            class="w-full text-left text-xs text-pink-300 hover:text-white bg-pink-900/20 hover:bg-pink-900/40 p-2 rounded transition-colors border border-pink-500/20"
-                            data-i18n="q_vpn">
-                            "How do I reset my VPN password?"
-                        </button>
-                        <button onclick="askQuestion('q_hr')"
-                            class="w-full text-left text-xs text-pink-300 hover:text-white bg-pink-900/20 hover:bg-pink-900/40 p-2 rounded transition-colors border border-pink-500/20"
-                            data-i18n="q_hr">
-                            "Who is the contact for HR?"
-                        </button>
+                        <button type="button" onclick="askQuestion('q_remote')"
+                            class="w-full text-left text-xs sm:text-sm text-pink-200 hover:text-white bg-slate-900/80 hover:bg-slate-800 px-3.5 py-2.5 rounded-lg transition-colors border border-slate-700"
+                            data-i18n="q_remote">What is the remote work policy?</button>
+                        <button type="button" onclick="askQuestion('q_vpn')"
+                            class="w-full text-left text-xs sm:text-sm text-pink-200 hover:text-white bg-slate-900/80 hover:bg-slate-800 px-3.5 py-2.5 rounded-lg transition-colors border border-slate-700"
+                            data-i18n="q_vpn">How do I reset my VPN password?</button>
+                        <button type="button" onclick="askQuestion('q_hr')"
+                            class="w-full text-left text-xs sm:text-sm text-pink-200 hover:text-white bg-slate-900/80 hover:bg-slate-800 px-3.5 py-2.5 rounded-lg transition-colors border border-slate-700"
+                            data-i18n="q_hr">Who is the contact for HR?</button>
                     </div>
                 </div>
             </div>
 
             <!-- Chat Interface -->
-            <div class="md:col-span-2 glass-panel rounded-2xl flex flex-col overflow-hidden shadow-2xl h-[500px] md:h-auto">
-                <!-- Header -->
-                <div class="p-4 border-b border-slate-800/50 bg-slate-800/50 flex items-center">
-                    <div class="w-3 h-3 bg-green-500 rounded-full mr-2 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
-                    <span class="font-semibold text-slate-200" data-i18n="chat_title">Internal Knowledge Base AI</span>
+            <div class="md:col-span-8 glass-panel rounded-2xl flex flex-col overflow-hidden h-[520px] md:h-[580px]">
+                <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full" aria-hidden="true"></span>
+                        <span class="font-semibold text-slate-100 text-sm" data-i18n="chat_title">Internal Knowledge Base AI</span>
+                    </div>
+                    <span class="text-xs text-slate-400" data-i18n="chat_badge">Simulated RAG</span>
                 </div>
 
-                <!-- Messages Area -->
-                <div id="chatMessages" class="flex-grow p-4 overflow-y-auto space-y-4">
-                    <!-- Intro Message -->
-                    <div class="flex items-start">
-                        <div
-                            class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center flex-shrink-0 mr-3">
-                            <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+                <div id="chatMessages" aria-live="polite" class="flex-grow p-5 overflow-y-auto space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="cpu" aria-hidden="true" class="w-4 h-4 text-white"></i>
                         </div>
-                        <div class="bg-slate-800 p-3 rounded-lg rounded-tl-none border border-slate-800/50 text-sm text-slate-200 max-w-[80%]"
-                            data-i18n="intro_msg">
-                            Hello! I have access to the company's internal documentation. How can I help you today?
+                        <div id="introMsgBubble" class="bg-slate-900 px-4 py-3 rounded-xl rounded-tl-none border border-slate-800 text-sm text-slate-200 max-w-[82%]" data-i18n="intro_msg">
+                            Hello. I have indexed the company’s internal policies. What would you like to check?
                         </div>
                     </div>
                 </div>
 
-                <!-- Input Area -->
-                <div class="p-4 bg-slate-800/30 border-t border-slate-800/50">
-                    <form id="chatForm" class="flex gap-2" onsubmit="handleSubmit(event)">
-                        <input type="text" id="userInput"
-                            class="flex-grow bg-slate-900/50 border border-slate-800/50 rounded-lg px-4 py-2 text-slate-200 focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none placeholder-slate-500"
-                            placeholder="Type your question..." autocomplete="off" data-i18n="placeholder_input">
-                        <button type="submit"
-                            class="bg-pink-600 hover:bg-pink-700 text-white p-2 rounded-lg transition-colors">
-                            <i data-lucide="send" class="w-5 h-5"></i>
+                <div class="p-4 border-t border-slate-800 bg-slate-950/40">
+                    <form id="chatForm" class="flex gap-2.5" onsubmit="handleSubmit(event)">
+                        <label for="userInput" class="sr-only" data-i18n="placeholder_input">Type your question…</label>
+                        <input type="text" id="userInput" autocomplete="off"
+                            class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500"
+                            placeholder="Type your question…" data-i18n-placeholder="placeholder_input">
+                        <button type="submit" aria-label="Send message"
+                            class="bg-pink-600 hover:bg-pink-500 text-white px-4 py-2.5 rounded-lg transition-colors flex items-center justify-center">
+                            <i data-lucide="send" aria-hidden="true" class="w-4 h-4"></i>
                         </button>
                     </form>
                 </div>
             </div>
-
         </div>
     </main>
 
     <!-- Architecture Modal -->
-    <div id="archModal" class="fixed inset-0 z-[60] hidden overflow-y-auto">
-        <!-- Backdrop -->
-        <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity" onclick="closeArchModal()">
-        </div>
-
-        <!-- Modal Content -->
-        <div class="min-h-full flex items-center justify-center p-4 py-12 relative z-10 w-full">
-            <div class="w-full max-w-4xl glass-panel rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-600 relative">
-                <button onclick="closeArchModal()"
-                    class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
-                    <i data-lucide="x" class="w-6 h-6"></i>
+    <div id="archModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-[60] hidden overflow-y-auto modal-scroll-contain">
+        <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" onclick="closeArchModal()"></div>
+        <div class="min-h-full flex items-center justify-center p-4 py-12 relative z-10">
+            <div class="w-full max-w-4xl glass-panel rounded-2xl p-6 sm:p-8 relative">
+                <button type="button" onclick="closeArchModal()" aria-label="Close architecture modal"
+                    class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" aria-hidden="true" class="w-5 h-5"></i>
                 </button>
 
-                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <i data-lucide="cpu" class="text-pink-400 mr-3"></i> <span data-i18n="modal_title">RAG
-                        Architecture</span>
+                <h2 id="modalTitle" class="font-display text-2xl font-bold text-white mb-6 flex items-center">
+                    <i data-lucide="cpu" aria-hidden="true" class="text-pink-400 mr-3"></i>
+                    <span data-i18n="modal_title">RAG Architecture</span>
                 </h2>
 
-                <!-- Diagram Flow -->
-                <div class="relative overflow-x-auto pb-4">
-                    <div class="flex flex-col md:flex-row items-center justify-between md:min-w-[600px] gap-4 md:gap-0 w-full">
-
-                        <!-- Step 1 -->
-                        <div class="flex flex-col items-center text-center group">
-                            <div
-                                class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center mb-3 shadow-lg group-hover:border-blue-400 transition-colors">
-                                <i data-lucide="message-square" class="text-blue-400"></i>
-                            </div>
-                            <div class="text-sm font-semibold text-slate-200" data-i18n="step_query">User Query</div>
-                            <div class="text-xs text-slate-500" data-i18n="step_query_sub">Natural Language</div>
-                        </div>
-
-                        <!-- Arrow -->
-                        <div class="hidden md:block h-0.5 w-12 bg-slate-700 relative">
-                            <div
-                                class="absolute right-0 -top-1 w-2 h-2 border-t-2 border-r-2 border-slate-800/50 transform rotate-45">
-                            </div>
-                        </div>
-                        <div class="md:hidden h-8 w-0.5 bg-slate-700 relative"></div>
-
-                        <!-- Step 2 -->
-                        <div class="flex flex-col items-center text-center group">
-                            <div
-                                class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center mb-3 shadow-lg group-hover:border-yellow-400 transition-colors">
-                                <i data-lucide="hash" class="text-yellow-400"></i>
-                            </div>
-                            <div class="text-sm font-semibold text-slate-200" data-i18n="step_embed">Embeddings</div>
-                            <div class="text-xs text-slate-500" data-i18n="step_embed_sub">OpenAI Ada-002</div>
-                        </div>
-
-                        <!-- Arrow -->
-                        <div class="hidden md:block h-0.5 w-12 bg-slate-700 relative">
-                            <div
-                                class="absolute right-0 -top-1 w-2 h-2 border-t-2 border-r-2 border-slate-800/50 transform rotate-45">
-                            </div>
-                        </div>
-                        <div class="md:hidden h-8 w-0.5 bg-slate-700 relative"></div>
-
-                        <!-- Step 3 -->
-                        <div class="flex flex-col items-center text-center group">
-                            <div
-                                class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-900/50 to-purple-900/50 border border-pink-500/50 flex items-center justify-center mb-3 shadow-lg group-hover:border-pink-400 transition-colors relative overflow-hidden">
-                                <div class="absolute inset-0 bg-pink-500/10 animate-pulse"></div>
-                                <i data-lucide="database" class="text-white relative z-10"></i>
-                            </div>
-                            <div class="text-sm font-semibold text-white" data-i18n="step_vector">Vector DB</div>
-                            <div class="text-xs text-pink-300" data-i18n="step_vector_sub">Pinecone / Weaviate</div>
-                        </div>
-
-                        <!-- Arrow -->
-                        <div class="hidden md:block h-0.5 w-12 bg-slate-700 relative">
-                            <div
-                                class="absolute right-0 -top-1 w-2 h-2 border-t-2 border-r-2 border-slate-800/50 transform rotate-45">
-                            </div>
-                        </div>
-                        <div class="md:hidden h-8 w-0.5 bg-slate-700 relative"></div>
-
-                        <!-- Step 4 -->
-                        <div class="flex flex-col items-center text-center group">
-                            <div
-                                class="w-16 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center mb-3 shadow-lg group-hover:border-green-400 transition-colors">
-                                <i data-lucide="cpu" class="text-green-400"></i>
-                            </div>
-                            <div class="text-sm font-semibold text-slate-200" data-i18n="step_llm">LLM Generation</div>
-                            <div class="text-xs text-slate-500" data-i18n="step_llm_sub">GPT-4 / Claude</div>
-                        </div>
-
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                        <i data-lucide="message-square" aria-hidden="true" class="text-blue-400 w-6 h-6 mx-auto mb-2"></i>
+                        <div class="text-sm font-semibold text-white" data-i18n="step_query">User Query</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="step_query_sub">Natural Language</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                        <i data-lucide="hash" aria-hidden="true" class="text-amber-300 w-6 h-6 mx-auto mb-2"></i>
+                        <div class="text-sm font-semibold text-white" data-i18n="step_embed">Embeddings</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="step_embed_sub">Text Embedding Model</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-pink-950/40 border border-pink-500/40">
+                        <i data-lucide="database" aria-hidden="true" class="text-pink-300 w-6 h-6 mx-auto mb-2"></i>
+                        <div class="text-sm font-semibold text-white" data-i18n="step_vector">Vector DB</div>
+                        <div class="text-xs text-pink-200 mt-1" data-i18n="step_vector_sub">Pinecone / pgvector</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                        <i data-lucide="cpu" aria-hidden="true" class="text-emerald-400 w-6 h-6 mx-auto mb-2"></i>
+                        <div class="text-sm font-semibold text-white" data-i18n="step_llm">Grounded LLM</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="step_llm_sub">GPT / Claude with citations</div>
                     </div>
                 </div>
 
-                <div class="mt-8 pt-6 border-t border-slate-800/50/50 text-sm text-slate-400">
-                    <p><strong class="text-slate-200" data-i18n="modal_tech">Tech Stack:</strong> LangChain, Pinecone,
-                        OpenAI API, React.</p>
-                </div>
+                <p class="mt-6 pt-5 border-t border-slate-800 text-sm text-slate-300">
+                    <strong class="text-white" data-i18n="modal_tech">Production Stack:</strong> Python, FastAPI, LangChain, PostgreSQL (pgvector) / Pinecone, OpenAI / Claude.
+                </p>
             </div>
         </div>
     </div>
 
+    <!-- Footer -->
+    <footer class="bg-[#070b14] text-white py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-slate-400 text-sm" data-i18n="footer_copyright">© 2026 dotSAT7. All rights reserved.</p>
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="index.html#portfolio" class="text-slate-400 hover:text-white transition-colors" data-i18n="nav_demos">Interactive Proofs</a>
+                <a href="privacy.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_privacy">Privacy</a>
+                <a href="terms.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_terms">Terms</a>
+            </div>
+        </div>
+    </footer>
+
     <script>
         lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
 
         const chatMessages = document.getElementById('chatMessages');
         const userInput = document.getElementById('userInput');
 
-        // Translations & Language Logic
         const translations = {
             en: {
-                "nav_services": "Services",
-                "nav_protovision": "ProtoVision",
-                "nav_pricing": "Pricing",
-                "nav_about": "About",
-                "nav_contact": "Contact",
-                "sidebar_title": "Chatbot",
-                "btn_arch": "View Architecture",
-                "sidebar_desc": "Ask questions about internal documents, policies, or technical specs. This demo simulates a RAG system retrieving info from a company knowledge base.",
-                "lbl_try_asking": "Try asking:",
-                "q_remote": "\"What is the remote work policy?\"",
-                "q_vpn": "\"How do I reset my VPN password?\"",
-                "q_hr": "\"Who is the contact for HR?\"",
-                "chat_title": "Internal Knowledge Base AI",
-                "intro_msg": "Hello! I have access to the company's internal documentation. How can I help you today?",
-                "placeholder_input": "Type your question...",
-                "modal_title": "RAG Architecture",
-                "step_query": "User Query",
-                "step_query_sub": "Natural Language",
-                "step_embed": "Embeddings",
-                "step_embed_sub": "OpenAI Ada-002",
-                "step_vector": "Vector DB",
-                "step_vector_sub": "Pinecone / Weaviate",
-                "step_llm": "LLM Generation",
-                "step_llm_sub": "GPT-4 / Claude",
-                "modal_tech": "Tech Stack:"
+                skip_content: "Skip to main content",
+                nav_services: "Services",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "How We Engage",
+                nav_demos: "Interactive Proofs",
+                nav_contact: "Contact",
+                sidebar_title: "Knowledge Chatbot",
+                btn_arch: "View Architecture",
+                sidebar_desc: "Ask questions about internal policies, IT setup, or HR contacts. This proof simulates a RAG workflow retrieving grounded answers from company docs.",
+                lbl_try_asking: "Try asking",
+                q_remote: "What is the remote work policy?",
+                q_vpn: "How do I reset my VPN password?",
+                q_hr: "Who is the contact for HR?",
+                chat_title: "Internal Knowledge Base AI",
+                chat_badge: "Simulated RAG",
+                intro_msg: "Hello. I have indexed the company’s internal policies. What would you like to check?",
+                placeholder_input: "Type your question…",
+                modal_title: "RAG Architecture",
+                step_query: "User Query",
+                step_query_sub: "Natural Language",
+                step_embed: "Embeddings",
+                step_embed_sub: "Text Embedding Model",
+                step_vector: "Vector DB",
+                step_vector_sub: "Pinecone / pgvector",
+                step_llm: "Grounded LLM",
+                step_llm_sub: "GPT / Claude with citations",
+                modal_tech: "Production Stack:",
+                footer_privacy: "Privacy",
+                footer_terms: "Terms",
+                footer_copyright: "© 2026 dotSAT7. All rights reserved."
             },
             pt: {
-                "nav_services": "Serviços",
-                "nav_protovision": "ProtoVision",
-                "nav_pricing": "Preços",
-                "nav_about": "Sobre",
-                "nav_contact": "Contato",
-                "sidebar_title": "Chatbot",
-                "btn_arch": "Ver Arquitetura",
-                "sidebar_desc": "Faça perguntas sobre documentos internos, políticas ou especificações técnicas. Esta demonstração simula um sistema RAG recuperando informações de uma base de conhecimento corporativa.",
-                "lbl_try_asking": "Tente perguntar:",
-                "q_remote": "\"Qual é a política de trabalho remoto?\"",
-                "q_vpn": "\"Como redefino minha senha da VPN?\"",
-                "q_hr": "\"Quem é o contato do RH?\"",
-                "chat_title": "IA de Base de Conhecimento Interna",
-                "intro_msg": "Olá! Tenho acesso à documentação interna da empresa. Como posso ajudar você hoje?",
-                "placeholder_input": "Digite sua pergunta...",
-                "modal_title": "Arquitetura RAG",
-                "step_query": "Consulta do Usuário",
-                "step_query_sub": "Linguagem Natural",
-                "step_embed": "Embeddings",
-                "step_embed_sub": "OpenAI Ada-002",
-                "step_vector": "Banco de Vetores",
-                "step_vector_sub": "Pinecone / Weaviate",
-                "step_llm": "Geração de LLM",
-                "step_llm_sub": "GPT-4 / Claude",
-                "modal_tech": "Stack Tecnológico:"
+                skip_content: "Pular para o conteúdo principal",
+                nav_services: "Serviços",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "Como Atuamos",
+                nav_demos: "Provas Interativas",
+                nav_contact: "Contato",
+                sidebar_title: "Chatbot de Conhecimento",
+                btn_arch: "Ver Arquitetura",
+                sidebar_desc: "Faça perguntas sobre políticas internas, TI ou RH. Esta prova simula um fluxo RAG recuperando respostas fundamentadas em documentos corporativos.",
+                lbl_try_asking: "Tente perguntar",
+                q_remote: "Qual é a política de trabalho remoto?",
+                q_vpn: "Como redefino minha senha da VPN?",
+                q_hr: "Quem é o contato do RH?",
+                chat_title: "IA de Base de Conhecimento Interna",
+                chat_badge: "RAG Simulado",
+                intro_msg: "Olá. Indexei as políticas internas da empresa. O que você gostaria de consultar?",
+                placeholder_input: "Digite sua pergunta…",
+                modal_title: "Arquitetura RAG",
+                step_query: "Consulta do Usuário",
+                step_query_sub: "Linguagem Natural",
+                step_embed: "Embeddings",
+                step_embed_sub: "Modelo de Vetorização",
+                step_vector: "Banco Vetorial",
+                step_vector_sub: "Pinecone / pgvector",
+                step_llm: "LLM Fundamentado",
+                step_llm_sub: "GPT / Claude com fontes",
+                modal_tech: "Stack de Produção:",
+                footer_privacy: "Privacidade",
+                footer_terms: "Termos",
+                footer_copyright: "© 2026 dotSAT7. Todos os direitos reservados."
             }
         };
 
         const knowledgeBase = {
             en: {
-                "remote work": "According to the **Hybrid Work Policy (2025)**, employees are allowed to work remotely up to 3 days a week. Core office days are Tuesday and Thursday. Full remote requests require approval from a Director.",
-                "vpn": "To reset your VPN password:\n1. Go to `auth.company.internal`\n2. Click on 'Forgot Password'\n3. Verify your identity via 2FA\n4. Set a new password adhering to the complexity requirements.",
-                "hr": "The primary HR contact for general inquiries is **Sarah Jenkins** (s.jenkins@company.com). For payroll issues, please contact the **Finance Department** directly via the #finance-help slack channel.",
-                "holiday": "All employees receive 20 days of paid annual leave, plus 8 public holidays. Unused days can be carried over (max 5 days) to the first quarter of the following year.",
-                "default": "I searched the internal knowledge base but couldn't find a specific document matching your query. Could you try rephrasing or asking about a specific policy?"
+                remote: "According to the **Hybrid Work Policy**, employees may work remotely up to 3 days per week. Core office days are Tuesday and Thursday. Full-remote requests require director approval.",
+                vpn: "To reset your VPN password:\n1. Open `auth.company.internal`\n2. Select 'Forgot Password'\n3. Verify identity via 2FA\n4. Save a new password meeting complexity rules.",
+                hr: "The primary HR contact for general inquiries is **Sarah Jenkins** (s.jenkins@company.com). For payroll questions, reach **Finance** via #finance-help.",
+                holiday: "Employees receive 20 days of paid annual leave plus 8 public holidays. Up to 5 unused days carry over into Q1 of the following year.",
+                default: "I searched the indexed policy documents and found no exact match. Try asking about remote work, VPN password resets, HR contacts, or annual leave."
             },
             pt: {
-                "remote work": "De acordo com a **Política de Trabalho Híbrido (2025)**, os funcionários podem trabalhar remotamente até 3 dias por semana. Os dias presenciais obrigatórios são terça e quinta-feira. Solicitações de trabalho 100% remoto exigem aprovação de um Diretor.",
-                "vpn": "Para redefinir sua senha de VPN:\n1. Acesse `auth.company.internal`\n2. Clique em 'Esqueci minha senha'\n3. Verifique sua identidade via 2FA\n4. Defina uma nova senha seguindo os requisitos de complexidade.",
-                "hr": "O contato principal do RH para dúvidas gerais é **Sarah Jenkins** (s.jenkins@company.com). Para problemas de folha de pagamento, entre em contato diretamente com o **Departamento Financeiro** através do canal #finance-help no Slack.",
-                "holiday": "Todos os funcionários recebem 20 dias de férias anuais remuneradas, mais 8 feriados públicos. Dias não utilizados podem ser acumulados (máx 5 dias) para o primeiro trimestre do ano seguinte.",
-                "default": "Pesquisei na base de conhecimento interna mas não encontrei um documento específico correspondente à sua consulta. Você poderia tentar reformular ou perguntar sobre uma política específica?"
+                remote: "De acordo com a **Política de Trabalho Híbrido**, colaboradores podem atuar remotamente até 3 dias por semana. Os dias presenciais são terça e quinta. Pedidos 100% remotos requerem aprovação da diretoria.",
+                vpn: "Para redefinir sua senha de VPN:\n1. Acesse `auth.company.internal`\n2. Clique em 'Esqueci minha senha'\n3. Valide sua identidade via 2FA\n4. Cadastre uma nova senha seguindo os requisitos.",
+                hr: "O contato principal de RH para dúvidas gerais é **Sarah Jenkins** (s.jenkins@company.com). Para folha de pagamento, acione o **Financeiro** no canal #finance-help.",
+                holiday: "Colaboradores têm 20 dias de férias remuneradas mais 8 feriados. Até 5 dias não utilizados podem ser acumulados para o primeiro trimestre do ano seguinte.",
+                default: "Consultei os documentos indexados e não encontrei correspondência exata. Tente perguntar sobre trabalho remoto, senha da VPN, contato do RH ou férias."
             }
         };
 
-        function loadLanguage() {
-            const lang = localStorage.getItem('preferredLanguage') || 'en';
-            applyTranslations(lang);
-        }
+        let currentLang = localStorage.getItem('preferredLanguage')
+            || (navigator.language && navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en');
 
-        function applyTranslations(lang) {
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                        element.placeholder = translations[lang][key];
-                    } else {
-                        element.innerHTML = translations[lang][key];
-                    }
+        function changeLanguage(lang) {
+            currentLang = translations[lang] ? lang : 'en';
+            document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+            });
+            document.querySelectorAll('.language-selector').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang') === currentLang;
+                btn.setAttribute('aria-pressed', String(isSelected));
+                if (isSelected) {
+                    btn.classList.add('bg-purple-600', 'text-white');
+                    btn.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-purple-600', 'text-white');
+                    btn.classList.add('text-slate-400', 'hover:text-white');
                 }
             });
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            localStorage.setItem('preferredLanguage', currentLang);
         }
 
-        loadLanguage();
+        changeLanguage(currentLang);
 
         function askQuestion(key) {
-            const lang = localStorage.getItem('preferredLanguage') || 'en';
-            // Use translation, remove quotes for the input box
-            const text = translations[lang][key].replace(/^"|"$/g, '');
-            userInput.value = text;
+            userInput.value = translations[currentLang][key];
             handleSubmit(new Event('submit'));
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         }
 
         function handleSubmit(e) {
@@ -391,52 +350,41 @@
             const text = userInput.value.trim();
             if (!text) return;
 
-            // Add User Message
             addMessage(text, 'user');
             userInput.value = '';
-
-            // Loading Indicator
             const loadingId = addLoading();
+            const kb = knowledgeBase[currentLang];
 
-            const lang = localStorage.getItem('preferredLanguage') || 'en';
-            const kb = knowledgeBase[lang];
-
-            // Mock Delay & Response
             setTimeout(() => {
                 removeLoading(loadingId);
-
+                const lower = text.toLowerCase();
                 let response = kb.default;
-                const lowerText = text.toLowerCase();
-
-                // Keywords in EN and PT
-                if (lowerText.includes('remote') || lowerText.includes('home') || lowerText.includes('remoto') || lowerText.includes('casa')) response = kb["remote work"];
-                else if (lowerText.includes('vpn') || lowerText.includes('password') || lowerText.includes('poassword') || lowerText.includes('senha')) response = kb["vpn"];
-                else if (lowerText.includes('hr') || lowerText.includes('human resources') || lowerText.includes('rh') || lowerText.includes('recursos humanos')) response = kb["hr"];
-                else if (lowerText.includes('vacation') || lowerText.includes('holiday') || lowerText.includes('leave') || lowerText.includes('férias') || lowerText.includes('folga')) response = kb["holiday"];
-
+                if (/remote|home|remoto|casa|híbrido/.test(lower)) response = kb.remote;
+                else if (/vpn|password|senha/.test(lower)) response = kb.vpn;
+                else if (/\bhr\b|human resources|\brh\b|recursos humanos/.test(lower)) response = kb.hr;
+                else if (/vacation|holiday|leave|férias|folga/.test(lower)) response = kb.holiday;
                 addMessage(response, 'bot');
-            }, 1500);
+            }, 900);
         }
 
         function addMessage(text, sender) {
             const div = document.createElement('div');
-            div.className = `flex items-start message-anim ${sender === 'user' ? 'justify-end' : ''}`;
-
-            const content = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            div.className = `flex items-start gap-3 message-anim ${sender === 'user' ? 'justify-end' : ''}`;
+            const safe = escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
 
             if (sender === 'bot') {
                 div.innerHTML = `
-                    <div class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center flex-shrink-0 mr-3">
-                        <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+                    <div class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="cpu" aria-hidden="true" class="w-4 h-4 text-white"></i>
                     </div>
-                    <div class="bg-slate-800 p-3 rounded-lg rounded-tl-none border border-slate-800/50 text-sm text-slate-200 max-w-[80%] shadow-md">
-                        ${content}
+                    <div class="bg-slate-900 px-4 py-3 rounded-xl rounded-tl-none border border-slate-800 text-sm text-slate-200 max-w-[82%]">
+                        ${safe}
                     </div>
                 `;
             } else {
                 div.innerHTML = `
-                    <div class="bg-pink-900/30 p-3 rounded-lg rounded-tr-none border border-pink-500/30 text-sm text-white max-w-[80%] shadow-md">
-                        ${content}
+                    <div class="bg-pink-950/70 px-4 py-3 rounded-xl rounded-tr-none border border-pink-500/40 text-sm text-white max-w-[82%]">
+                        ${safe}
                     </div>
                 `;
             }
@@ -450,15 +398,15 @@
             const id = 'loading-' + Date.now();
             const div = document.createElement('div');
             div.id = id;
-            div.className = "flex items-start message-anim";
+            div.className = 'flex items-start gap-3 message-anim';
             div.innerHTML = `
-                 <div class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center flex-shrink-0 mr-3">
-                    <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+                <div class="w-8 h-8 rounded-full bg-pink-600 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="cpu" aria-hidden="true" class="w-4 h-4 text-white"></i>
                 </div>
-                <div class="bg-slate-800 p-4 rounded-lg rounded-tl-none border border-slate-800/50 flex space-x-1">
-                    <div class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></div>
-                    <div class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></div>
-                    <div class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></div>
+                <div class="bg-slate-900 px-4 py-3.5 rounded-xl rounded-tl-none border border-slate-800 flex space-x-1.5" aria-label="Searching knowledge base…">
+                    <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
+                    <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
+                    <span class="w-2 h-2 bg-slate-400 rounded-full typing-dot"></span>
                 </div>
             `;
             chatMessages.appendChild(div);
@@ -472,33 +420,22 @@
             if (el) el.remove();
         }
 
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-button').addEventListener('click', function () {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-            lucide.createIcons();
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', function () {
-                document.getElementById('mobile-menu').classList.add('hidden');
-            });
-        });
-
         function openArchModal() {
             document.getElementById('archModal').classList.remove('hidden');
-            lucide.createIcons();
+            document.body.style.overflow = 'hidden';
         }
 
         function closeArchModal() {
             document.getElementById('archModal').classList.add('hidden');
+            document.body.style.overflow = '';
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeArchModal();
+        });
     </script>
-<!-- 3D Logo Logic -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="js/logo3d.js"></script>
 </body>
 
 </html>
-
