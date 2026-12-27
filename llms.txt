@@ -38,7 +38,7 @@ We do not sell fixed packages or one-size-fits-all pricing. Engagements follow f
 - [Knowledge Base Chatbot (Interactive Proof)](https://dotsat7.com/chatbot.html): Simulated RAG assistant retrieving grounded answers from internal policies.
 
 ## Contact
-- Discovery Call (30 min): https://calendly.com/dotsat7/30min
+- Discovery Call (30 min): https://calendly.com/alexandre-geraldo-dotsat7/30min
 - Email: faleconosco@dotsat7.com
 - Website: https://dotsat7.com
 - LinkedIn: https://www.linkedin.com/company/dotsat7/

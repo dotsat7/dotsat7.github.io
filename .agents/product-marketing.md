@@ -1,6 +1,6 @@
 # Product Marketing Context — dotSAT7
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-27
 
 ## Product Overview
@@ -150,7 +150,7 @@
 ## Goals
 **Business goal:** Generate qualified B2B leads for AI automation, prototyping (ProtoVision), and custom production AI architecture engagements across Brazil (PT) and international (EN) markets.
 **Conversion action:**
-- Primary: Book a 30-min Discovery Call via Calendly (`https://calendly.com/dotsat7/30min`)
+- Primary: Book a 30-min Discovery Call via Calendly (`https://calendly.com/alexandre-geraldo-dotsat7/30min`)
 - Secondary: Request Technical Evaluation via email (`faleconosco@dotsat7.com`) or interact with Typebot / Live Demos
 **Current metrics:** *(To confirm with founders — traffic sources, monthly visitors, booking rate)*
 
@@ -162,4 +162,5 @@
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v2 (2026-12-27) — Updated primary Calendly Discovery Call URL to `https://calendly.com/alexandre-geraldo-dotsat7/30min`.
 - v1 (2026-12-27) — Initial context auto-drafted from dotSAT7 website codebase (`index.html`, `protovision.html`, `pricing.html`, 4 interactive demos, and `LOGO_DESIGN_REQUIREMENTS.md`). Pending founder validation on Brand Values costs, real client proof points, and any 2026 offering updates.

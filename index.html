@@ -162,7 +162,7 @@
 
             <div class="pt-4">
                 <button type="button"
-                    onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
+                    onclick="return openCalendly(this);"
                     class="w-full bg-purple-600 hover:bg-purple-500 text-white px-6 py-3.5 rounded-lg font-semibold text-base transition-colors"
                     data-i18n="hero_cta_primary">Book a Discovery Call</button>
             </div>
@@ -191,7 +191,7 @@
 
                         <div class="flex flex-col sm:flex-row gap-3.5 mb-8">
                             <button type="button"
-                                onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
+                                onclick="return openCalendly(this);"
                                 class="inline-flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white px-7 py-3.5 rounded-lg font-semibold text-base transition-colors shadow-lg shadow-purple-950/50">
                                 <i data-lucide="calendar" aria-hidden="true" class="w-4 h-4 mr-2"></i>
                                 <span data-i18n="hero_cta_primary">Book a Discovery Call</span>
@@ -834,7 +834,7 @@
                                 Illustrative calculation (hours × rate × 52 weeks). Actual ROI depends on workflow scope.
                             </p>
                             <button type="button"
-                                onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
+                                onclick="return openCalendly(this);"
                                 class="w-full bg-purple-600 hover:bg-purple-500 text-white py-3 px-5 rounded-lg font-semibold transition-colors text-sm"
                                 data-i18n="roi_cta">
                                 Map Your Automation ROI
@@ -914,7 +914,7 @@
                 <div class="glass-panel p-8 sm:p-10 rounded-2xl max-w-xl mx-auto">
                     <div class="space-y-4">
                         <button type="button"
-                            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/dotsat7/30min'});return false;"
+                            onclick="return openCalendly(this);"
                             class="w-full inline-flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white px-7 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg shadow-purple-950/50">
                             <i data-lucide="calendar" aria-hidden="true" class="mr-2.5 w-5 h-5"></i>
                             <span data-i18n="contact_book">Book a 30-Min Discovery Call</span>
@@ -1516,7 +1516,7 @@
     <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="js/logo3d.js?v=2" defer></script>
-    <script src="js/analytics.js?v=1" defer></script>
+    <script src="js/analytics.js?v=2" defer></script>
 </body>
 
 </html>
