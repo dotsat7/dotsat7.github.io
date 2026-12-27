@@ -21,19 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-                        display: ['Outfit', 'system-ui', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="css/tailwind.min.css?v=1">
     <link rel="stylesheet" href="styles.css?v=2">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -234,10 +222,13 @@
 
                     <div class="lg:col-span-5">
                         <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/60">
-                            <img src="images/hero_ai_network.png"
-                                alt="Visual representation of connected AI agents, APIs, and workflow orchestration"
-                                width="1024" height="1024" fetchpriority="high"
-                                class="w-full h-auto block">
+                            <picture>
+                                <source srcset="images/hero_ai_network.webp" type="image/webp">
+                                <img src="images/hero_ai_network.png"
+                                    alt="Visual representation of connected AI agents, APIs, and workflow orchestration"
+                                    width="1024" height="1024" fetchpriority="high"
+                                    class="w-full h-auto block">
+                            </picture>
                         </div>
                     </div>
                 </div>
@@ -658,10 +649,13 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div class="lg:col-span-5">
                         <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/60">
-                            <img src="images/abstract_glass_feature.png"
-                                alt="Modular architecture and layered system design at dotSAT7"
-                                width="1024" height="1024" loading="lazy"
-                                class="w-full h-auto block">
+                            <picture>
+                                <source srcset="images/abstract_glass_feature.webp" type="image/webp">
+                                <img src="images/abstract_glass_feature.png"
+                                    alt="Modular architecture and layered system design at dotSAT7"
+                                    width="1024" height="1024" loading="lazy"
+                                    class="w-full h-auto block">
+                            </picture>
                         </div>
                     </div>
                     <div class="lg:col-span-7">
@@ -1495,11 +1489,14 @@
     <script type="module">
         import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.2/dist/web.js'
 
+        const botLang = localStorage.getItem('preferredLanguage')
+            || (navigator.language && navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en');
+
         Typebot.initBubble({
             typebot: "faq-63r244g",
             previewMessage: {
-                message: "Hi! Need help automating?",
-                avatarUrl: new URL("images/dotsat_logo.png", window.location.href).href,
+                message: botLang === 'pt' ? "Olá! Precisa de ajuda para automatizar?" : "Hi! Need help automating?",
+                avatarUrl: new URL("images/dotsat_logo.webp", window.location.href).href,
             },
             theme: {
                 button: {
@@ -1514,8 +1511,9 @@
         });
     </script>
     <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/logo3d.js?v=2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="js/logo3d.js?v=2" defer></script>
+    <script src="js/analytics.js?v=1" defer></script>
 </body>
 
 </html>
