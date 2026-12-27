@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/tailwind.min.css?v=1">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=3">
     <link rel="stylesheet" href="styles.css?v=2">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -109,6 +109,9 @@
                     <a href="#services"
                         class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors"
                         data-i18n="nav_services">Services</a>
+                    <a href="conthabil.html"
+                        class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors"
+                        data-i18n="nav_conthabil">contHabil</a>
                     <a href="protovision.html"
                         class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors"
                         data-i18n="nav_protovision">ProtoVision</a>
@@ -147,6 +150,7 @@
     <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-[#0b1120]/96 backdrop-blur-xl pt-20 px-6">
         <div class="flex flex-col space-y-2">
             <a href="#services" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_services">Services</a>
+            <a href="conthabil.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_conthabil">contHabil</a>
             <a href="protovision.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_protovision">ProtoVision</a>
             <a href="pricing.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_pricing">How We Engage</a>
             <a href="#portfolio" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_demos">Interactive Proofs</a>
@@ -491,6 +495,83 @@
                         <span class="px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-sm font-medium text-slate-200">REST APIs</span>
                         <span class="px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-sm font-medium text-slate-200">OpenAI / Claude LLMs</span>
                         <span class="px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-sm font-medium text-slate-200">Typebot</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-World Case Study Spotlight (Problem -> Engineering Solution) -->
+        <section id="case-study" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0b1120] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-panel p-8 sm:p-10 lg:p-12 rounded-2xl">
+                    <div class="grid lg:grid-cols-12 gap-10 items-start">
+                        <div class="lg:col-span-6 space-y-5">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wide" data-i18n="case_tag">
+                                Case Study · dotSAT7 contHabil
+                            </span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight" data-i18n="case_title">
+                                How we solved multi-entity accounting reconciliation with 3-Way Match automation.
+                            </h2>
+                            <p class="text-base text-slate-300 leading-relaxed" data-i18n="case_problem">
+                                <strong class="text-white">The challenge:</strong> A multi-entity institution managing dozens of units under one master tax ID needed to close monthly accounting across scanned invoices, receipts in SharePoint M365, bank statements, and ERP entries — without penny errors, duplicate slips, or tax clearance risk.
+                            </p>
+                            <p class="text-base text-slate-400 leading-relaxed" data-i18n="case_solution">
+                                <strong class="text-slate-200">How we solved it:</strong> We engineered a deterministic 3-Way Match pipeline that combines fiscal OCR, exact decimal verification, and visual human-in-the-loop review so accountants focus strictly on genuine exceptions.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                                <a href="conthabil.html"
+                                    class="inline-flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold text-sm transition-colors">
+                                    <span data-i18n="case_cta_primary">Read How We Built It</span>
+                                    <i data-lucide="arrow-right" aria-hidden="true" class="ml-2 w-4 h-4"></i>
+                                </a>
+                                <button type="button" onclick="return openCalendly(this);"
+                                    class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-slate-100 px-6 py-3 rounded-lg font-semibold text-sm border border-slate-700 hover:border-slate-500 transition-colors"
+                                    data-i18n="case_cta_secondary">
+                                    Have a Similar Challenge?
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 lg:border-l lg:border-slate-800 lg:pl-10">
+                            <ol class="space-y-5">
+                                <li class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="file-scan" aria-hidden="true" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n="case_p1_title">SharePoint M365 &amp; Fiscal OCR Intake</h3>
+                                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5 leading-relaxed" data-i18n="case_p1_desc">Reads DANFE, NFS-e, tax guides, PIX receipts, and bank statements automatically with FEBRABAN Mod 10/11 &amp; SHA-256 duplicate guards.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="git-merge" aria-hidden="true" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n="case_p2_title">Deterministic 3-Way Match</h3>
+                                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5 leading-relaxed" data-i18n="case_p2_desc">Cross-checks Fiscal Voucher ↔ Bank Statement ↔ ERP Ledger under declarative accounting manual rules.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="calculator" aria-hidden="true" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n="case_p3_title">Exact Decimal Arithmetic</h3>
+                                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5 leading-relaxed" data-i18n="case_p3_desc">Zero probabilistic LLM guessing on money — any single-cent mismatch blocks blind approval.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-orange-950/60 border border-orange-500/30 text-orange-300 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="scan-search" aria-hidden="true" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n="case_p4_title">Visual Quarantine Queue (BBox Grounding)</h3>
+                                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5 leading-relaxed" data-i18n="case_p4_desc">Exceptions surface with the exact highlighted region on the original invoice, suggested account code, and full audit trail.</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -954,6 +1035,7 @@
                     <h3 class="text-xs font-semibold uppercase tracking-wider mb-4 text-slate-300" data-i18n="footer_company">Company</h3>
                     <ul class="space-y-2.5 text-sm">
                         <li><a href="#services" class="text-slate-400 hover:text-white transition-colors" data-i18n="nav_services">Services</a></li>
+                        <li><a href="conthabil.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="nav_conthabil">contHabil</a></li>
                         <li><a href="protovision.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="nav_protovision">ProtoVision</a></li>
                         <li><a href="pricing.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="nav_pricing">How We Engage</a></li>
                         <li><a href="#power-of-7" class="text-slate-400 hover:text-white transition-colors" data-i18n="nav_principles">Principles</a></li>
@@ -1033,6 +1115,7 @@
             en: {
                 skip_content: "Skip to main content",
                 nav_services: "Services",
+                nav_conthabil: "contHabil",
                 nav_protovision: "ProtoVision",
                 nav_pricing: "How We Engage",
                 nav_demos: "Interactive Proofs",
@@ -1091,6 +1174,21 @@
                 service5_title: "Intelligent Python Backends",
                 service5_desc: "FastAPI services built with rate limits, token tracking, retries, and clean modular boundaries ready for scale.",
                 stack_title: "Core Production Stack",
+
+                case_tag: "Case Study · dotSAT7 contHabil",
+                case_title: "How we solved multi-entity accounting reconciliation with 3-Way Match automation.",
+                case_problem: "<strong class=\"text-white\">The challenge:</strong> A multi-entity institution managing dozens of units under one master tax ID needed to close monthly accounting across scanned invoices, receipts in SharePoint M365, bank statements, and ERP entries — without penny errors, duplicate slips, or tax clearance risk.",
+                case_solution: "<strong class=\"text-slate-200\">How we solved it:</strong> We engineered a deterministic 3-Way Match pipeline that combines fiscal OCR, exact decimal verification, and visual human-in-the-loop review so accountants focus strictly on genuine exceptions.",
+                case_cta_primary: "Read How We Built It",
+                case_cta_secondary: "Have a Similar Challenge?",
+                case_p1_title: "SharePoint M365 & Fiscal OCR Intake",
+                case_p1_desc: "Reads DANFE, NFS-e, tax guides, PIX receipts, and bank statements automatically with FEBRABAN Mod 10/11 & SHA-256 duplicate guards.",
+                case_p2_title: "Deterministic 3-Way Match",
+                case_p2_desc: "Cross-checks Fiscal Voucher ↔ Bank Statement ↔ ERP Ledger under declarative accounting manual rules.",
+                case_p3_title: "Exact Decimal Arithmetic",
+                case_p3_desc: "Zero probabilistic LLM guessing on money — any single-cent mismatch blocks blind approval.",
+                case_p4_title: "Visual Quarantine Queue (BBox Grounding)",
+                case_p4_desc: "Exceptions surface with the exact highlighted region on the original invoice, suggested account code, and full audit trail.",
 
                 portfolio_title: "Interactive Proofs & Live Prototypes",
                 portfolio_subtitle: "Test how we think before we ever write a proposal. Each live proof lets you interact with the workflow and inspect the architecture behind it.",
@@ -1181,6 +1279,7 @@
             pt: {
                 skip_content: "Pular para o conteúdo principal",
                 nav_services: "Serviços",
+                nav_conthabil: "contHabil",
                 nav_protovision: "ProtoVision",
                 nav_pricing: "Como Atuamos",
                 nav_demos: "Provas Interativas",
@@ -1239,6 +1338,21 @@
                 service5_title: "Backends Inteligentes em Python",
                 service5_desc: "Serviços FastAPI com limites de taxa, controle de tokens, retentativas e arquitetura modular para escala.",
                 stack_title: "Stack Principal de Produção",
+
+                case_tag: "Estudo de Caso · dotSAT7 contHabil",
+                case_title: "Como resolvemos a conciliação contábil multi-CNPJ com automação 3-Way Match.",
+                case_problem: "<strong class=\"text-white\">O desafio:</strong> Uma instituição com dezenas de unidades sob o mesmo CNPJ Matriz precisava fechar a contabilidade mensal cruzando notas escaneadas, comprovantes no SharePoint M365, extratos bancários e lançamentos de ERP — sem erro de centavo, duplicidades ou risco fiscal na CND.",
+                case_solution: "<strong class=\"text-slate-200\">Como resolvemos:</strong> Construímos um pipeline determinístico de Triangulação 3-Way combinando OCR fiscal, aritmética decimal exata e revisão visual assistida para que o time contábil atue apenas nas exceções reais.",
+                case_cta_primary: "Ver Como Resolvemos",
+                case_cta_secondary: "Tem um Desafio Parecido?",
+                case_p1_title: "Ingestão SharePoint M365 & OCR Fiscal",
+                case_p1_desc: "Lê DANFE, NFS-e, guias tributárias, comprovantes PIX e extratos automaticamente com validação FEBRABAN Mod 10/11 e bloqueio SHA-256.",
+                case_p2_title: "Triangulação 3-Way Determinística",
+                case_p2_desc: "Confronta Documento Fiscal ↔ Extrato Bancário ↔ Razão do ERP aplicando regras declarativas do manual contábil.",
+                case_p3_title: "Aritmética Decimal Exata",
+                case_p3_desc: "Zero aproximação probabilística de LLM em valores — qualquer divergência de 1 centavo bloqueia aprovação cega.",
+                case_p4_title: "Quarentena Visual (BBox Grounding)",
+                case_p4_desc: "Exceções aparecem com o recorte exato destacado na nota original, conta sugerida e trilha completa de auditoria.",
 
                 portfolio_title: "Provas Interativas e Protótipos ao Vivo",
                 portfolio_subtitle: "Teste como pensamos antes mesmo de receber uma proposta. Cada prova permite interagir com o fluxo e inspecionar a arquitetura por trás.",
@@ -1372,7 +1486,7 @@
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
                 if (translations[safeLang][key] !== undefined) {
-                    if (key === 'intro_heading') {
+                    if (key === 'intro_heading' || key === 'case_problem' || key === 'case_solution') {
                         element.innerHTML = translations[safeLang][key];
                     } else {
                         element.textContent = translations[safeLang][key];

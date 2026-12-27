@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>dotSAT7 contHabil — Automação Contábil &amp; Triangulação 3-Way</title>
+    <meta name="description"
+        content="Como a dotSAT7 resolveu a conciliação contábil e fiscal multi-CNPJ integrando SharePoint M365, extratos bancários e ERP com triangulação 3-Way e precisão decimal exata.">
+    <link rel="canonical" href="https://dotsat7.com/conthabil.html">
+    <meta property="og:title" content="dotSAT7 contHabil | Automação Contábil &amp; Triangulação 3-Way">
+    <meta property="og:description"
+        content="Do problema manual multi-CNPJ à conciliação 3-Way determinística entre documentos fiscais, extratos bancários e ERP com trilha de auditoria.">
+    <meta property="og:image" content="https://dotsat7.com/images/hero_ai_network.png">
+    <meta property="og:url" content="https://dotsat7.com/conthabil.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dotsat7.com/images/hero_ai_network.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "dotSAT7 contHabil",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Cloud / On-Premise Edge",
+      "provider": {
+        "@type": "Organization",
+        "name": "dotSAT7",
+        "url": "https://dotsat7.com"
+      },
+      "description": "Managed AI accounting automation and deterministic 3-Way Match reconciliation platform connecting SharePoint M365, bank statements, and ERP ledgers for Dioceses and multi-entity organizations."
+    }
+    </script>
+</head>
+
+<body class="font-sans antialiased bg-[#0b1120] text-slate-50 selection:bg-purple-600 selection:text-white min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-purple-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold" data-i18n="skip_content">Pular para o conteúdo principal</a>
+
+    <!-- Navigation -->
+    <header class="bg-[#0b1120]/88 backdrop-blur-md border-b border-slate-800/80 fixed w-full z-50">
+        <nav aria-label="Primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" aria-label="dotSAT7 Home" class="flex items-center group relative">
+                    <div class="logo-mount-point"></div>
+                </a>
+
+                <div class="hidden md:flex md:items-center md:space-x-7">
+                    <a href="index.html#services" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_services">Serviços</a>
+                    <a href="conthabil.html" aria-current="page" class="text-white px-2 py-2 text-sm font-semibold border-b-2 border-purple-500 transition-colors" data-i18n="nav_conthabil">contHabil</a>
+                    <a href="protovision.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_protovision">ProtoVision</a>
+                    <a href="pricing.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_pricing">Como Atuamos</a>
+                    <a href="index.html#portfolio" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_demos">Provas Interativas</a>
+                    <a href="#contato-conthabil" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_contact">Contato</a>
+
+                    <div class="flex items-center rounded-full bg-slate-900 border border-slate-700/80 p-0.5" role="group" aria-label="Language switcher">
+                        <button type="button" onclick="changeLanguage('en')" data-lang="en" aria-label="Switch to English" aria-pressed="false" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">EN</button>
+                        <button type="button" onclick="changeLanguage('pt')" data-lang="pt" aria-label="Mudar para Português" aria-pressed="true" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">PT</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                        class="inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <i data-lucide="menu" aria-hidden="true" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-[#0b1120]/96 backdrop-blur-xl pt-20 px-6">
+        <div class="flex flex-col space-y-2">
+            <a href="index.html#services" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_services">Serviços</a>
+            <a href="conthabil.html" aria-current="page" class="block px-4 py-3 rounded-lg text-base font-semibold text-white bg-slate-800" data-i18n="nav_conthabil">contHabil</a>
+            <a href="protovision.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_protovision">ProtoVision</a>
+            <a href="pricing.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_pricing">Como Atuamos</a>
+            <a href="index.html#portfolio" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_demos">Provas Interativas</a>
+            <a href="#contato-conthabil" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_contact">Contato</a>
+            <div class="pt-4 border-t border-slate-800 flex items-center gap-3">
+                <button type="button" onclick="changeLanguage('en')" data-lang="en" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">EN</button>
+                <button type="button" onclick="changeLanguage('pt')" data-lang="pt" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">PT</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content" class="flex-grow">
+        <!-- Hero -->
+        <section class="hero-gradient pt-32 pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wide mb-6">
+                            <span data-i18n="ec_badge">dotSAT7 contHabil · Automação Contábil &amp; Governança</span>
+                        </div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] mb-6" data-i18n="ec_hero_title">
+                            Como resolvemos a conciliação contábil e fiscal em operações multi-CNPJ.
+                        </h1>
+                        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-4" data-i18n="ec_hero_subtitle">
+                            Recebemos um desafio real de governança financeira em rede: cruzar mensalmente milhares de documentos fiscais no SharePoint M365, extratos bancários e lançamentos de ERP sem erro de centavo e sem sobrecarga manual.
+                        </p>
+                        <p class="text-base text-slate-400 leading-relaxed max-w-2xl mb-8" data-i18n="ec_hero_support">
+                            Desenhamos o dotSAT7 contHabil como uma plataforma de Triangulação 3-Way que lê documentos reais, aplica regras oficiais de contabilidade e direciona o time humano apenas para as exceções.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3.5">
+                            <button type="button" onclick="return openCalendly(this);"
+                                class="inline-flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white px-7 py-3.5 rounded-lg font-semibold text-base transition-colors shadow-lg shadow-purple-950/50">
+                                <i data-lucide="calendar" aria-hidden="true" class="w-4 h-4 mr-2"></i>
+                                <span data-i18n="ec_cta_primary">Agendar Demonstração Executiva</span>
+                            </button>
+                            <a href="#arquitetura-3way"
+                                class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-slate-100 px-7 py-3.5 rounded-lg font-semibold text-base border border-slate-700 hover:border-slate-500 transition-colors">
+                                <span data-i18n="ec_cta_secondary">Ver a arquitetura da solução</span>
+                                <i data-lucide="arrow-right" aria-hidden="true" class="w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Solution Flow Panel (Problem -> Engineering Pipeline) -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-panel p-7 sm:p-8 rounded-2xl">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-5" data-i18n="ec_panel_label">
+                                Pipeline de Solução — Ponta a Ponta
+                            </p>
+                            <ol class="space-y-4">
+                                <li class="flex items-start gap-3.5 pb-4 border-b border-slate-800/80">
+                                    <span class="font-mono text-xs font-bold text-cyan-300 mt-1 tabular-nums">01</span>
+                                    <div>
+                                        <h2 class="text-sm font-bold text-white" data-i18n="ec_flow1_title">Ingestão Automática (SharePoint M365)</h2>
+                                        <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="ec_flow1_desc">Captura notas, cupons, guias tributárias, comprovantes PIX e extratos sem mudar a rotina das unidades.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-4 border-b border-slate-800/80">
+                                    <span class="font-mono text-xs font-bold text-purple-300 mt-1 tabular-nums">02</span>
+                                    <div>
+                                        <h2 class="text-sm font-bold text-white" data-i18n="ec_flow2_title">Leitura Fiscal &amp; Validação FEBRABAN</h2>
+                                        <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="ec_flow2_desc">OCR + regras determinísticas extraem CNPJ, emissão, valores e validam códigos de barras (Mod 10/11) e duplicidade SHA-256.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5 pb-4 border-b border-slate-800/80">
+                                    <span class="font-mono text-xs font-bold text-emerald-400 mt-1 tabular-nums">03</span>
+                                    <div>
+                                        <h2 class="text-sm font-bold text-white" data-i18n="ec_flow3_title">Triangulação 3-Way com Precisão Exata</h2>
+                                        <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="ec_flow3_desc">Confronta Documento Fiscal ↔ Extrato Bancário ↔ Razão do ERP com precisão exata de centavos e regras do plano de contas.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3.5">
+                                    <span class="font-mono text-xs font-bold text-orange-400 mt-1 tabular-nums">04</span>
+                                    <div>
+                                        <h2 class="text-sm font-bold text-white" data-i18n="ec_flow4_title">Aprovação em Lote ou Quarentena Visual</h2>
+                                        <p class="text-xs text-slate-400 mt-0.5 leading-relaxed" data-i18n="ec_flow4_desc">Lançamentos íntegros fecham automaticamente; divergências vão para revisão com recorte destacado na nota original.</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Received -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0b1120] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-3xl mb-14">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="ec_prob_title">
+                        O problema que recebemos para resolver
+                    </h2>
+                    <p class="text-lg text-slate-300 leading-relaxed" data-i18n="ec_prob_subtitle">
+                        Organizações em rede — como Dioceses, Cúrias e grupos multi-filial — administram dezenas de unidades sob o mesmo CNPJ Matriz. No processo manual, o fechamento mensal vira um gargalo crítico.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="surface-card p-7">
+                        <div class="w-11 h-11 rounded-lg bg-red-950/70 border border-red-500/30 text-red-400 flex items-center justify-center mb-5">
+                            <i data-lucide="file-warning" aria-hidden="true" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="ec_p1_title">Documentos heterogêneos e espalhados</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="ec_p1_desc">
+                            Notas fiscais escaneadas, cupons térmicos, boletos, comprovantes PIX e extratos de múltiplos bancos chegam em formatos distintos todos os meses.
+                        </p>
+                    </article>
+
+                    <article class="surface-card p-7">
+                        <div class="w-11 h-11 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300 flex items-center justify-center mb-5">
+                            <i data-lucide="clock" aria-hidden="true" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="ec_p2_title">Conferência manual item a item</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="ec_p2_desc">
+                            A equipe contábil gastava dias conferindo até o que já estava correto, procurando divergências de centavos, contas trocadas, adiantamentos e parcelamentos no ERP.
+                        </p>
+                    </article>
+
+                    <article class="surface-card p-7">
+                        <div class="w-11 h-11 rounded-lg bg-purple-950/70 border border-purple-500/30 text-purple-300 flex items-center justify-center mb-5">
+                            <i data-lucide="shield-alert" aria-hidden="true" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="ec_p3_title">Exposição fiscal compartilhada (CND)</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="ec_p3_desc">
+                            Uma única guia tributária esquecida ou escrituração divergente em uma unidade pode travar a Certidão Negativa de Débitos de toda a instituição.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How We Solved It -->
+        <section id="arquitetura-3way" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0e1528] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-3xl mb-14">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="ec_arch_title">
+                        Como a dotSAT7 resolveu: Triangulação 3-Way e Quarentena Assistida
+                    </h2>
+                    <p class="text-lg text-slate-300 leading-relaxed" data-i18n="ec_arch_subtitle">
+                        Em vez de jogar documentos em uma IA genérica, construímos uma arquitetura híbrida que combina visão computacional, regras contábeis declarativas e validação matemática estrita.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-10">
+                    <article class="surface-card p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400" data-i18n="ec_auto_tag">Fluxo Direto — Lote Validado</span>
+                            <i data-lucide="check-circle" aria-hidden="true" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3" data-i18n="ec_auto_title">Aprovado — Conciliação Automática</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="ec_auto_desc">
+                            Quando documento fiscal, débito no extrato bancário e lançamento no ERP fecham centavo a centavo conforme o manual contábil (diferenciando adiantamentos, compras parceladas, impostos e tarifas), o sistema aprova em lote e registra a trilha forense de auditoria.
+                        </p>
+                    </article>
+
+                    <article class="surface-card p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-orange-400" data-i18n="ec_hitl_tag">Revisão Humana — Human-in-the-Loop</span>
+                            <i data-lucide="scan-search" aria-hidden="true" class="w-5 h-5 text-orange-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3" data-i18n="ec_hitl_title">Quarentena — Auditoria Visual em 1 Clique</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="ec_hitl_desc">
+                            Qualquer divergência de valor, documento ilegível ou comprovante faltante entra na fila de exceções. O contador vê o recorte visual exato na nota original (BBox Grounding), a conta sugerida e registra a justificativa com data, hora e responsável.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- 6 Engineering Pillars -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article class="surface-card p-6">
+                        <i data-lucide="calculator" aria-hidden="true" class="w-5 h-5 text-cyan-300 mb-3"></i>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="ec_cap1_title">Aritmética Decimal Exata</h3>
+                        <p class="text-sm text-slate-400" data-i18n="ec_cap1_desc">Nenhum cálculo financeiro depende de aproximação probabilística. Se houver 1 centavo de divergência, o motor bloqueia a aprovação cega.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="file-scan" aria-hidden="true" class="w-5 h-5 text-purple-300 mb-3"></i>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="ec_cap2_title">Leitura Fiscal e Bancária Brasileira</h3>
+                        <p class="text-sm text-slate-400" data-i18n="ec_cap2_desc">Suporte nativo a DANFE, NFS-e municipal e nacional, NFC-e, DACTE, guias de INSS/FGTS/ISS, boletos FEBRABAN, PIX e faturas de cartão.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="fingerprint" aria-hidden="true" class="w-5 h-5 text-orange-300 mb-3"></i>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="ec_cap3_title">Antifraude &amp; Bloqueio de Duplicidade</h3>
+                        <p class="text-sm text-slate-400" data-i18n="ec_cap3_desc">Validação matemática de linha digitável (Módulo 10 e 11) contra boletos adulterados e proteção criptográfica SHA-256 contra pagamentos duplicados.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="scale" aria-hidden="true" class="w-5 h-5 text-emerald-400 mb-3"></i>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="ec_cap4_title">Conformidade &amp; Prestação de Contas</h3>
+                        <p class="text-sm text-slate-400" data-i18n="ec_cap4_desc">Aderência rigorosa às regras contábeis e ao Cânon 1284, gerando planilhas e laudos prontos para Conselhos Econômicos e diretoria.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="lock" aria-hidden="true" class="w-5 h-5 text-blue-300 mb-3"></i>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="ec_cap5_title">Soberania de Dados &amp; Controle por Perfil</h3>
+                        <p class="text-sm text-slate-400" data-i18n="ec_cap5_desc">Cada unidade acessa apenas os próprios documentos enquanto a matriz supervisiona o todo. Disponível em Cloud gerenciada ou Edge On-Premise via Cloudflare Zero Trust.</p>
+                    </article>
+                    <article class="surface-card p-6">
+                        <i data-lucide="git-branch" aria-hidden="true" class="w-5 h-5 text-pink-300 mb-3"></i>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="ec_cap6_title">Regras Declarativas e Testes Automatizados</h3>
+                        <p class="text-sm text-slate-400" data-i18n="ec_cap6_desc">As regras do manual contábil são versionadas e protegidas por bateria contínua de testes automatizados antes de qualquer atualização.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Managed Delivery -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0b1120] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="ec_rollout_title">
+                        Entregue como Serviço Gerenciado de Ponta a Ponta
+                    </h2>
+                    <p class="text-lg text-slate-400" data-i18n="ec_rollout_subtitle">
+                        A instituição não precisa montar equipe interna de IA nem gerenciar servidores — a dotSAT7 opera a engenharia e a evolução contínua.
+                    </p>
+                </div>
+
+                <ol class="grid md:grid-cols-3 gap-6">
+                    <li class="surface-card p-7">
+                        <span class="font-display text-sm font-bold text-cyan-300 tabular-nums">01</span>
+                        <h3 class="text-lg font-bold text-white mt-2 mb-2" data-i18n="ec_r1_title">Mapeamento de Regras &amp; Fontes</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="ec_r1_desc">Codificamos o plano de contas, os manuais internos, os layouts bancários e a estrutura de pastas da sua operação.</p>
+                    </li>
+                    <li class="surface-card p-7">
+                        <span class="font-display text-sm font-bold text-purple-300 tabular-nums">02</span>
+                        <h3 class="text-lg font-bold text-white mt-2 mb-2" data-i18n="ec_r2_title">Integração &amp; Entrada em Ondas</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="ec_r2_desc">Conectores com SharePoint M365 e ERP ativados de forma progressiva por grupos de unidades, sem interromper a rotina diária.</p>
+                    </li>
+                    <li class="surface-card p-7">
+                        <span class="font-display text-sm font-bold text-orange-300 tabular-nums">03</span>
+                        <h3 class="text-lg font-bold text-white mt-2 mb-2" data-i18n="ec_r3_title">Operação Assistida &amp; Evolução</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="ec_r3_desc">Monitoramento contínuo, backups imutáveis, ajuste fino para novos fornecedores e suporte direto para a equipe contábil.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section id="contato-conthabil" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0e1528]">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="ec_final_title">
+                    Enfrenta um desafio parecido na sua operação?
+                </h2>
+                <p class="text-lg text-slate-300 mb-8 leading-relaxed" data-i18n="ec_final_subtitle">
+                    Agende uma demonstração executiva de 30 minutos para conhecer a arquitetura do dotSAT7 contHabil e ver como aplicá-la à sua Diocese ou empresa multi-CNPJ.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-3.5">
+                    <button type="button" onclick="return openCalendly(this);"
+                        class="inline-flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white px-7 py-3.5 rounded-lg font-semibold transition-colors shadow-lg shadow-purple-950/50">
+                        <i data-lucide="calendar" aria-hidden="true" class="w-4 h-4 mr-2"></i>
+                        <span data-i18n="ec_cta_primary">Agendar Demonstração Executiva</span>
+                    </button>
+                    <a href="mailto:faleconosco@dotsat7.com?subject=Demonstra%C3%A7%C3%A3o%20dotSAT7%20contHabil"
+                        class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-slate-100 px-7 py-3.5 rounded-lg font-semibold border border-slate-700 transition-colors"
+                        data-i18n="ec_cta_email">Falar por E-mail</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#070b14] text-white py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-slate-400 text-sm" data-i18n="footer_copyright">© 2026 dotSAT7. Todos os direitos reservados.</p>
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="index.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_home">Início</a>
+                <a href="brand-kit.html" class="text-slate-400 hover:text-white transition-colors">Brand Kit</a>
+                <a href="privacy.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_privacy">Privacidade</a>
+                <a href="terms.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_terms">Termos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        const translations = {
+            pt: {
+                skip_content: "Pular para o conteúdo principal",
+                nav_services: "Serviços",
+                nav_conthabil: "contHabil",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "Como Atuamos",
+                nav_demos: "Provas Interativas",
+                nav_contact: "Contato",
+
+                ec_badge: "dotSAT7 contHabil · Automação Contábil & Governança",
+                ec_hero_title: "Como resolvemos a conciliação contábil e fiscal em operações multi-CNPJ.",
+                ec_hero_subtitle: "Recebemos um desafio real de governança financeira em rede: cruzar mensalmente milhares de documentos fiscais no SharePoint M365, extratos bancários e lançamentos de ERP sem erro de centavo e sem sobrecarga manual.",
+                ec_hero_support: "Desenhamos o dotSAT7 contHabil como uma plataforma de Triangulação 3-Way que lê documentos reais, aplica regras oficiais de contabilidade e direciona o time humano apenas para as exceções.",
+                ec_cta_primary: "Agendar Demonstração Executiva",
+                ec_cta_secondary: "Ver a arquitetura da solução",
+
+                ec_panel_label: "Pipeline de Solução — Ponta a Ponta",
+                ec_flow1_title: "Ingestão Automática (SharePoint M365)",
+                ec_flow1_desc: "Captura notas, cupons, guias tributárias, comprovantes PIX e extratos sem mudar a rotina das unidades.",
+                ec_flow2_title: "Leitura Fiscal & Validação FEBRABAN",
+                ec_flow2_desc: "OCR + regras determinísticas extraem CNPJ, emissão, valores e validam códigos de barras (Mod 10/11) e duplicidade SHA-256.",
+                ec_flow3_title: "Triangulação 3-Way com Precisão Exata",
+                ec_flow3_desc: "Confronta Documento Fiscal ↔ Extrato Bancário ↔ Razão do ERP com precisão exata de centavos e regras do plano de contas.",
+                ec_flow4_title: "Aprovação em Lote ou Quarentena Visual",
+                ec_flow4_desc: "Lançamentos íntegros fecham automaticamente; divergências vão para revisão com recorte destacado na nota original.",
+
+                ec_prob_title: "O problema que recebemos para resolver",
+                ec_prob_subtitle: "Organizações em rede — como Dioceses, Cúrias e grupos multi-filial — administram dezenas de unidades sob o mesmo CNPJ Matriz. No processo manual, o fechamento mensal vira um gargalo crítico.",
+                ec_p1_title: "Documentos heterogêneos e espalhados",
+                ec_p1_desc: "Notas fiscais escaneadas, cupons térmicos, boletos, comprovantes PIX e extratos de múltiplos bancos chegam em formatos distintos todos os meses.",
+                ec_p2_title: "Conferência manual item a item",
+                ec_p2_desc: "A equipe contábil gastava dias conferindo até o que já estava correto, procurando divergências de centavos, contas trocadas, adiantamentos e parcelamentos no ERP.",
+                ec_p3_title: "Exposição fiscal compartilhada (CND)",
+                ec_p3_desc: "Uma única guia tributária esquecida ou escrituração divergente em uma unidade pode travar a Certidão Negativa de Débitos de toda a instituição.",
+
+                ec_arch_title: "Como a dotSAT7 resolveu: Triangulação 3-Way e Quarentena Assistida",
+                ec_arch_subtitle: "Em vez de jogar documentos em uma IA genérica, construímos uma arquitetura híbrida que combina visão computacional, regras contábeis declarativas e validação matemática estrita.",
+                ec_auto_tag: "Fluxo Direto — Lote Validado",
+                ec_auto_title: "Aprovado — Conciliação Automática",
+                ec_auto_desc: "Quando documento fiscal, débito no extrato bancário e lançamento no ERP fecham centavo a centavo conforme o manual contábil (diferenciando adiantamentos, compras parceladas, impostos e tarifas), o sistema aprova em lote e registra a trilha forense de auditoria.",
+                ec_hitl_tag: "Revisão Humana — Human-in-the-Loop",
+                ec_hitl_title: "Quarentena — Auditoria Visual em 1 Clique",
+                ec_hitl_desc: "Qualquer divergência de valor, documento ilegível ou comprovante faltante entra na fila de exceções. O contador vê o recorte visual exato na nota original (BBox Grounding), a conta sugerida e registra a justificativa com data, hora e responsável.",
+
+                ec_cap1_title: "Aritmética Decimal Exata",
+                ec_cap1_desc: "Nenhum cálculo financeiro depende de aproximação probabilística. Se houver 1 centavo de divergência, o motor bloqueia a aprovação cega.",
+                ec_cap2_title: "Leitura Fiscal e Bancária Brasileira",
+                ec_cap2_desc: "Suporte nativo a DANFE, NFS-e municipal e nacional, NFC-e, DACTE, guias de INSS/FGTS/ISS, boletos FEBRABAN, PIX e faturas de cartão.",
+                ec_cap3_title: "Antifraude & Bloqueio de Duplicidade",
+                ec_cap3_desc: "Validação matemática de linha digitável (Módulo 10 e 11) contra boletos adulterados e proteção criptográfica SHA-256 contra pagamentos duplicados.",
+                ec_cap4_title: "Conformidade & Prestação de Contas",
+                ec_cap4_desc: "Aderência rigorosa às regras contábeis e ao Cânon 1284, gerando planilhas e laudos prontos para Conselhos Econômicos e diretoria.",
+                ec_cap5_title: "Soberania de Dados & Controle por Perfil",
+                ec_cap5_desc: "Cada unidade acessa apenas os próprios documentos enquanto a matriz supervisiona o todo. Disponível em Cloud gerenciada ou Edge On-Premise via Cloudflare Zero Trust.",
+                ec_cap6_title: "Regras Declarativas e Testes Automatizados",
+                ec_cap6_desc: "As regras do manual contábil são versionadas e protegidas por bateria contínua de testes automatizados antes de qualquer atualização.",
+
+                ec_rollout_title: "Entregue como Serviço Gerenciado de Ponta a Ponta",
+                ec_rollout_subtitle: "A instituição não precisa montar equipe interna de IA nem gerenciar servidores — a dotSAT7 opera a engenharia e a evolução contínua.",
+                ec_r1_title: "Mapeamento de Regras & Fontes",
+                ec_r1_desc: "Codificamos o plano de contas, os manuais internos, os layouts bancários e a estrutura de pastas da sua operação.",
+                ec_r2_title: "Integração & Entrada em Ondas",
+                ec_r2_desc: "Conectores com SharePoint M365 e ERP ativados de forma progressiva por grupos de unidades, sem interromper a rotina diária.",
+                ec_r3_title: "Operação Assistida & Evolução",
+                ec_r3_desc: "Monitoramento contínuo, backups imutáveis, ajuste fino para novos fornecedores e suporte direto para a equipe contábil.",
+
+                ec_final_title: "Enfrenta um desafio parecido na sua operação?",
+                ec_final_subtitle: "Agende uma demonstração executiva de 30 minutos para conhecer a arquitetura do dotSAT7 contHabil e ver como aplicá-la à sua Diocese ou empresa multi-CNPJ.",
+                ec_cta_email: "Falar por E-mail",
+                footer_home: "Início",
+                footer_privacy: "Privacidade",
+                footer_terms: "Termos",
+                footer_copyright: "© 2026 dotSAT7. Todos os direitos reservados."
+            },
+            en: {
+                skip_content: "Skip to main content",
+                nav_services: "Services",
+                nav_conthabil: "contHabil",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "How We Engage",
+                nav_demos: "Interactive Proofs",
+                nav_contact: "Contact",
+
+                ec_badge: "dotSAT7 contHabil · Automated Accounting & Governance",
+                ec_hero_title: "How we solved multi-entity financial and tax reconciliation.",
+                ec_hero_subtitle: "We took on a real distributed accounting challenge: reconciling thousands of monthly fiscal documents in SharePoint M365, bank statements, and ERP ledgers down to the cent without manual overload.",
+                ec_hero_support: "We engineered dotSAT7 contHabil as a deterministic 3-Way Match platform that reads real-world documents, applies official accounting rules, and routes only exceptions to human reviewers.",
+                ec_cta_primary: "Book an Executive Demo",
+                ec_cta_secondary: "Inspect the solution architecture",
+
+                ec_panel_label: "End-to-End Engineering Pipeline",
+                ec_flow1_title: "Automated Intake (SharePoint M365)",
+                ec_flow1_desc: "Captures invoices, receipts, tax guides, PIX confirmations, and bank statements without changing local office routines.",
+                ec_flow2_title: "Fiscal OCR & Barcode Validation",
+                ec_flow2_desc: "OCR plus deterministic parsers extract tax IDs, issue dates, and amounts while validating FEBRABAN Mod 10/11 barcodes and SHA-256 hashes.",
+                ec_flow3_title: "Exact-Precision 3-Way Match",
+                ec_flow3_desc: "Cross-checks Fiscal Voucher ↔ Bank Statement ↔ ERP Ledger to the exact cent using declarative chart-of-accounts rules.",
+                ec_flow4_title: "Batch Approval or Visual Quarantine",
+                ec_flow4_desc: "Verified entries close automatically; discrepancies enter a 1-click review queue with highlighted visual crops on the original scan.",
+
+                ec_prob_title: "The problem we were brought in to solve",
+                ec_prob_subtitle: "Distributed networks — such as Dioceses, central offices, and multi-branch companies — manage dozens of units under one master tax ID. Manually reconciling them creates a recurring monthly bottleneck.",
+                ec_p1_title: "Scattered, heterogeneous documents",
+                ec_p1_desc: "Scanned invoices, thermal receipts, bank slips, PIX transfers, and statements from multiple banks arrive in different layouts every month.",
+                ec_p2_title: "Line-by-line manual checking",
+                ec_p2_desc: "Accounting teams spent days verifying entries that were already correct while hunting penny variances, wrong account codes, advances, and installments in the ERP.",
+                ec_p3_title: "Shared tax compliance risk",
+                ec_p3_desc: "A single missed payroll tax slip or filing mismatch in one branch can block tax clearance certificates (CND) for the entire organization.",
+
+                ec_arch_title: "How dotSAT7 solved it: 3-Way Triangulation and Assisted Quarantine",
+                ec_arch_subtitle: "Instead of throwing documents at a generic LLM, we built a hybrid architecture pairing computer vision, declarative accounting rules, and strict mathematical verification.",
+                ec_auto_tag: "Straight-Through — Verified Batch",
+                ec_auto_title: "Approved — Automated Reconciliation",
+                ec_auto_desc: "When the fiscal document, bank debit, and ERP entry align to the cent under official accounting manual rules (separating advances, installments, taxes, and fees), the engine closes in batch and writes an immutable audit trail.",
+                ec_hitl_tag: "Human-in-the-Loop — Exceptions Only",
+                ec_hitl_title: "Quarantine — 1-Click Visual Review",
+                ec_hitl_desc: "Any value mismatch, degraded scan, or missing receipt enters the exception queue. Accountants see the exact highlighted region on the original document (BBox Grounding), the suggested account code, and log decisions with timestamp and user.",
+
+                ec_cap1_title: "Exact Decimal Arithmetic",
+                ec_cap1_desc: "Monetary totals never rely on probabilistic LLM math. Even a single-cent variance stops blind approval and flags an exception.",
+                ec_cap2_title: "Brazilian Fiscal & Banking OCR",
+                ec_cap2_desc: "Native handling for DANFE, municipal and national NFS-e, NFC-e, DACTE, INSS/FGTS/ISS tax guides, FEBRABAN barcodes, PIX, and card statements.",
+                ec_cap3_title: "Anti-Fraud & Duplicate Blocking",
+                ec_cap3_desc: "Mathematical Mod 10/11 barcode checks against tampered slips plus cryptographic SHA-256 protection against duplicate payments.",
+                ec_cap4_title: "Governance & Board Reporting",
+                ec_cap4_desc: "Built for strict accounting manual compliance and Canon 1284 accountability, generating audit-ready closing workbooks for boards and councils.",
+                ec_cap5_title: "Data Sovereignty & Role Isolation",
+                ec_cap5_desc: "Each unit sees only its own documents while headquarters oversees the whole operation. Available as Managed Cloud or On-Premise Edge via Cloudflare Zero Trust.",
+                ec_cap6_title: "Declarative Rules & Automated Gates",
+                ec_cap6_desc: "Every accounting manual rule is versioned and protected by continuous automated regression tests before any update ships.",
+
+                ec_rollout_title: "Delivered as an End-to-End Managed Service",
+                ec_rollout_subtitle: "Your organization does not need to hire an internal AI team or manage servers — dotSAT7 runs the engineering and continuous evolution.",
+                ec_r1_title: "Rules & Source Mapping",
+                ec_r1_desc: "We codify your chart of accounts, internal manuals, bank statement formats, and document folder conventions.",
+                ec_r2_title: "Integration & Wave Activation",
+                ec_r2_desc: "Connectors for SharePoint M365 and your ERP roll out progressively across groups of units without disrupting daily work.",
+                ec_r3_title: "Managed Operations & Evolution",
+                ec_r3_desc: "Continuous monitoring, immutable backups, ongoing parser tuning for new vendors, and direct support for the accounting team.",
+
+                ec_final_title: "Facing a similar challenge in your operation?",
+                ec_final_subtitle: "Book a 30-minute executive demo to walk through the dotSAT7 contHabil architecture and see how it applies to your Diocese or multi-entity business.",
+                ec_cta_email: "Email Our Team",
+                footer_home: "Home",
+                footer_privacy: "Privacy",
+                footer_terms: "Terms",
+                footer_copyright: "© 2026 dotSAT7. All rights reserved."
+            }
+        };
+
+        let currentLang = localStorage.getItem('preferredLanguage') || 'pt';
+
+        function changeLanguage(lang) {
+            currentLang = translations[lang] ? lang : 'pt';
+            document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+            });
+            document.querySelectorAll('.language-selector').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang') === currentLang;
+                btn.setAttribute('aria-pressed', String(isSelected));
+                if (isSelected) {
+                    btn.classList.add('bg-purple-600', 'text-white');
+                    btn.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-purple-600', 'text-white');
+                    btn.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            localStorage.setItem('preferredLanguage', currentLang);
+        }
+
+        changeLanguage(currentLang);
+    </script>
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="js/logo3d.js?v=2" defer></script>
+    <script src="js/analytics.js?v=2" defer></script>
+</body>
+
+</html>

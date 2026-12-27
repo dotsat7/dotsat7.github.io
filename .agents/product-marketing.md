@@ -1,6 +1,6 @@
 # Product Marketing Context — dotSAT7
 
-**Document version:** v2
+**Document version:** v5
 **Last updated:** 2026-12-27
 
 ## Product Overview
@@ -134,15 +134,18 @@
 **Never use (and why):** "Fixed packages" / "one-size-fits-all" (contradicts engagement model); "black-box AI" / "magic" (contradicts engineering transparency); AI-cliché copy structures like "It's not X, it's Y" or "No X, no Y, no Z" (erodes buyer trust).
 
 ## Proof Points
-**Metrics:**
-- *(To confirm with founders — currently the site contains unused modal copy referencing "60% of Tier 1 support queries" and "80% reduction in manual triage", plus simulated demo metrics. Confirm which real client metrics can be publicly cited.)*
+**Public Case Study Narrative (Website-approved — problem-to-solution focus, NO client name, NO "POC/Phase 0" framing, NO raw pilot numbers, NO underlying programming language exposed):**
+- **dotSAT7 contHabil (Multi-Entity 3-Way Accounting & Governance):** Shows how dotSAT7 received a real distributed multi-entity accounting problem and solved it with SharePoint M365 fiscal OCR intake, deterministic 3-Way Match triangulation (Voucher ↔ Bank Statement ↔ ERP), exact decimal arithmetic, FEBRABAN Mod 10/11 & SHA-256 anti-fraud validation, and a visual BBox Grounding human-in-the-loop quarantine queue (`conthabil.html` + `index.html#case-study`).
+**Internal-Only Metrics (DO NOT publish on public website until founder approves):**
+- Phase 0 pilot completed in SP diocesan administration (5 pilot units / 26 cycles, 66,107 docs, 98.9% automated reconciliation, 0 critical errors, expanding to 77 CNPJs). Keep strictly for private sales conversations / executive decks.
 **Customers:**
-- *(To confirm with founders — real logos or anonymized industry descriptors?)*
+- Confidential while final product rollout is underway.
 **Testimonials:**
-- *(None currently on site — to confirm with founders)*
+- *(Keep unpublished until formal written approval.)*
 **Value themes:**
 | Theme | Proof |
 |-------|-------|
+| Problem-to-Solution Engineering | Real multi-entity 3-Way Match case study showing exact architecture from messy SharePoint docs to governed ERP closing (`conthabil.html`) |
 | Transparent Architecture | 4 live Interactive Proofs with inspectable architecture diagrams (NLP Ticket Classifier, Sales Forecast, RAG Chatbot, Multi-Tenant AI ERP Hub) |
 | Dogfooding / Own Tooling | Embedded Typebot assistant on homepage + internal lead-to-prototype AI workflow |
 | Clear ROI Framing | Interactive ROI Calculator modeling annual cost of manual work in USD and BRL |
@@ -158,9 +161,13 @@
 *Decisions and tested lessons. Newest first. Keep it to about 20 active entries.*
 | Date | Learning | Evidence | Applies to | Status |
 |------|----------|----------|------------|--------|
-| | | | | |
+| 2026-12-27 | Official product name is `contHabil` (never `Ecclesia`). Do not mention `Python` in public product/case-study copy so underlying implementation technology is not exposed. | Direct founder brand & IP protection instruction during `conthabil.html` review. | Website copy, `index.html`, `conthabil.html`, `llms.txt`, `sitemap.xml`, decks | active |
+| 2026-12-27 | On public web pages, frame contHabil around the real operational problem received and how dotSAT7 engineered the solution — never frame it as "just out of POC/Phase 0", never publish raw pilot counts, and keep the client name confidential while final rollout is underway. | Direct founder positioning decision during `conthabil.html` & Home case study review. | Website copy, `index.html`, `conthabil.html`, `llms.txt`, social posts | active |
 
 ## Changelog
 *Newest first. One line per revision: what changed and why.*
+- v5 (2026-12-27) — Renamed solution from `Ecclesia` to `contHabil` (`conthabil.html`) and removed `Python` from public product/case-study copy to avoid exposing underlying implementation technology.
+- v4 (2026-12-27) — Shifted public Ecclesia positioning from POC/pilot metrics to problem-to-solution engineering narrative and logged founder guardrail in Learnings.
+- v3 (2026-12-27) — Added audited anonymized Phase 0 pilot proof points (66,107 docs, 98.9% 3-way reconciliation, 0 critical errors, 26 cycles / 5 pilot parishes scaling to 77 CNPJs) and launched `ecclesia.html` vertical solution page while enforcing client-name confidentiality.
 - v2 (2026-12-27) — Updated primary Calendly Discovery Call URL to `https://calendly.com/alexandre-geraldo-dotsat7/30min`.
 - v1 (2026-12-27) — Initial context auto-drafted from dotSAT7 website codebase (`index.html`, `protovision.html`, `pricing.html`, 4 interactive demos, and `LOGO_DESIGN_REQUIREMENTS.md`). Pending founder validation on Brand Values costs, real client proof points, and any 2026 offering updates.

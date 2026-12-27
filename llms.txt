@@ -5,6 +5,7 @@
 dotSAT7 is a B2B AI automation and engineering studio founded in 2010 and rebooted in 2025 by Alexandre and Thiago. We serve SMEs and mid-market/enterprise teams in Brazil (Portuguese) and worldwide (English), helping businesses adopt AI as reliable, governed infrastructure rather than fragile experiments.
 
 ## Core Offerings
+- **dotSAT7 contHabil (3-Way Accounting & Governance Platform)**: Managed AI accounting automation and deterministic 3-Way Match triangulation connecting SharePoint M365, bank statements, and ERP ledgers with exact decimal arithmetic, BBox Grounding visual review, and FEBRABAN/SHA-256 anti-fraud checks for Dioceses and multi-entity organizations.
 - **ProtoVision (Demo-First Prototyping)**: Turns project concepts into live, interactive AI prototypes in days so stakeholders can validate feasibility before funding full production engineering. Validated logic and architecture carry directly into production code.
 - **Intelligent Chatbots**: Typebot, WhatsApp, and Web assistants for Tier-1 support, lead qualification, and internal knowledge lookup (RAG).
 - **API Integrations**: Reliable connections between ERPs, CRMs, databases, and internal tools.
@@ -29,7 +30,8 @@ We do not sell fixed packages or one-size-fits-all pricing. Engagements follow f
 7. **Never Kill the Dream**: Treat failure as an event, not an identity; accept restarts and never quit on purpose.
 
 ## Key Pages
-- [Home](https://dotsat7.com/): Overview, Demo-First approach, services, core stack, interactive proofs, ROI calculator, FAQ, and discovery call booking.
+- [Home](https://dotsat7.com/): Overview, Demo-First approach, services, core stack, multi-entity 3-Way Match case study, interactive proofs, ROI calculator, FAQ, and discovery call booking.
+- [dotSAT7 contHabil](https://dotsat7.com/conthabil.html): Managed 3-Way Match accounting automation and governance platform for Dioceses and multi-entity finance teams.
 - [ProtoVision](https://dotsat7.com/protovision.html): Our 5-step interactive prototyping methodology and platform.
 - [How We Engage](https://dotsat7.com/pricing.html): 4-phase collaboration process and client fit criteria.
 - [AI Hub for ERP Intelligence (Interactive Proof)](https://dotsat7.com/ai-erp-hub.html): Multi-tenant ERP AI orchestration simulator with Client DNA injection and cost governance.
