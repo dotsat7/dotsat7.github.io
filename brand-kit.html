@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>Brand Kit &amp; Logo Assets — dotSAT7</title>
+    <meta name="description"
+        content="Official dotSAT7 logo kit for proposals, documents, presentations, and digital channels in outlined vector SVG and high-resolution transparent PNG.">
+    <link rel="canonical" href="https://dotsat7.com/brand-kit.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="font-sans antialiased bg-[#0b1120] text-slate-50 selection:bg-purple-600 selection:text-white min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-purple-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold" data-i18n="skip_content">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="bg-[#0b1120]/88 backdrop-blur-md border-b border-slate-800/80 fixed w-full z-50">
+        <nav aria-label="Primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" aria-label="dotSAT7 Home" class="flex items-center group relative">
+                    <div class="logo-mount-point"></div>
+                </a>
+
+                <div class="hidden md:flex md:items-center md:space-x-7">
+                    <a href="index.html#services" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_services">Services</a>
+                    <a href="protovision.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_protovision">ProtoVision</a>
+                    <a href="pricing.html" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_pricing">How We Engage</a>
+                    <a href="brand-kit.html" aria-current="page" class="text-white px-2 py-2 text-sm font-semibold border-b-2 border-purple-500 transition-colors" data-i18n="nav_brand">Brand Kit</a>
+                    <a href="index.html#contact" class="text-slate-300 hover:text-white px-2 py-2 text-sm font-medium transition-colors" data-i18n="nav_contact">Contact</a>
+                    <div class="flex items-center rounded-full bg-slate-900 border border-slate-700/80 p-0.5" role="group" aria-label="Language switcher">
+                        <button type="button" onclick="changeLanguage('en')" data-lang="en" aria-label="Switch to English" aria-pressed="true" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">EN</button>
+                        <button type="button" onclick="changeLanguage('pt')" data-lang="pt" aria-label="Mudar para Português" aria-pressed="false" class="language-selector px-2.5 py-1 rounded-full text-xs font-semibold">PT</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                        class="inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <i data-lucide="menu" aria-hidden="true" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-[#0b1120]/96 backdrop-blur-xl pt-20 px-6">
+        <div class="flex flex-col space-y-2">
+            <a href="index.html#services" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_services">Services</a>
+            <a href="protovision.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_protovision">ProtoVision</a>
+            <a href="pricing.html" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_pricing">How We Engage</a>
+            <a href="brand-kit.html" aria-current="page" class="block px-4 py-3 rounded-lg text-base font-semibold text-white bg-slate-800" data-i18n="nav_brand">Brand Kit</a>
+            <a href="index.html#contact" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800" data-i18n="nav_contact">Contact</a>
+            <div class="pt-4 border-t border-slate-800 flex items-center gap-3">
+                <button type="button" onclick="changeLanguage('en')" data-lang="en" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">EN</button>
+                <button type="button" onclick="changeLanguage('pt')" data-lang="pt" class="language-selector px-4 py-2 rounded-full text-sm font-semibold border border-slate-700">PT</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content" class="flex-grow">
+        <!-- Hero -->
+        <section class="hero-gradient pt-32 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-5" data-i18n="bk_title">
+                    dotSAT7 Brand Kit
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto" data-i18n="bk_subtitle">
+                    Official vector SVG (outlined typography, zero font dependencies) and high-resolution transparent PNG logos ready for proposals, Google Docs, Word, PDFs, and presentations.
+                </p>
+            </div>
+        </section>
+
+        <!-- Primary Horizontal Lockups -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0b1120] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="sec_horizontal_title">
+                        Primary Horizontal Lockups
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base" data-i18n="sec_horizontal_desc">
+                        Best for proposal headers, Word &amp; Google Docs letterhead, email signatures, and presentation slides (2400px wide PNG + SVG).
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Horizontal Light -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-white p-10 sm:p-12 flex items-center justify-center min-h-[210px]">
+                            <img src="brand/dotsat7-horizontal-light.svg" alt="dotSAT7 horizontal logo for light backgrounds" width="1020" height="340" class="w-full max-w-[380px] h-auto">
+                        </div>
+                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-base" data-i18n="card_hz_light_title">Horizontal — Light Background</h3>
+                                <p class="text-xs text-slate-400 mt-1" data-i18n="card_hz_light_desc">Word, Google Docs, white PDF proposals</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <a href="brand/dotsat7-horizontal-light.png" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>PNG
+                                </a>
+                                <a href="brand/dotsat7-horizontal-light.svg" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>SVG
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Horizontal Dark -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-[#0b1120] p-10 sm:p-12 flex items-center justify-center min-h-[210px]">
+                            <img src="brand/dotsat7-horizontal-dark.svg" alt="dotSAT7 horizontal logo for dark backgrounds" width="1020" height="340" class="w-full max-w-[380px] h-auto">
+                        </div>
+                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-base" data-i18n="card_hz_dark_title">Horizontal — Dark Background</h3>
+                                <p class="text-xs text-slate-400 mt-1" data-i18n="card_hz_dark_desc">Dark pitch decks, covers, digital banners</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <a href="brand/dotsat7-horizontal-dark.png" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>PNG
+                                </a>
+                                <a href="brand/dotsat7-horizontal-dark.svg" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>SVG
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vertical / Proposal Cover Lockups -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0e1528] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="sec_vertical_title">
+                        Stacked / Cover Lockups
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base" data-i18n="sec_vertical_desc">
+                        Balanced square lockups designed for proposal cover pages, title slides, and print handouts (1600×1600 PNG + SVG).
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-white p-10 flex items-center justify-center min-h-[280px]">
+                            <img src="brand/dotsat7-vertical-light.svg" alt="dotSAT7 vertical logo for light backgrounds" width="800" height="800" loading="lazy" class="w-56 h-56">
+                        </div>
+                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-base" data-i18n="card_vt_light_title">Vertical — Light Background</h3>
+                                <p class="text-xs text-slate-400 mt-1" data-i18n="card_vt_light_desc">Clean white proposal covers &amp; print</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <a href="brand/dotsat7-vertical-light.png" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>PNG
+                                </a>
+                                <a href="brand/dotsat7-vertical-light.svg" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>SVG
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-[#0b1120] p-10 flex items-center justify-center min-h-[280px]">
+                            <img src="brand/dotsat7-vertical-dark.svg" alt="dotSAT7 vertical logo for dark backgrounds" width="800" height="800" loading="lazy" class="w-56 h-56">
+                        </div>
+                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-base" data-i18n="card_vt_dark_title">Vertical — Dark Background</h3>
+                                <p class="text-xs text-slate-400 mt-1" data-i18n="card_vt_dark_desc">Dark proposal covers &amp; opening slides</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <a href="brand/dotsat7-vertical-dark.png" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>PNG
+                                </a>
+                                <a href="brand/dotsat7-vertical-dark.svg" download class="inline-flex items-center px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">
+                                    <i data-lucide="download" aria-hidden="true" class="w-3.5 h-3.5 mr-1.5"></i>SVG
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emblems, Avatar & Wordmarks -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0b1120] border-b border-slate-800/70">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-10">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="sec_icons_title">
+                        Emblems, Social Avatar &amp; Wordmarks
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base" data-i18n="sec_icons_desc">
+                        Standalone orbital globe emblems for LinkedIn, WhatsApp Business, Instagram, watermarks, and compact wordmarks for contract footers.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Avatar Dark -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-slate-950 p-8 flex items-center justify-center min-h-[210px]">
+                            <img src="brand/dotsat7-avatar-dark.svg" alt="dotSAT7 social avatar badge" width="512" height="512" loading="lazy" class="w-36 h-36">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-3 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-sm" data-i18n="card_av_title">Social Avatar Badge</h3>
+                                <p class="text-xs text-slate-400" data-i18n="card_av_desc">LinkedIn, WhatsApp, X, Instagram</p>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <a href="brand/dotsat7-avatar-dark.png" download class="px-2.5 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">PNG</a>
+                                <a href="brand/dotsat7-avatar-dark.svg" download class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">SVG</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Icon Light -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-white p-8 flex items-center justify-center min-h-[210px]">
+                            <img src="brand/dotsat7-icon-light.svg" alt="dotSAT7 emblem for light backgrounds" width="512" height="512" loading="lazy" class="w-36 h-36">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-3 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-sm" data-i18n="card_ic_light_title">Emblem — Light</h3>
+                                <p class="text-xs text-slate-400" data-i18n="card_ic_light_desc">Watermarks &amp; light slides</p>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <a href="brand/dotsat7-icon-light.png" download class="px-2.5 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">PNG</a>
+                                <a href="brand/dotsat7-icon-light.svg" download class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">SVG</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Icon Dark -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-[#0b1120] p-8 flex items-center justify-center min-h-[210px]">
+                            <img src="brand/dotsat7-icon-dark.svg" alt="dotSAT7 emblem for dark backgrounds" width="512" height="512" loading="lazy" class="w-36 h-36">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-3 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-sm" data-i18n="card_ic_dark_title">Emblem — Dark</h3>
+                                <p class="text-xs text-slate-400" data-i18n="card_ic_dark_desc">Dark UI &amp; slides</p>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <a href="brand/dotsat7-icon-dark.png" download class="px-2.5 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">PNG</a>
+                                <a href="brand/dotsat7-icon-dark.svg" download class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">SVG</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Wordmark Light -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-white p-8 flex items-center justify-center min-h-[140px]">
+                            <img src="brand/dotsat7-wordmark-light.svg" alt="dotSAT7 wordmark for light backgrounds" width="900" height="260" loading="lazy" class="w-64 h-auto">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-3 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-sm" data-i18n="card_wm_light_title">Wordmark — Light</h3>
+                                <p class="text-xs text-slate-400" data-i18n="card_wm_light_desc">Compact footers, invoices &amp; contracts</p>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <a href="brand/dotsat7-wordmark-light.png" download class="px-2.5 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">PNG</a>
+                                <a href="brand/dotsat7-wordmark-light.svg" download class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">SVG</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Wordmark Dark -->
+                    <article class="surface-card overflow-hidden flex flex-col">
+                        <div class="bg-[#0b1120] p-8 flex items-center justify-center min-h-[140px]">
+                            <img src="brand/dotsat7-wordmark-dark.svg" alt="dotSAT7 wordmark for dark backgrounds" width="900" height="260" loading="lazy" class="w-64 h-auto">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-3 border-t border-slate-800">
+                            <div>
+                                <h3 class="font-bold text-white text-sm" data-i18n="card_wm_dark_title">Wordmark — Dark</h3>
+                                <p class="text-xs text-slate-400" data-i18n="card_wm_dark_desc">Dark slide footers &amp; signatures</p>
+                            </div>
+                            <div class="flex gap-1.5 shrink-0">
+                                <a href="brand/dotsat7-wordmark-dark.png" download class="px-2.5 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors">PNG</a>
+                                <a href="brand/dotsat7-wordmark-dark.svg" download class="px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold border border-slate-700 transition-colors">SVG</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Palette & Document Usage Guide -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-[#0e1528]">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-7">
+                    <h2 class="font-display text-2xl font-bold text-white mb-2" data-i18n="sec_colors_title">Official Brand Palette</h2>
+                    <p class="text-slate-400 text-sm mb-6" data-i18n="sec_colors_desc">Click any swatch to copy the HEX code for proposals, Google Slides, or Canva.</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <button type="button" onclick="copyHex('#0B1120', this)" class="surface-card p-4 text-left group">
+                            <span class="block w-full h-12 rounded-lg bg-[#0b1120] border border-slate-700 mb-3"></span>
+                            <span class="block text-sm font-semibold text-white">Deep Obsidian</span>
+                            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-300">#0B1120</span>
+                        </button>
+                        <button type="button" onclick="copyHex('#22D3EE', this)" class="surface-card p-4 text-left group">
+                            <span class="block w-full h-12 rounded-lg bg-[#22d3ee] mb-3"></span>
+                            <span class="block text-sm font-semibold text-white">Cyan (Dark UI)</span>
+                            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-300">#22D3EE</span>
+                        </button>
+                        <button type="button" onclick="copyHex('#0891B2', this)" class="surface-card p-4 text-left group">
+                            <span class="block w-full h-12 rounded-lg bg-[#0891b2] mb-3"></span>
+                            <span class="block text-sm font-semibold text-white">Cyan (Print/Docs)</span>
+                            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-300">#0891B2</span>
+                        </button>
+                        <button type="button" onclick="copyHex('#F97316', this)" class="surface-card p-4 text-left group">
+                            <span class="block w-full h-12 rounded-lg bg-[#f97316] mb-3"></span>
+                            <span class="block text-sm font-semibold text-white">Power of 7 Orange</span>
+                            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-300">#F97316</span>
+                        </button>
+                        <button type="button" onclick="copyHex('#9333EA', this)" class="surface-card p-4 text-left group">
+                            <span class="block w-full h-12 rounded-lg bg-[#9333ea] mb-3"></span>
+                            <span class="block text-sm font-semibold text-white">Neural Purple</span>
+                            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-300">#9333EA</span>
+                        </button>
+                        <button type="button" onclick="copyHex('#0F172A', this)" class="surface-card p-4 text-left group">
+                            <span class="block w-full h-12 rounded-lg bg-[#0f172a] border border-slate-700 mb-3"></span>
+                            <span class="block text-sm font-semibold text-white">Ink Slate</span>
+                            <span class="font-mono text-xs text-slate-400 group-hover:text-cyan-300">#0F172A</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="surface-card p-7 h-full">
+                        <h2 class="font-display text-2xl font-bold text-white mb-4" data-i18n="sec_tips_title">Proposal &amp; Document Tips</h2>
+                        <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <li data-i18n="tip1"><strong>Google Docs &amp; Word:</strong> Insert <code class="text-cyan-300 font-mono text-xs">dotsat7-horizontal-light.png</code> (transparent background, crisp at 300 DPI print).</li>
+                            <li data-i18n="tip2"><strong>PDF / Figma / Canva:</strong> Use the <code class="text-cyan-300 font-mono text-xs">.svg</code> files — all letters are vector outlines, so fonts never break on client machines.</li>
+                            <li data-i18n="tip3"><strong>Typography:</strong> Pair <strong>Outfit</strong> for proposal titles and headings with <strong>DM Sans</strong> for body text (both free on Google Fonts).</li>
+                            <li data-i18n="tip4"><strong>Email Signatures:</strong> Use <code class="text-cyan-300 font-mono text-xs">dotsat7-horizontal-light.png</code> scaled to 160–180px wide so it stays sharp on Retina screens.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#070b14] text-white py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-slate-400 text-sm" data-i18n="footer_copyright">© 2026 dotSAT7. All rights reserved.</p>
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="index.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_home">Home</a>
+                <a href="privacy.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_privacy">Privacy</a>
+                <a href="terms.html" class="text-slate-400 hover:text-white transition-colors" data-i18n="footer_terms">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        function copyHex(hex, btn) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(hex);
+            }
+            const codeEl = btn.querySelector('.font-mono');
+            const orig = codeEl.textContent;
+            codeEl.textContent = currentLang === 'pt' ? 'Copiado!' : 'Copied!';
+            setTimeout(() => { codeEl.textContent = orig; }, 1200);
+        }
+
+        const translations = {
+            en: {
+                skip_content: "Skip to main content",
+                nav_services: "Services",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "How We Engage",
+                nav_brand: "Brand Kit",
+                nav_contact: "Contact",
+                bk_title: "dotSAT7 Brand Kit",
+                bk_subtitle: "Official vector SVG (outlined typography, zero font dependencies) and high-resolution transparent PNG logos ready for proposals, Google Docs, Word, PDFs, and presentations.",
+                sec_horizontal_title: "Primary Horizontal Lockups",
+                sec_horizontal_desc: "Best for proposal headers, Word & Google Docs letterhead, email signatures, and presentation slides (2400px wide PNG + SVG).",
+                card_hz_light_title: "Horizontal — Light Background",
+                card_hz_light_desc: "Word, Google Docs, white PDF proposals",
+                card_hz_dark_title: "Horizontal — Dark Background",
+                card_hz_dark_desc: "Dark pitch decks, covers, digital banners",
+                sec_vertical_title: "Stacked / Cover Lockups",
+                sec_vertical_desc: "Balanced square lockups designed for proposal cover pages, title slides, and print handouts (1600×1600 PNG + SVG).",
+                card_vt_light_title: "Vertical — Light Background",
+                card_vt_light_desc: "Clean white proposal covers & print",
+                card_vt_dark_title: "Vertical — Dark Background",
+                card_vt_dark_desc: "Dark proposal covers & opening slides",
+                sec_icons_title: "Emblems, Social Avatar & Wordmarks",
+                sec_icons_desc: "Standalone orbital globe emblems for LinkedIn, WhatsApp Business, Instagram, watermarks, and compact wordmarks for contract footers.",
+                card_av_title: "Social Avatar Badge",
+                card_av_desc: "LinkedIn, WhatsApp, X, Instagram",
+                card_ic_light_title: "Emblem — Light",
+                card_ic_light_desc: "Watermarks & light slides",
+                card_ic_dark_title: "Emblem — Dark",
+                card_ic_dark_desc: "Dark UI & slides",
+                card_wm_light_title: "Wordmark — Light",
+                card_wm_light_desc: "Compact footers, invoices & contracts",
+                card_wm_dark_title: "Wordmark — Dark",
+                card_wm_dark_desc: "Dark slide footers & signatures",
+                sec_colors_title: "Official Brand Palette",
+                sec_colors_desc: "Click any swatch to copy the HEX code for proposals, Google Slides, or Canva.",
+                sec_tips_title: "Proposal & Document Tips",
+                tip1: "<strong>Google Docs &amp; Word:</strong> Insert <code class=\"text-cyan-300 font-mono text-xs\">dotsat7-horizontal-light.png</code> (transparent background, crisp at 300 DPI print).",
+                tip2: "<strong>PDF / Figma / Canva:</strong> Use the <code class=\"text-cyan-300 font-mono text-xs\">.svg</code> files — all letters are vector outlines, so fonts never break on client machines.",
+                tip3: "<strong>Typography:</strong> Pair <strong>Outfit</strong> for proposal titles and headings with <strong>DM Sans</strong> for body text (both free on Google Fonts).",
+                tip4: "<strong>Email Signatures:</strong> Use <code class=\"text-cyan-300 font-mono text-xs\">dotsat7-horizontal-light.png</code> scaled to 160–180px wide so it stays sharp on Retina screens.",
+                footer_home: "Home",
+                footer_privacy: "Privacy",
+                footer_terms: "Terms",
+                footer_copyright: "© 2026 dotSAT7. All rights reserved."
+            },
+            pt: {
+                skip_content: "Pular para o conteúdo principal",
+                nav_services: "Serviços",
+                nav_protovision: "ProtoVision",
+                nav_pricing: "Como Atuamos",
+                nav_brand: "Brand Kit",
+                nav_contact: "Contato",
+                bk_title: "Brand Kit dotSAT7",
+                bk_subtitle: "Arquivos oficiais em SVG vetorial (tipografia em curvas, sem depender de fontes instaladas) e PNG transparente em alta resolução prontos para propostas, Google Docs, Word, PDFs e apresentações.",
+                sec_horizontal_title: "Versões Horizontais Principais",
+                sec_horizontal_desc: "Ideais para cabeçalhos de propostas, timbrados no Word/Google Docs, assinaturas de e-mail e slides (PNG 2400px + SVG).",
+                card_hz_light_title: "Horizontal — Fundo Claro",
+                card_hz_light_desc: "Word, Google Docs e propostas PDF brancas",
+                card_hz_dark_title: "Horizontal — Fundo Escuro",
+                card_hz_dark_desc: "Apresentações dark, capas e banners",
+                sec_vertical_title: "Versões Verticais / Capa",
+                sec_vertical_desc: "Composição quadrada equilibrada para capas de propostas, slides de abertura e materiais impressos (PNG 1600×1600 + SVG).",
+                card_vt_light_title: "Vertical — Fundo Claro",
+                card_vt_light_desc: "Capas brancas de propostas e impressão",
+                card_vt_dark_title: "Vertical — Fundo Escuro",
+                card_vt_dark_desc: "Capas dark e slides de abertura",
+                sec_icons_title: "Emblemas, Avatar Social e Assinaturas",
+                sec_icons_desc: "Globo orbital isolado para LinkedIn, WhatsApp Business, Instagram, marcas d'água e wordmarks compactos para rodapés de contratos.",
+                card_av_title: "Avatar para Redes Sociais",
+                card_av_desc: "LinkedIn, WhatsApp, X, Instagram",
+                card_ic_light_title: "Emblema — Fundo Claro",
+                card_ic_light_desc: "Marcas d'água e slides claros",
+                card_ic_dark_title: "Emblema — Fundo Escuro",
+                card_ic_dark_desc: "UI escura e slides dark",
+                card_wm_light_title: "Wordmark — Fundo Claro",
+                card_wm_light_desc: "Rodapés, faturas e contratos",
+                card_wm_dark_title: "Wordmark — Fundo Escuro",
+                card_wm_dark_desc: "Rodapés de slides dark e assinaturas",
+                sec_colors_title: "Paleta Oficial da Marca",
+                sec_colors_desc: "Clique em qualquer cor para copiar o código HEX para propostas, Google Slides ou Canva.",
+                sec_tips_title: "Dicas de Uso em Propostas e Docs",
+                tip1: "<strong>Google Docs e Word:</strong> Insira <code class=\"text-cyan-300 font-mono text-xs\">dotsat7-horizontal-light.png</code> (fundo transparente e nítido em impressão 300 DPI).",
+                tip2: "<strong>PDF / Figma / Canva:</strong> Use os arquivos <code class=\"text-cyan-300 font-mono text-xs\">.svg</code> — todas as letras estão convertidas em curvas vetoriais e nunca quebram em outros PCs.",
+                tip3: "<strong>Tipografia:</strong> Combine <strong>Outfit</strong> para títulos de propostas com <strong>DM Sans</strong> no texto corrido (ambas gratuitas no Google Fonts).",
+                tip4: "<strong>Assinatura de E-mail:</strong> Use <code class=\"text-cyan-300 font-mono text-xs\">dotsat7-horizontal-light.png</code> redimensionado para 160–180px de largura para máxima nitidez em telas Retina.",
+                footer_home: "Início",
+                footer_privacy: "Privacidade",
+                footer_terms: "Termos",
+                footer_copyright: "© 2026 dotSAT7. Todos os direitos reservados."
+            }
+        };
+
+        let currentLang = localStorage.getItem('preferredLanguage')
+            || (navigator.language && navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en');
+
+        function changeLanguage(lang) {
+            currentLang = translations[lang] ? lang : 'en';
+            document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (key.startsWith('tip')) el.innerHTML = translations[currentLang][key];
+                    else el.textContent = translations[currentLang][key];
+                }
+            });
+            document.querySelectorAll('.language-selector').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang') === currentLang;
+                btn.setAttribute('aria-pressed', String(isSelected));
+                if (isSelected) {
+                    btn.classList.add('bg-purple-600', 'text-white');
+                    btn.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-purple-600', 'text-white');
+                    btn.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            localStorage.setItem('preferredLanguage', currentLang);
+        }
+
+        changeLanguage(currentLang);
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="js/logo3d.js?v=2" defer></script>
+    <script src="js/analytics.js?v=1" defer></script>
+</body>
+
+</html>
