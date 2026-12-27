@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T21:55:00Z",
+  "title": "Design System: dotSAT7",
+  "extensions": {
+    "colorMeta": {
+      "neural-purple": {
+        "role": "primary",
+        "displayName": "Neural Purple",
+        "canonical": "#9333ea",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#6b21a8",
+          "#7e22ce",
+          "#9333ea",
+          "#a855f7",
+          "#c084fc",
+          "#f3e8ff"
+        ]
+      },
+      "neural-purple-bright": {
+        "role": "primary",
+        "displayName": "Neural Purple Bright",
+        "canonical": "#a855f7",
+        "tonalRamp": [
+          "#3b0764",
+          "#581c87",
+          "#7e22ce",
+          "#9333ea",
+          "#a855f7",
+          "#c084fc",
+          "#d8b4fe",
+          "#faf5ff"
+        ]
+      },
+      "signal-cyan": {
+        "role": "secondary",
+        "displayName": "Signal Cyan",
+        "canonical": "#22d3ee",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#22d3ee",
+          "#ecfeff"
+        ]
+      },
+      "print-cyan": {
+        "role": "secondary",
+        "displayName": "Print Cyan",
+        "canonical": "#0891b2",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#06b6d4",
+          "#67e8f9",
+          "#ecfeff"
+        ]
+      },
+      "power-orange": {
+        "role": "tertiary",
+        "displayName": "Power Orange",
+        "canonical": "#f97316",
+        "tonalRamp": [
+          "#431407",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#ffedd5"
+        ]
+      },
+      "power-orange-bright": {
+        "role": "tertiary",
+        "displayName": "Power Orange Bright",
+        "canonical": "#fb923c",
+        "tonalRamp": [
+          "#431407",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fb923c",
+          "#fff7ed"
+        ]
+      },
+      "print-orange": {
+        "role": "tertiary",
+        "displayName": "Print Orange",
+        "canonical": "#ea580c",
+        "tonalRamp": [
+          "#431407",
+          "#7c2d12",
+          "#9a3412",
+          "#c2410c",
+          "#ea580c",
+          "#f97316",
+          "#fdba74",
+          "#fff7ed"
+        ]
+      },
+      "deep-obsidian": {
+        "role": "neutral",
+        "displayName": "Deep Obsidian",
+        "canonical": "#0b1120",
+        "tonalRamp": [
+          "#070b14",
+          "#0b1120",
+          "#0e1528",
+          "#11192c",
+          "#172136",
+          "#334155",
+          "#94a3b8",
+          "#f8fafc"
+        ]
+      },
+      "band-slate": {
+        "role": "neutral",
+        "displayName": "Band Slate",
+        "canonical": "#0e1528",
+        "tonalRamp": [
+          "#070b14",
+          "#0b1120",
+          "#0e1528",
+          "#11192c",
+          "#1e293b",
+          "#475569",
+          "#94a3b8",
+          "#f1f5f9"
+        ]
+      },
+      "surface-slate": {
+        "role": "neutral",
+        "displayName": "Surface Slate",
+        "canonical": "#11192c",
+        "tonalRamp": [
+          "#070b14",
+          "#0b1120",
+          "#11192c",
+          "#172136",
+          "#1e293b",
+          "#475569",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "elevated-slate": {
+        "role": "neutral",
+        "displayName": "Elevated Slate",
+        "canonical": "#172136",
+        "tonalRamp": [
+          "#0b1120",
+          "#11192c",
+          "#172136",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "footer-void": {
+        "role": "neutral",
+        "displayName": "Footer Void",
+        "canonical": "#070b14",
+        "tonalRamp": [
+          "#04060b",
+          "#070b14",
+          "#0b1120",
+          "#11192c",
+          "#1e293b",
+          "#475569",
+          "#94a3b8",
+          "#f8fafc"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Ink Light",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#cbd5e1",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-obsidian": {
+        "role": "neutral",
+        "displayName": "Ink Obsidian",
+        "canonical": "#090d16",
+        "tonalRamp": [
+          "#04060b",
+          "#090d16",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "document-paper": {
+        "role": "neutral",
+        "displayName": "Document Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f8fafc",
+          "#ffffff"
+        ]
+      },
+      "document-ink": {
+        "role": "neutral",
+        "displayName": "Document Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "status-emerald": {
+        "role": "neutral",
+        "displayName": "Status Emerald",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "#022c22",
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#ecfdf5"
+        ]
+      },
+      "status-amber": {
+        "role": "neutral",
+        "displayName": "Status Amber",
+        "canonical": "#fcd34d",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fffbeb"
+        ]
+      },
+      "status-coral": {
+        "role": "neutral",
+        "displayName": "Status Coral",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fef2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page hero H1 headlines only; solid white, never gradient-clipped."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section H2 headers with balanced wrapping."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card H3 headings, engagement phases, and Power of 7 titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card copy, FAQ answers, and legal/body paragraphs in EN and PT."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Hero subtitles and section lead paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata headers, KPI labels, and field captions."
+      },
+      "mono": {
+        "displayName": "Mono / Telemetry",
+        "purpose": "Execution logs, token costs, latency metrics, and HEX swatches only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-elevation",
+        "value": "0 18px 40px -24px rgba(0, 0, 0, 0.75)",
+        "purpose": "Neutral grounding elevation for .glass-panel workspaces and architecture modals."
+      },
+      {
+        "name": "badge-elevation",
+        "value": "0 8px 18px -6px rgba(0, 0, 0, 0.55)",
+        "purpose": "Directional dark shadow beneath .power-dot circular principle badges."
+      },
+      {
+        "name": "cta-depth",
+        "value": "0 10px 25px -10px rgba(59, 7, 100, 0.5)",
+        "purpose": "Restrained lift under primary Discovery Call buttons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Card hover elevation, message entrance, and logo hover scale."
+      },
+      {
+        "name": "duration-fast",
+        "value": "200ms",
+        "purpose": "Color and border feedback on buttons, pills, and links."
+      },
+      {
+        "name": "duration-card",
+        "value": "280ms",
+        "purpose": "Surface card and principle card hover transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion CTA for booking a Discovery Call or launching a simulation.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg><span>Book a Discovery Call</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #9333ea; color: #f8fafc; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 600; font-size: 16px; padding: 14px 28px; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 10px 25px -10px rgba(59, 7, 100, 0.5); transition: background-color 0.2s ease, transform 0.2s ease; } .ds-btn-primary:hover { background: #a855f7; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; } .ds-icon { width: 16px; height: 16px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Low-friction exploration button for Interactive Proofs and email requests.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><span>Try Interactive Proofs</span><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: #11192c; color: #f8fafc; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 600; font-size: 16px; padding: 14px 28px; border: 1px solid #334155; border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-secondary:hover { background: #172136; border-color: #64748b; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; } .ds-icon { width: 16px; height: 16px; }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "surface-card",
+      "description": "Modular dark surface container for services, proofs, and engagement phases.",
+      "html": "<article class=\"ds-surface-card\"><div class=\"ds-card-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"/></svg></div><h3 class=\"ds-card-title\">AI Hub for ERP Intelligence</h3><p class=\"ds-card-desc\">Multi-tenant routing with client DNA context injection and token cost governance.</p></article>",
+      "css": ".ds-surface-card { background: rgba(17, 25, 44, 0.72); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 14px; padding: 28px; max-width: 340px; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background-color 0.28s ease; } .ds-surface-card:hover { transform: translateY(-4px); border-color: rgba(168, 85, 247, 0.45); background: rgba(23, 33, 54, 0.88); } .ds-card-icon { width: 44px; height: 44px; border-radius: 8px; background: rgba(8, 51, 68, 0.7); border: 1px solid rgba(34, 211, 238, 0.3); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; } .ds-card-icon svg { width: 20px; height: 20px; } .ds-card-title { font-family: 'Outfit', system-ui, sans-serif; font-size: 20px; font-weight: 700; color: #f8fafc; margin: 0 0 8px 0; } .ds-card-desc { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #94a3b8; margin: 0; }"
+    },
+    {
+      "name": "Power of 7 Principle Card",
+      "kind": "custom",
+      "refersTo": "power-dot",
+      "description": "Signature philosophy card pairing an electric orange WCAG-AAA badge with obsidian numerals.",
+      "html": "<article class=\"ds-principle-card\"><div class=\"ds-power-dot\">7</div><h3 class=\"ds-principle-title\">Never Kill the Dream</h3><p class=\"ds-principle-desc\">Failure is an event, not an identity. We accept restarts, and we never quit on purpose.</p></article>",
+      "css": ".ds-principle-card { background: rgba(17, 25, 44, 0.55); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 14px; padding: 28px; max-width: 360px; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background-color 0.28s ease; } .ds-principle-card:hover { transform: translateY(-3px); border-color: rgba(249, 115, 22, 0.42); background: rgba(23, 33, 54, 0.82); } .ds-power-dot { width: 48px; height: 48px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', system-ui, sans-serif; font-weight: 800; font-size: 18px; background: linear-gradient(135deg, #fb923c, #f97316); color: #090d16; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.55); margin-bottom: 18px; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); } .ds-principle-card:hover .ds-power-dot { transform: scale(1.06); } .ds-principle-title { font-family: 'Outfit', system-ui, sans-serif; font-size: 20px; font-weight: 700; color: #f8fafc; margin: 0 0 8px 0; } .ds-principle-desc { font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.6; color: #cbd5e1; margin: 0; }"
+    },
+    {
+      "name": "Language Switcher Pill",
+      "kind": "chip",
+      "refersTo": "language-pill-active",
+      "description": "Bilingual EN/PT pill switcher synced with localStorage and document lang.",
+      "html": "<div class=\"ds-lang-group\" role=\"group\" aria-label=\"Language switcher\"><button type=\"button\" class=\"ds-lang-btn ds-lang-active\" aria-pressed=\"true\">EN</button><button type=\"button\" class=\"ds-lang-btn\" aria-pressed=\"false\">PT</button></div>",
+      "css": ".ds-lang-group { display: inline-flex; align-items: center; padding: 2px; border-radius: 9999px; background: #0f172a; border: 1px solid rgba(51, 65, 85, 0.8); } .ds-lang-btn { border: none; border-radius: 9999px; padding: 4px 10px; font-family: 'DM Sans', system-ui, sans-serif; font-size: 12px; font-weight: 600; background: transparent; color: #94a3b8; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; } .ds-lang-btn:hover { color: #f8fafc; } .ds-lang-btn:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; } .ds-lang-active { background: #9333ea; color: #f8fafc; }"
+    },
+    {
+      "name": "Dark Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "High-contrast dark form field with cyan focus-visible indicator.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-intent\" class=\"ds-label\">User Intent</label><input id=\"ds-intent\" type=\"text\" class=\"ds-input\" placeholder=\"Analyze Q3 travel variance…\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 340px; } .ds-label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #cbd5e1; } .ds-input { background: #0b1120; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px 16px; font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; } .ds-input::placeholder { color: #64748b; } .ds-input:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; border-color: #22d3ee; }"
+    },
+    {
+      "name": "FAQ Accordion Item",
+      "kind": "custom",
+      "refersTo": "surface-card",
+      "description": "Native accessible disclosure accordion for B2B objection handling.",
+      "html": "<details class=\"ds-faq\" open><summary class=\"ds-faq-summary\"><span>Who owns the code and architecture?</span><svg class=\"ds-faq-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 9l6 6 6-6\"/></svg></summary><p class=\"ds-faq-body\">Your company retains full ownership of custom code, workflows, and architecture delivered under your service agreement.</p></details>",
+      "css": ".ds-faq { background: rgba(17, 25, 44, 0.68); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 14px; padding: 20px 24px; max-width: 560px; transition: border-color 0.2s ease, background-color 0.2s ease; } .ds-faq[open] { border-color: rgba(168, 85, 247, 0.42); background: rgba(23, 33, 54, 0.82); } .ds-faq-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #f8fafc; } .ds-faq-summary::-webkit-details-marker { display: none; } .ds-faq-summary:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; border-radius: 4px; } .ds-faq-chev { width: 18px; height: 18px; color: #94a3b8; transition: transform 0.22s ease; } .ds-faq[open] .ds-faq-chev { transform: rotate(180deg); } .ds-faq-body { margin: 12px 0 0 0; font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.65; color: #cbd5e1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Orbital Control Room",
+    "overview": "dotSAT7's visual language reflects an engineering studio that treats AI as reliable production infrastructure rather than theatrical hype. Imagine an orbital telemetry station built for clarity under pressure: deep obsidian surfaces recede quietly, crisp 1px borders delineate every module, cyan marks live signals and interactive cues, neural purple drives primary commitment actions, and electric orange anchors the brand's signature Power of 7 principles.\n\nEvery visual decision serves legibility, trust, and decision speed across two real-world environments: dark web interfaces (dotsat7.com and interactive architecture proofs) and light client-facing documents (PDF proposals, Word, Google Docs, and print). We deliberately reject generic AI-template clichés — no gradient-filled headlines, no colored neon text-shadow halos, no decorative pixel grids or film-grain SVG overlays, and no nested cards competing for attention.",
+    "keyCharacteristics": [
+      "Dark-first web engineering surfaces paired with a high-contrast light ink palette dedicated to white-paper proposals and documents.",
+      "Tonal layering and crisp 1px hairline borders instead of heavy chromatic glows or decorative glassmorphism.",
+      "Geometric display clarity (Outfit) paired with neutral readable body copy (DM Sans) and tabular telemetry numerals (JetBrains Mono).",
+      "Orbital 3D/vector brand identity (dotsat⁷) anchored by a geodesic neural globe and 7 orange satellites."
+    ],
+    "rules": [
+      {
+        "name": "The Signal-Not-Slop Rule",
+        "body": "Purple, cyan, and orange carry distinct roles (action, signal, identity) and are never blended into rainbow heading gradients or zero-offset colored glows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Surface Ink Rule",
+        "body": "Never place bright dark-mode cyan (#22d3ee) or white wordmarks onto white documents; switch to Print Cyan (#0891b2), Document Ink (#0f172a), and Print Orange (#ea580c) via the brand/*-light assets.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Monospace Rule",
+        "body": "Monospace and tabular numerals appear only on numbers, telemetry logs, code identifiers, and color tokens; narrative headings and buttons stay in Outfit and DM Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Neutral Depth Rule",
+        "body": "Declare elevation cleanly once with a 1px border and a directional dark shadow — zero-offset colored glows (box-shadow: 0 0 20px ...) and decorative background blobs are forbidden.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use solid Ink Light (#f8fafc) for headings on dark surfaces and Document Ink (#0f172a) on white proposal/document surfaces.",
+      "Do pair Ink Obsidian (#090d16) text inside Power Orange (#f97316 / #fb923c) badges to maintain WCAG AAA contrast (7.6:1).",
+      "Do use brand/dotsat7-*-light.png or .svg for Word, Google Docs, and white PDFs, and brand/dotsat7-*-dark.* for dark slides and web banners.",
+      "Do keep \"s\" and \"at\" visually unified in lowercase ExtraBold inside the dotsat⁷ wordmark.",
+      "Do declare explicit width/height on images, serve .webp via <picture> with .png fallback, and compile Tailwind statically into css/tailwind.min.css.",
+      "Do respect @media (prefers-reduced-motion: reduce) by halting Three.js orbital loops, neural canvas animation, and CSS transitions.",
+      "Do pair every interactive action with a visible :focus-visible cyan ring (#22d3ee), explicit <label> or aria-label, and aria-live=\"polite\" on dynamic simulation outputs."
+    ],
+    "donts": [
+      "Don't apply bg-clip-text gradient fills to headings, metrics, or body text.",
+      "Don't add zero-offset colored glows (box-shadow: 0 0 20px rgba(168, 85, 247, ...)), decorative SVG grain (feTurbulence), pulsing status dots, or floating neon blobs.",
+      "Don't nest bordered cards inside other bordered cards; use crisp 1px horizontal or vertical dividers inside .glass-panel workspaces.",
+      "Don't stack uppercase eyebrow/kicker labels above every section heading.",
+      "Don't use transition: all — list explicit compositor-friendly properties (transform, border-color, background-color, opacity).",
+      "Don't ship relative asset paths to Typebot's customIconSrc (always resolve absolute URLs via new URL(..., window.location.href).href).",
+      "Don't reintroduce cdn.tailwindcss.com in production HTML pages."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "b359d5c529c9a6850c11b2e4c9699d1e0830178d0fa66f1bfe99c76f1689ed22"
+  }
+}
